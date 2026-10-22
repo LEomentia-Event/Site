@@ -111,3 +111,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - Google Form → Apps Script onFormSubmit → POST /api/questionnaire/webhook (en-tête X-Form-Secret = FORM_WEBHOOK_SECRET) : marque le prospect « rempli » (matching e-mail insensible à la casse, réponses stockées dans questionnaire_responses).
 - Admin : bouton « Relance questionnaire » (compteurs + guide pas à pas + script à copier, GET /api/admin/questionnaire-script).
 - À faire par la cliente : coller le script dans Google Forms + déclencheur, après déploiement.
+
+## 2026-06 — Bio : formation
+- Section « À propos » (accueil) : paragraphe formation professionnelle de 8 mois auprès de Les Inséparables Business Coach (lien Instagram).

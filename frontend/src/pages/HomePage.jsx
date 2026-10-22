@@ -245,6 +245,22 @@ const HomePage = () => {
                   à anticiper les imprévus, coordonner les prestataires et
                   orchestrer chaque détail avec précision.
                 </p>
+                <p data-testid="about-training">
+                  J'ai ensuite suivi une formation professionnelle de 8 mois
+                  auprès de{' '}
+                  <a
+                    href="https://www.instagram.com/les_inseparables_businesscoach/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="about-training-link"
+                    className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold transition-colors"
+                  >
+                    Les Inséparables Business Coach
+                  </a>
+                  , formatrice et wedding planner reconnue, pour perfectionner
+                  ma méthode et vous offrir un accompagnement véritablement
+                  professionnel.
+                </p>
                 <p>
                   Mon rôle est simple : structurer votre projet, sécuriser votre
                   organisation et transformer votre vision en une expérience
