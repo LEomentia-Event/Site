@@ -101,3 +101,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Photo « Organisation complète »
 - Remplacée par la photo Drive « ouverture-de-bal-mariage » (WebP 1200x1800, /images/service-organisation-complete.webp) sur Accueil + Services + sitemap.
+
+## 2026-06 — Questionnaire dans l’email de confirmation
+- Email client (Brevo) : encadré + bouton « Remplir le questionnaire » vers le Google Form (QUESTIONNAIRE_URL dans server.py) + lien texte de secours. Mécanisme d’envoi/retry inchangé.

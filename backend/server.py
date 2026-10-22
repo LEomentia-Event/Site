@@ -32,6 +32,7 @@ BREVO_SENDER_NAME = os.environ.get('BREVO_SENDER_NAME', 'Léomentia Event')
 RECIPIENT_EMAIL = os.environ.get('RECIPIENT_EMAIL', 'contact@leomentia-event.fr')
 BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email'
 INSTAGRAM_URL = os.environ.get('INSTAGRAM_URL', 'https://www.instagram.com/leomentia.event/')
+QUESTIONNAIRE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeaox4gND8DxI5fViMA8T4cwXs4B5sm90qhyJcynr-65fJeDg/viewform'
 
 # Google Drive gallery configuration
 GOOGLE_DRIVE_API_KEY = os.environ.get('GOOGLE_DRIVE_API_KEY', '')
@@ -282,6 +283,17 @@ async def submit_contact_form(form_data: ContactFormCreate):
                 <p style="font-size: 16px; line-height: 1.7;">
                     Votre demande est bien arrivée entre mes mains. Je l'étudie avec la plus grande attention et je reviens vers vous sous <strong>48 heures (jours ouvrés)</strong> pour que nous puissions échanger de vive voix sur vos envies, vos attentes et l'organisation de ce joli moment.
                 </p>
+                <div style="background: #ffffff; border: 1px solid #e6ddcf; border-radius: 8px; padding: 24px; margin: 28px 0; text-align: center;">
+                    <p style="font-size: 16px; line-height: 1.7; margin: 0 0 18px;">
+                        Pour préparer au mieux notre échange, je vous invite à remplir ce court questionnaire : il me permettra de mieux connaître votre projet (date, lieu, nombre d'invités, envies…).
+                    </p>
+                    <a href="{QUESTIONNAIRE_URL}" target="_blank" style="display: inline-block; background: #99824d; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 4px;">
+                        Remplir le questionnaire
+                    </a>
+                    <p style="font-family: Arial, sans-serif; font-size: 12px; color: #99824d; margin: 16px 0 0;">
+                        Si le bouton ne fonctionne pas : <a href="{QUESTIONNAIRE_URL}" style="color: #99824d;">{QUESTIONNAIRE_URL}</a>
+                    </p>
+                </div>
                 <p style="font-size: 16px; line-height: 1.7;">
                     En attendant, n'hésitez pas à faire un tour sur <a href="{INSTAGRAM_URL}" style="color: #99824d; font-weight: bold; text-decoration: none;">mon compte Instagram</a> pour découvrir mon univers et mes dernières réalisations.
                 </p>
