@@ -36,6 +36,7 @@ const PHOTO_CREDITS = [
   { keys: ['intimiste'], name: 'Clément Lepan Photographie' },
   { keys: ['romantisme', 'fleuri'], name: 'Samuel Bocquillon Photographe' },
   { keys: ['strawberry', 'matcha'], name: 'Samuel Bocquillon Photographe' },
+  { keys: ['noir et blanc'], name: 'Samuel Bocquillon Photographe' },
 ];
 
 const creditFor = (name) => {
