@@ -94,3 +94,7 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - Sitemap dynamique /api/sitemap-blog.xml (déclaré dans robots.txt) + ping IndexNow à la publication (uniquement depuis le domaine de prod) ; articles prérendus au build.
 - Correctifs SEO : balises <title>/description/og/canonical dupliquées (canonical de l'accueil sur toutes les pages) supprimées au prérendu et côté client (balises statiques data-static).
 - Sécurité : GET /api/contacts, POST /blog, /gallery, /testimonials, /manual-reviews, /seed* protégés par l'admin.
+
+## 2026-06 — Formulaire de contact simplifié
+- 1 colonne, 4 champs : Prénom *, E-mail *, Téléphone (optionnel), Message * + note « champs obligatoires ». Date/lieu/invités supprimés (abordés en appel découverte).
+- Backend : champ phone ajouté, email de notification mis à jour (Prénom/Email/Téléphone/Message), contenu échappé (HTML).

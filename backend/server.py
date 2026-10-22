@@ -9,6 +9,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional
 import uuid
+from html import escape
 from datetime import datetime, timezone
 import asyncio
 import httpx
@@ -78,6 +79,7 @@ class ContactForm(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     email: EmailStr
+    phone: Optional[str] = None
     wedding_date: Optional[str] = None
     wedding_location: Optional[str] = None
     guest_count: Optional[str] = None
@@ -87,6 +89,7 @@ class ContactForm(BaseModel):
 class ContactFormCreate(BaseModel):
     name: str
     email: EmailStr
+    phone: Optional[str] = None
     wedding_date: Optional[str] = None
     wedding_location: Optional[str] = None
     guest_count: Optional[str] = None
@@ -241,14 +244,12 @@ async def submit_contact_form(form_data: ContactFormCreate):
                     Nouvelle demande de contact - Léomentia Event
                 </h2>
                 <div style="background: #FFFCF8; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                    <p><strong>Nom:</strong> {contact.name}</p>
-                    <p><strong>Email:</strong> {contact.email}</p>
-                    <p><strong>Date du mariage:</strong> {contact.wedding_date or 'Non spécifiée'}</p>
-                    <p><strong>Lieu:</strong> {contact.wedding_location or 'Non spécifié'}</p>
-                    <p><strong>Nombre d'invités:</strong> {contact.guest_count or 'Non spécifié'}</p>
+                    <p><strong>Prénom:</strong> {escape(contact.name)}</p>
+                    <p><strong>Email:</strong> {escape(contact.email)}</p>
+                    <p><strong>Téléphone:</strong> {escape(contact.phone or 'Non renseigné')}</p>
                     <p><strong>Message:</strong></p>
-                    <p style="background: white; padding: 15px; border-left: 3px solid #99824d;">
-                        {contact.message}
+                    <p style="background: white; padding: 15px; border-left: 3px solid #99824d; white-space: pre-line;">
+                        {escape(contact.message)}
                     </p>
                 </div>
                 <p style="color: #666; font-size: 12px;">
@@ -271,7 +272,7 @@ async def submit_contact_form(form_data: ContactFormCreate):
                 <p style="text-align: center; letter-spacing: 4px; text-transform: uppercase; font-size: 12px; color: #99824d; font-family: Arial, sans-serif; margin-bottom: 24px;">
                     Léomentia Event
                 </p>
-                <p style="font-size: 16px; line-height: 1.7;">Bonjour {first_name},</p>
+                <p style="font-size: 16px; line-height: 1.7;">Bonjour {escape(first_name)},</p>
                 <p style="font-size: 16px; line-height: 1.7;">
                     Je vous remercie chaleureusement pour votre message et pour l'intérêt que vous portez à mon travail.
                 </p>

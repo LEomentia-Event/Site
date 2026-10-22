@@ -12,15 +12,11 @@ import axios from 'axios';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+const EMPTY_FORM = { name: '', email: '', phone: '', message: '' };
+const FIELD_CLASS = 'input-elegant border-coffee/20 focus:border-gold bg-white';
+
 const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    wedding_date: '',
-    wedding_location: '',
-    guest_count: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -39,14 +35,7 @@ const ContactPage = () => {
       await axios.post(`${API}/contact`, formData);
       setIsSubmitted(true);
       toast.success('Message envoyé avec succès !');
-      setFormData({
-        name: '',
-        email: '',
-        wedding_date: '',
-        wedding_location: '',
-        guest_count: '',
-        message: '',
-      });
+      setFormData(EMPTY_FORM);
       setConsent(false);
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -210,119 +199,36 @@ const ContactPage = () => {
                 </Card>
               ) : (
                 <form onSubmit={handleSubmit} data-testid="contact-form" className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="name"
-                        className="font-poppins text-coffee"
-                      >
-                        Nom complet *
-                      </Label>
-                      <Input
-                        id="name"
-                        name="name"
-                        data-testid="input-name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="input-elegant border-coffee/20 focus:border-gold bg-white"
-                        placeholder="Votre nom"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="email"
-                        className="font-poppins text-coffee"
-                      >
-                        Email *
-                      </Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        data-testid="input-email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="input-elegant border-coffee/20 focus:border-gold bg-white"
-                        placeholder="votre@email.com"
-                      />
-                    </div>
-                  </div>
+                  <p data-testid="required-fields-note" className="font-poppins text-sm text-coffee/60">
+                    Les champs marqués d'un <span className="text-gold">*</span> sont obligatoires.
+                  </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="wedding_date"
-                        className="font-poppins text-coffee"
-                      >
-                        Date du mariage
-                      </Label>
-                      <Input
-                        id="wedding_date"
-                        name="wedding_date"
-                        data-testid="input-wedding-date"
-                        value={formData.wedding_date}
-                        onChange={handleChange}
-                        className="input-elegant border-coffee/20 focus:border-gold bg-white"
-                        placeholder="Ex: Juin 2026"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label
-                        htmlFor="wedding_location"
-                        className="font-poppins text-coffee"
-                      >
-                        Lieu du mariage
-                      </Label>
-                      <Input
-                        id="wedding_location"
-                        name="wedding_location"
-                        data-testid="input-wedding-location"
-                        value={formData.wedding_location}
-                        onChange={handleChange}
-                        className="input-elegant border-coffee/20 focus:border-gold bg-white"
-                        placeholder="Ville ou région"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="font-poppins text-coffee">
+                      Prénom <span className="text-gold">*</span>
+                    </Label>
+                    <Input id="name" name="name" data-testid="input-name" autoComplete="given-name" value={formData.name} onChange={handleChange} required className={FIELD_CLASS} placeholder="Votre prénom" />
                   </div>
 
                   <div className="space-y-2">
-                    <Label
-                      htmlFor="guest_count"
-                      className="font-poppins text-coffee"
-                    >
-                      Nombre d'invités estimé
+                    <Label htmlFor="email" className="font-poppins text-coffee">
+                      E-mail <span className="text-gold">*</span>
                     </Label>
-                    <Input
-                      id="guest_count"
-                      name="guest_count"
-                      data-testid="input-guest-count"
-                      value={formData.guest_count}
-                      onChange={handleChange}
-                      className="input-elegant border-coffee/20 focus:border-gold bg-white"
-                      placeholder="Ex: 80-100 personnes"
-                    />
+                    <Input id="email" name="email" type="email" data-testid="input-email" autoComplete="email" value={formData.email} onChange={handleChange} required className={FIELD_CLASS} placeholder="votre@email.com" />
                   </div>
 
                   <div className="space-y-2">
-                    <Label
-                      htmlFor="message"
-                      className="font-poppins text-coffee"
-                    >
-                      Votre message *
+                    <Label htmlFor="phone" className="font-poppins text-coffee">
+                      Téléphone <span className="text-coffee/50 font-normal">(optionnel)</span>
                     </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      data-testid="input-message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={6}
-                      className="input-elegant border-coffee/20 focus:border-gold bg-white resize-none"
-                      placeholder="Parlez-moi de votre projet..."
-                    />
+                    <Input id="phone" name="phone" type="tel" data-testid="input-phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={FIELD_CLASS} placeholder="06 12 34 56 78" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="message" className="font-poppins text-coffee">
+                      Votre message <span className="text-gold">*</span>
+                    </Label>
+                    <Textarea id="message" name="message" data-testid="input-message" value={formData.message} onChange={handleChange} required rows={6} className={`${FIELD_CLASS} resize-none`} placeholder="Parlez-moi de votre projet : date, lieu, envies…" />
                   </div>
 
                   <div className="flex items-start gap-3">
