@@ -113,4 +113,4 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - À faire par la cliente : coller le script dans Google Forms + déclencheur, après déploiement.
 
 ## 2026-06 — Bio : formation
-- Section « À propos » (accueil) : paragraphe formation professionnelle de 8 mois auprès de Les Inséparables Business Coach (lien Instagram).
+- Section « À propos » (accueil) : paragraphe formation professionnelle de 8 mois auprès de Next Step, programme de Manon (ancienne wedding planner, fondatrice des Inséparables), lien Instagram.

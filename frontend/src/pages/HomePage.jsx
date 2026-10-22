@@ -246,8 +246,9 @@ const HomePage = () => {
                   orchestrer chaque détail avec précision.
                 </p>
                 <p data-testid="about-training">
-                  J'ai ensuite suivi une formation professionnelle de 8 mois
-                  auprès de{' '}
+                  J'ai ensuite suivi pendant 8 mois Next Step, le programme
+                  d'accompagnement de Manon, ancienne wedding planner et
+                  fondatrice des{' '}
                   <a
                     href="https://www.instagram.com/les_inseparables_businesscoach/"
                     target="_blank"
@@ -255,10 +256,11 @@ const HomePage = () => {
                     data-testid="about-training-link"
                     className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold transition-colors"
                   >
-                    Les Inséparables Business Coach
+                    Inséparables
                   </a>
-                  , formatrice et wedding planner reconnue, pour perfectionner
-                  ma méthode et vous offrir un accompagnement véritablement
+                  . Cette formation m'a permis de structurer mon entreprise, ma
+                  méthode de travail et le suivi de chaque couple, pour vous
+                  offrir un accompagnement clair, rigoureux et pleinement
                   professionnel.
                 </p>
                 <p>
