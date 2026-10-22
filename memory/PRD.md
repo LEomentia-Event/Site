@@ -120,3 +120,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Ordre des albums
 - Admin « Albums galerie » : flèches haut/bas pour ordonner les albums (settings._id=album_order, PUT /api/admin/album-order). Nouveaux dossiers Drive non classés affichés en premier. Ordre actuel : Elégant noir et blanc en 1er.
+
+## 2026-06 — Galerie : défilement
+- Ouvrir un album fait défiler directement jusqu’au titre + 1re photo (plus de retour en haut de page) ; « Retour aux univers » ramène à la grille des albums.

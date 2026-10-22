@@ -1,5 +1,5 @@
 import { Seo } from '@/components/Seo';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera } from 'lucide-react';
@@ -127,9 +127,18 @@ const GalleryPage = () => {
     setSelectedImage(currentImages[i]);
   };
 
+  const pendingScroll = useRef(null);
+
+  // After a user picks/leaves an album, scroll to that section (fixed nav offset via scroll-mt).
+  useEffect(() => {
+    if (!pendingScroll.current) return;
+    document.getElementById(pendingScroll.current)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    pendingScroll.current = null;
+  }, [activeAlbum]);
+
   const openAlbum = (album) => {
+    pendingScroll.current = 'gallery-album';
     setActiveAlbum(album);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -165,7 +174,7 @@ const GalleryPage = () => {
           <p className="font-poppins text-coffee/60">Chargement...</p>
         </section>
       ) : !activeAlbum && hasUniverses ? (
-        <section className="py-16 lg:py-24 bg-white" data-testid="universe-grid">
+        <section id="gallery-universes" className="py-16 lg:py-24 bg-white scroll-mt-20" data-testid="universe-grid">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-3 block">
@@ -239,14 +248,14 @@ const GalleryPage = () => {
           </div>
         </section>
       ) : (
-        <section className="py-16 lg:py-24 bg-white">
+        <section id="gallery-album" className="pt-10 pb-16 lg:pt-12 lg:pb-24 bg-white scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {hasUniverses && (
               <button
                 data-testid="back-to-universes"
                 onClick={() => {
+                  pendingScroll.current = 'gallery-universes';
                   setActiveAlbum(null);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="inline-flex items-center font-poppins text-sm text-coffee/70 hover:text-gold transition-colors mb-8"
               >
