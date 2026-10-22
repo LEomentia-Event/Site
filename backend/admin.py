@@ -30,6 +30,7 @@ HOTSPOTS = {
 }
 
 router = APIRouter(prefix="/api/admin")
+_running_tasks = set()
 public_router = APIRouter(prefix="/api")
 
 
@@ -245,7 +246,9 @@ async def generate_article(data: GenerateIn, _: dict = Depends(get_admin)):
         raise HTTPException(status_code=400, detail="Lien Instagram invalide.")
     job_id = str(uuid.uuid4())
     await db.ai_jobs.insert_one({"id": job_id, "status": "running", "created_at": datetime.now(timezone.utc).isoformat()})
-    asyncio.create_task(run_generation(job_id, data.instagram_url or "", data.topic or "", data.hotspot))
+    task = asyncio.create_task(run_generation(job_id, data.instagram_url or "", data.topic or "", data.hotspot))
+    _running_tasks.add(task)
+    task.add_done_callback(_running_tasks.discard)
     return {"job_id": job_id}
 
 
@@ -254,6 +257,10 @@ async def get_job(job_id: str, _: dict = Depends(get_admin)):
     job = await db.ai_jobs.find_one({"id": job_id}, {"_id": 0})
     if not job:
         raise HTTPException(status_code=404, detail="Tâche introuvable")
+    started = datetime.fromisoformat(job["created_at"])
+    if job["status"] == "running" and datetime.now(timezone.utc) - started > timedelta(minutes=6):
+        job.update(status="error", error="La rédaction a été interrompue, relancez la génération.")
+        await db.ai_jobs.update_one({"id": job_id}, {"$set": {"status": "error", "error": job["error"]}})
     return job
 
 
@@ -310,6 +317,8 @@ class HotspotIn(BaseModel):
 async def update_hotspot(post_id: str, data: HotspotIn, _: dict = Depends(get_admin)):
     if data.hotspot and data.hotspot not in HOTSPOTS:
         raise HTTPException(status_code=400, detail="Point inconnu")
+    if not await db.blog_posts.find_one({"id": post_id}, {"_id": 1}):
+        raise HTTPException(status_code=404, detail="Article introuvable")
     await set_hotspot(post_id, data.hotspot)
     return {"ok": True}
 

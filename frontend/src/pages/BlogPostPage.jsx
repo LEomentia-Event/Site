@@ -258,7 +258,7 @@ const BlogPostPage = () => {
               </h2>
               <div className="section-divider mt-6" />
             </div>
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
+            <div className={`columns-1 sm:columns-2 gap-6 [column-fill:_balance] ${gallery.length % 3 === 0 || gallery.length > 6 ? 'lg:columns-3' : ''}`}>
               {gallery.map((src, index) => (
                 <div
                   key={index}

@@ -50,7 +50,7 @@ export default function PostEditor({ postId, onClose }) {
     setSaving(true);
     try {
       const fields = ['title', 'slug', 'excerpt', 'meta_description', 'content', 'category', 'image_url', 'gallery_images', 'faq', 'instagram_url', 'is_published'];
-      const body = Object.fromEntries(fields.map((k) => [k, post[k] ?? '']));
+      const body = Object.fromEntries(fields.map((k) => [k, post[k] ?? null]));
       body.faq = post.faq.filter((f) => f.question && f.answer);
       const { data } = await adminApi.put(`/posts/${postId}`, body);
       await adminApi.put(`/posts/${postId}/hotspot`, { hotspot: hotspot === 'none' ? null : hotspot });
@@ -97,7 +97,7 @@ export default function PostEditor({ postId, onClose }) {
 
       <Card title="Images & liens">
         <div className="flex flex-wrap items-center gap-4">
-          <img src={post.image_url} alt="" referrerPolicy="no-referrer" className="w-40 h-24 object-cover rounded-lg" data-testid="editor-cover-preview" />
+          <img src={post.image_url?.replace('sz=w2000', 'sz=w400')} alt="" referrerPolicy="no-referrer" className="w-40 h-24 object-cover rounded-lg" data-testid="editor-cover-preview" />
           <Button variant="outline" data-testid="editor-pick-cover" onClick={() => setPicker('cover')}><ImageIcon className="w-4 h-4 mr-2" />Changer la photo principale</Button>
           <Button variant="outline" data-testid="editor-pick-gallery" onClick={() => setPicker('gallery')}><Images className="w-4 h-4 mr-2" />Galerie de l'article ({post.gallery_images.length})</Button>
         </div>
@@ -105,8 +105,8 @@ export default function PostEditor({ postId, onClose }) {
           <div className="flex flex-wrap gap-2">
             {post.gallery_images.map((g) => (
               <div key={g} className="relative">
-                <img src={g} alt="" referrerPolicy="no-referrer" className="w-16 h-16 object-cover rounded" />
-                <button type="button" onClick={() => set('gallery_images')(post.gallery_images.filter((x) => x !== g))} className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coffee text-cream flex items-center justify-center"><X className="w-3 h-3" /></button>
+                <img src={g.replace('sz=w2000', 'sz=w400')} alt="" referrerPolicy="no-referrer" className="w-16 h-16 object-cover rounded" />
+                <button type="button" data-testid={`editor-gallery-remove-${post.gallery_images.indexOf(g)}`} onClick={() => set('gallery_images')(post.gallery_images.filter((x) => x !== g))} className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coffee text-cream flex items-center justify-center"><X className="w-3 h-3" /></button>
               </div>
             ))}
           </div>
@@ -132,7 +132,7 @@ export default function PostEditor({ postId, onClose }) {
             <TabsTrigger value="html" data-testid="editor-tab-html">Modifier (HTML)</TabsTrigger>
           </TabsList>
           <TabsContent value="preview">
-            <div className="prose prose-lg max-w-none font-poppins text-coffee/80 prose-headings:font-cormorant prose-headings:text-coffee prose-a:text-gold blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div className="prose prose-lg max-w-none font-poppins text-coffee/80 prose-headings:font-cormorant prose-headings:text-coffee prose-h2:text-3xl prose-h2:font-medium prose-h3:text-2xl prose-a:text-gold blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
           </TabsContent>
           <TabsContent value="html">
             <Textarea data-testid="editor-content" rows={24} className="font-mono text-xs" value={post.content} onChange={set('content')} />

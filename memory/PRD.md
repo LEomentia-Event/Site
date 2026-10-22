@@ -85,3 +85,12 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 ## 2026-06 — Nom « Bocquelet » masqué
 - Nom retiré partout (SEO meta, JSON-LD, manifest, alt, auteur des articles en base + seed, politique de confidentialité, noms des avis Google abrégés en « Prénom N. ») ; conservé uniquement dans /mentions-legales.
 - Exceptions non visibles : URL Calendly (identifiant du compte) et nom du destinataire de l’email Brevo interne.
+
+## 2026-06 — Espace admin + articles IA depuis Instagram
+- /admin (noindex, JWT Bearer, admin seedé via ADMIN_EMAIL/ADMIN_PASSWORD, verrouillage après 5 échecs) : liste, éditeur (SEO, meta, HTML + aperçu, FAQ, photos Drive couverture/galerie, lien Instagram, point de l'image interactive, publier/brouillon), suppression.
+- « Nouvel article IA » : lien Instagram → légende récupérée (oEmbed) → Claude Sonnet 4.5 (clé Emergent) rédige article SEO/GEO (En bref, H2 en questions, maillage interne, FAQ) en brouillon (tâche en arrière-plan + suivi).
+- Article public : JSON-LD BlogPosting + FAQPage + BreadcrumbList, FAQ en accordéon, publication Instagram intégrée au clic (RGPD), galerie « En images ».
+- Image interactive : liens des points dynamiques (/api/blog-showcase). 3 articles créés et publiés : plan-de-table-mariage (table), scenographie-florale-mariage (floral), coordination-prestataires-mariage (coordination).
+- Sitemap dynamique /api/sitemap-blog.xml (déclaré dans robots.txt) + ping IndexNow à la publication (uniquement depuis le domaine de prod) ; articles prérendus au build.
+- Correctifs SEO : balises <title>/description/og/canonical dupliquées (canonical de l'accueil sur toutes les pages) supprimées au prérendu et côté client (balises statiques data-static).
+- Sécurité : GET /api/contacts, POST /blog, /gallery, /testimonials, /manual-reviews, /seed* protégés par l'admin.

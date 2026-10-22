@@ -10,7 +10,7 @@ import PostEditor from '@/components/admin/PostEditor';
 
 const PostRow = ({ post, onEdit, onDelete }) => (
   <div data-testid={`admin-post-${post.slug}`} className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-xl border border-coffee/10 p-4">
-    <img src={post.image_url} alt="" referrerPolicy="no-referrer" className="w-full sm:w-24 h-32 sm:h-16 object-cover rounded-lg" />
+    <img src={post.image_url?.replace('sz=w2000', 'sz=w400')} alt="" referrerPolicy="no-referrer" className="w-full sm:w-24 h-32 sm:h-16 object-cover rounded-lg" />
     <div className="flex-1 min-w-0">
       <p className="font-cormorant text-xl text-coffee truncate">{post.title}</p>
       <div className="flex flex-wrap items-center gap-2 mt-1">

@@ -120,16 +120,9 @@ async function run() {
         await page.evaluate(() => new Promise((r) => setTimeout(r, 600)));
         // Keep only Helmet's per-page head tags (drop static duplicates from index.html).
         await page.evaluate(() => {
-          const head = document.head;
-          const titles = [...head.querySelectorAll('title')];
-          const keep = titles.find((t) => t.textContent === document.title) || titles[0];
-          titles.forEach((t) => t !== keep && t.remove());
-          // Helmet appends its tags last: keep the last tag per key, drop earlier static ones.
-          const seen = new Set();
-          [...head.querySelectorAll('meta[name], meta[property], link[rel="canonical"]')].reverse().forEach((el) => {
-            const key = `${el.tagName}:${el.getAttribute('name') || el.getAttribute('property') || el.getAttribute('rel')}`;
-            if (seen.has(key)) el.remove();
-            else seen.add(key);
+          [...document.head.querySelectorAll('[data-static]')].forEach((el) => {
+            const sel = el.tagName === 'TITLE' ? 'title' : ['name', 'property'].map((a) => el.hasAttribute(a) && `meta[${a}="${el.getAttribute(a)}"]`).find(Boolean);
+            if (sel && [...document.head.querySelectorAll(sel)].some((o) => !o.hasAttribute('data-static'))) el.remove();
           });
         });
         let html = await page.content();

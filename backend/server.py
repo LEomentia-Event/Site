@@ -17,7 +17,7 @@ import time
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-from admin import router as admin_router, public_router as admin_public_router, seed_admin, get_admin  # noqa: E402
+from admin import router as admin_router, public_router as admin_public_router, seed_admin, get_admin, unique_slug, slugify  # noqa: E402
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
@@ -313,7 +313,7 @@ async def submit_contact_form(form_data: ContactFormCreate):
     return result
 
 @api_router.get("/contacts", response_model=List[ContactForm])
-async def get_contacts():
+async def get_contacts(_: dict = Depends(get_admin)):
     contacts = await db.contacts.find({}, {"_id": 0}).to_list(1000)
     for contact in contacts:
         if isinstance(contact.get('created_at'), str):
@@ -330,7 +330,7 @@ async def get_testimonials():
     return testimonials
 
 @api_router.post("/testimonials", response_model=Testimonial)
-async def create_testimonial(data: TestimonialCreate):
+async def create_testimonial(data: TestimonialCreate, _: dict = Depends(get_admin)):
     testimonial = Testimonial(**data.model_dump())
     doc = testimonial.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -366,6 +366,7 @@ async def get_blog_post(slug: str):
 
 @api_router.post("/blog", response_model=BlogPost)
 async def create_blog_post(data: BlogPostCreate, _: dict = Depends(get_admin)):
+    data.slug = await unique_slug(slugify(data.slug))
     post = BlogPost(**data.model_dump())
     doc = post.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -382,7 +383,7 @@ async def get_gallery_items():
     return items
 
 @api_router.post("/gallery", response_model=GalleryItem)
-async def create_gallery_item(data: GalleryItemCreate):
+async def create_gallery_item(data: GalleryItemCreate, _: dict = Depends(get_admin)):
     item = GalleryItem(**data.model_dump())
     doc = item.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -739,7 +740,7 @@ async def get_google_reviews(refresh: int = 0):
 
 
 @api_router.post("/manual-reviews")
-async def set_manual_reviews(payload: dict):
+async def set_manual_reviews(payload: dict, _: dict = Depends(get_admin)):
     """Store real Google reviews copied from the business page (used when no API key)."""
     reviews = payload.get("reviews", [])
     doc = {
@@ -754,7 +755,7 @@ async def set_manual_reviews(payload: dict):
 
 # Seed data endpoint (for initial setup)
 @api_router.post("/seed")
-async def seed_data():
+async def seed_data(_: dict = Depends(get_admin)):
     # Check if already seeded
     existing = await db.testimonials.find_one()
     if existing:
@@ -945,7 +946,7 @@ async def seed_data():
     return {"message": "Data seeded successfully"}
 
 @api_router.post("/seed-real-wedding")
-async def seed_real_wedding():
+async def seed_real_wedding(_: dict = Depends(get_admin)):
     """Idempotent example 'real wedding' post (by slug) so the format is visible."""
     slug = "mariage-marie-et-alex"
     ids = [

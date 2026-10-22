@@ -1,0 +1,49 @@
+{
+  "summary": "Tested the admin blog space (auth, CRUD, hotspots, AI generation with Claude Sonnet 4.5) and the public blog pages and SEO features end to end. Backend: 14/14 pytest tests passed, including one real AI generation run (about 100s). It produced a draft with a title, HTML content of 13k characters, 6 FAQs, the instagram_url and a unique slug plan-de-table-mariage-2. The generated draft was deleted afterwards. Frontend: login (wrong and right password), dashboard, editor, Drive picker (cover and gallery), FAQ editor, save toast, generate dialog validation, the public article (En bref box, En images gallery, Instagram click-to-load iframe, FAQ accordion, JSON-LD), the showcase hotspots and the /blog list all worked. All 7 real posts and the 4 hotspot assignments are unchanged. The UI save test used a temporary draft, which was deleted.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/admin/posts/{id}/hotspot", "issue": "Does not check that the post exists. An unknown id returns 200 {ok:true}, and with a hotspot set it also clears that hotspot from its current real owner. It should return 404."},
+      {"endpoint": "POST /api/gallery", "issue": "Still has no auth (only POST /api/blog was protected). It should use Depends(get_admin)."},
+      {"endpoint": "POST /api/blog", "issue": "No slug uniqueness check (unique_slug is not used), so duplicate slugs are possible."},
+      {"endpoint": "POST /api/admin/generate", "issue": "asyncio.create_task result is not kept. Python holds only a weak reference to the task, so the garbage collector may drop it mid-run. Keep references in a set. If the backend restarts, a job stays 'running' forever and the UI polls with no end."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PostEditor save", "issue": "Builds the body with post[k] ?? '', so null instagram_url and image_url are saved as an empty string instead of null. On a post with no cover, image_url becomes ''.", "selector": "[data-testid='editor-save-btn']", "priority": "LOW"},
+      {"component": "GenerateDialog", "issue": "The submit button is disabled when only a hotspot is chosen (!url && !topic), but the backend accepts hotspot-only requests.", "selector": "[data-testid='generate-submit']", "priority": "LOW"},
+      {"component": "DrivePhotoPicker", "issue": "No error handling on GET /drive/albums. On failure it shows 'Chargement de la galerie…' forever.", "selector": "[data-testid='drive-picker']", "priority": "LOW"},
+      {"component": "PostEditor gallery thumbnails", "issue": "The remove (X) buttons have no data-testid.", "selector": "post-editor gallery remove buttons", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "SEO for articles published after deploy", "issue": "public/index.html has a static <link rel=canonical href='https://leomentia-event.fr/'> and og:url. prerender.js removes these duplicates only for routes known at build time (listed in sitemap.xml). Any article published from /admin after deploy is served as the CSR shell: the raw HTML has canonical = homepage, and after JS runs the page has 2 canonicals. Confirmed in preview: 2 canonical tags on /blog/plan-de-table-mariage, the first pointing to the homepage. Fix: remove the static canonical and og:url from index.html (Helmet sets them per page), or remove the static tag client-side in Seo.jsx.", "affected_selectors": ["link[rel=canonical]", "meta[property='og:url']"]}
+    ],
+    "design_issues": [
+      {"screen": "Admin dashboard and editor", "issues": ["Thumbnails use the full sz=w2000 Drive URL (about 950KB each) for 96px and 64px previews, so they load slowly or show blank at first. Use the sz=w400 thumbnail instead."]},
+      {"screen": "/blog/plan-de-table-mariage 'En images'", "issues": ["With 5 images in a 3-column layout, the bottom-left cell is empty, which looks unbalanced."]},
+      {"screen": "Editor preview tab", "issues": ["<h2> in the preview renders small and light, barely different from body text."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_admin_blog.py", "/app/test_reports/pytest/pytest_admin_blog.xml"],
+  "action_items": [
+    "Remove the static canonical and og:url from public/index.html (or dedupe in Seo.jsx) so articles published after deploy do not point their canonical at the homepage",
+    "PUT /api/admin/posts/{id}/hotspot: return 404 for a missing post",
+    "Protect POST /api/gallery with get_admin",
+    "Keep a reference to the generation asyncio task; consider marking stale 'running' jobs as error",
+    "Optional: send null instead of '' for empty instagram_url and image_url in PostEditor save; allow hotspot-only generation in the UI; handle Drive picker load errors; use smaller Drive thumbnails in admin"
+  ],
+  "critical_code_review_comments": [
+    "Auth deviates from the playbook: the JWT is kept in localStorage with a Bearer header, not httpOnly cookies. Acceptable for a single-admin space but open to XSS. Other checks passed: bcrypt hash starts with $2b$, seed_admin re-hashes when the password changes, lockout key is ip+email with 5 attempts (lockout itself not triggered to avoid locking the account).",
+    "CORS uses allow_credentials=True with CORS_ORIGINS defaulting to '*'. Not a problem with Bearer auth, but explicit origins are recommended.",
+    "Admin content is rendered with dangerouslySetInnerHTML (LLM or admin HTML) and is not sanitized. Low risk because only the admin writes it.",
+    "The InteractiveShowcase is on /galerie, not the Home page as the review request said. All 4 hotspot links work there."
+  ],
+  "updated_files": ["/app/backend/tests/test_admin_blog.py"],
+  "success_rate": {"backend": "100% (14/14)", "frontend": "100% of requested flows; 1 SEO integration issue (duplicate canonical)"},
+  "test_credentials": "contact@leomentia-event.fr / Leomentia-DGEKfNwM (from /app/memory/test_credentials.md). 2 wrong-password attempts were used; the counter resets on successful login.",
+  "seed_data_creation": "Temporary drafts (TEST_Draft, TEST_UI Draft, one AI-generated draft) were created and deleted. DB still has 7 published posts with the original hotspots.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: REACT_APP_BACKEND_URL=... pytest /app/backend/tests/test_admin_blog.py. The test_generate_real test calls the real LLM (about 100s) and deletes its draft. Hotspot test temporarily moves 'table' to a draft and restores it. The showcase is on /galerie."
+}

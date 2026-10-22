@@ -9,11 +9,15 @@ export default function DrivePhotoPicker({ open, onOpenChange, multiple = false,
   const [albums, setAlbums] = useState([]);
   const [albumIdx, setAlbumIdx] = useState(0);
   const [picked, setPicked] = useState(selected);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setPicked(selected);
-    if (!albums.length) axios.get(`${API}/drive/albums`).then((r) => setAlbums(r.data.albums || []));
+    if (!albums.length) {
+      setError(false);
+      axios.get(`${API}/drive/albums`).then((r) => setAlbums(r.data.albums || [])).catch(() => setError(true));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -39,7 +43,11 @@ export default function DrivePhotoPicker({ open, onOpenChange, multiple = false,
             </button>
           ))}
         </div>
-        {!albums.length && <p className="font-poppins text-sm text-coffee/60">Chargement de la galerie…</p>}
+        {!albums.length && (
+          <p data-testid="picker-status" className="font-poppins text-sm text-coffee/60">
+            {error ? 'Impossible de charger la galerie Google Drive. Réessayez dans un instant.' : 'Chargement de la galerie…'}
+          </p>
+        )}
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
           {images.map((img, i) => {
             const on = picked.includes(img.full);

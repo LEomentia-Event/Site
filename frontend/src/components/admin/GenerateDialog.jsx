@@ -80,7 +80,7 @@ export default function GenerateDialog({ open, onOpenChange, onDone }) {
               </SelectContent>
             </Select>
           </div>
-          <Button data-testid="generate-submit" type="submit" disabled={running || (!url && !topic)} className="w-full bg-gold hover:bg-gold/90 text-white">
+          <Button data-testid="generate-submit" type="submit" disabled={running || (!url && !topic && hotspot === 'none')} className="w-full bg-gold hover:bg-gold/90 text-white">
             {running ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Rédaction en cours (1 à 2 min)…</> : <><Sparkles className="w-4 h-4 mr-2" />Rédiger l'article</>}
           </Button>
         </form>
