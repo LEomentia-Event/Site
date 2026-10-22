@@ -1,5 +1,5 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import Navigation from "@/components/Navigation";
@@ -15,6 +15,9 @@ import BlogPostPage from "@/pages/BlogPostPage";
 import ContactPage from "@/pages/ContactPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import LegalPage from "@/pages/LegalPage";
+import AdminPage from "@/pages/AdminPage";
+
+const PublicOnly = ({ children }) => (useLocation().pathname.startsWith("/admin") ? null : children);
 
 function App() {
   return (
@@ -22,7 +25,7 @@ function App() {
       <div className="App min-h-screen bg-cream">
         <BrowserRouter>
           <ScrollToTop />
-          <Navigation />
+          <PublicOnly><Navigation /></PublicOnly>
           <main>
             <Routes>
               <Route path="/" element={<HomePage />} />
@@ -34,10 +37,13 @@ function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/politique-de-confidentialite" element={<PrivacyPage />} />
               <Route path="/mentions-legales" element={<LegalPage />} />
+              <Route path="/admin" element={<AdminPage />} />
             </Routes>
           </main>
-          <Footer />
-          <CookieConsent />
+          <PublicOnly>
+            <Footer />
+            <CookieConsent />
+          </PublicOnly>
           <Toaster position="bottom-right" />
         </BrowserRouter>
       </div>

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 import { Plus, X, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -7,10 +8,10 @@ import { Link } from 'react-router-dom';
 const DEFAULT_IMAGE = '/images/showcase.webp';
 
 const DEFAULT_HOTSPOTS = [
-  { x: 52, y: 22, title: 'Recherche & négociation du lieu', desc: 'Un écrin de caractère qui vous ressemble.', link: '/blog/mariage-sur-mesure-lieu-scenographie' },
-  { x: 30, y: 72, title: 'Scénographie florale sur-mesure', desc: 'Pampa, roses poudrées et compositions signature.' },
-  { x: 50, y: 55, title: 'Art de la table & décoration', desc: 'Vaisselle, bougies et détails raffinés.' },
-  { x: 78, y: 48, title: 'Coordination des prestataires', desc: 'Le jour J orchestré, sans le moindre stress.' },
+  { key: 'lieu', x: 52, y: 22, title: 'Recherche & négociation du lieu', desc: 'Un écrin de caractère qui vous ressemble.', link: '/blog/mariage-sur-mesure-lieu-scenographie' },
+  { key: 'floral', x: 30, y: 72, title: 'Scénographie florale sur-mesure', desc: 'Pampa, roses poudrées et compositions signature.' },
+  { key: 'table', x: 50, y: 55, title: 'Art de la table & décoration', desc: 'Vaisselle, bougies et détails raffinés.' },
+  { key: 'coordination', x: 78, y: 48, title: 'Coordination des prestataires', desc: 'Le jour J orchestré, sans le moindre stress.' },
 ];
 
 const InteractiveShowcase = ({
@@ -21,6 +22,11 @@ const InteractiveShowcase = ({
   subtitle = "Chaque détail de cette réalisation cache une prestation. Touchez les points pour la découvrir là où elle prend vie.",
 }) => {
   const [active, setActive] = useState(null);
+  const [links, setLinks] = useState({});
+
+  useEffect(() => {
+    axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/blog-showcase`).then((r) => setLinks(r.data || {})).catch(() => {});
+  }, []);
 
   return (
     <section
@@ -49,7 +55,8 @@ const InteractiveShowcase = ({
           />
           <div className="absolute inset-0 bg-coffee/10" />
 
-          {hotspots.map((h, i) => {
+          {hotspots.map((spot, i) => {
+            const h = { ...spot, link: links[spot.key] || spot.link };
             const isOpen = active === i;
             const openLeft = h.x > 60; // ouvre la carte vers la gauche si proche du bord droit
             return (

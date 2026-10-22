@@ -251,3 +251,17 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .reviews-marquee { animation: none; }
 }
+
+.blog-content .key-takeaways {
+  background: #fffcf8;
+  border-left: 3px solid #99824d;
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  margin: 0 0 2rem;
+}
+.blog-content .key-takeaways p { margin: 0 0 0.5rem; }
+.blog-content .key-takeaways ul { margin: 0; }
+.blog-content ul { list-style: disc; padding-left: 1.25rem; }
+.blog-content ol { list-style: decimal; padding-left: 1.25rem; }
+.blog-content li { margin: 0.35rem 0; }
+.blog-content li::marker { color: #99824d; }

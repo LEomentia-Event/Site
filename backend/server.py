@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Request
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Depends
 from fastapi.responses import StreamingResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -16,6 +16,8 @@ import time
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+
+from admin import router as admin_router, public_router as admin_public_router, seed_admin, get_admin  # noqa: E402
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
@@ -128,6 +130,12 @@ class BlogPost(BaseModel):
     prestations: List[str] = []
     gallery_images: List[str] = []
     drive_folder_id: Optional[str] = None
+    meta_description: Optional[str] = None
+    focus_keyword: Optional[str] = None
+    faq: List[dict] = []
+    instagram_url: Optional[str] = None
+    showcase_hotspot: Optional[str] = None
+    updated_at: Optional[str] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class BlogPostCreate(BaseModel):
@@ -357,7 +365,7 @@ async def get_blog_post(slug: str):
     return post
 
 @api_router.post("/blog", response_model=BlogPost)
-async def create_blog_post(data: BlogPostCreate):
+async def create_blog_post(data: BlogPostCreate, _: dict = Depends(get_admin)):
     post = BlogPost(**data.model_dump())
     doc = post.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -995,6 +1003,13 @@ async def seed_real_wedding():
 
 # Include the router in the main app
 app.include_router(api_router)
+app.include_router(admin_router)
+app.include_router(admin_public_router)
+
+
+@app.on_event("startup")
+async def startup_seed_admin():
+    await seed_admin()
 
 app.add_middleware(
     CORSMiddleware,

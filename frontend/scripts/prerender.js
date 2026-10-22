@@ -23,6 +23,12 @@ const ROUTES = [
   '/mentions-legales',
 ];
 
+// Blog articles listed in the freshly generated sitemap are prerendered too.
+try {
+  const xml = fs.readFileSync(path.join(__dirname, '..', 'public', 'sitemap.xml'), 'utf8');
+  for (const m of xml.matchAll(/<loc>https?:\/\/[^/<]+(\/blog\/[^<]+)<\/loc>/g)) ROUTES.push(m[1]);
+} catch (e) {}
+
 const MIME = {
   '.html': 'text/html',
   '.js': 'application/javascript',
@@ -56,28 +62,19 @@ function findChrome() {
 }
 
 function startServer() {
+  // Pristine CRA shell, cached before any route overwrites build/index.html.
+  const shell = fs.readFileSync(path.join(BUILD_DIR, 'index.html'));
+  const sendShell = (res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(shell);
+  };
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      let urlPath = decodeURIComponent(req.url.split('?')[0]);
-      let filePath = path.join(BUILD_DIR, urlPath);
-      if (urlPath === '/' || !path.extname(filePath)) {
-        // SPA route -> serve index.html
-        filePath = path.join(BUILD_DIR, 'index.html');
-      }
+      const urlPath = decodeURIComponent(req.url.split('?')[0]);
+      const filePath = path.join(BUILD_DIR, urlPath);
+      if (urlPath === '/' || !path.extname(filePath)) return sendShell(res);
       fs.readFile(filePath, (err, data) => {
-        if (err) {
-          const fallback = path.join(BUILD_DIR, 'index.html');
-          fs.readFile(fallback, (e2, d2) => {
-            if (e2) {
-              res.writeHead(404);
-              res.end('not found');
-            } else {
-              res.writeHead(200, { 'Content-Type': 'text/html' });
-              res.end(d2);
-            }
-          });
-          return;
-        }
+        if (err) return sendShell(res);
         const ext = path.extname(filePath).toLowerCase();
         res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
         res.end(data);
@@ -121,6 +118,20 @@ async function run() {
           timeout: 30000,
         });
         await page.evaluate(() => new Promise((r) => setTimeout(r, 600)));
+        // Keep only Helmet's per-page head tags (drop static duplicates from index.html).
+        await page.evaluate(() => {
+          const head = document.head;
+          const titles = [...head.querySelectorAll('title')];
+          const keep = titles.find((t) => t.textContent === document.title) || titles[0];
+          titles.forEach((t) => t !== keep && t.remove());
+          // Helmet appends its tags last: keep the last tag per key, drop earlier static ones.
+          const seen = new Set();
+          [...head.querySelectorAll('meta[name], meta[property], link[rel="canonical"]')].reverse().forEach((el) => {
+            const key = `${el.tagName}:${el.getAttribute('name') || el.getAttribute('property') || el.getAttribute('rel')}`;
+            if (seen.has(key)) el.remove();
+            else seen.add(key);
+          });
+        });
         let html = await page.content();
         html = '<!DOCTYPE html>\n' + html.replace(/^<!DOCTYPE html>/i, '');
 

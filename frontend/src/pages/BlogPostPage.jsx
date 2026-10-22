@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Calendar, User, ArrowLeft, ArrowRight, MapPin, Heart, Check, X } from 'lucide-react';
 import axios from 'axios';
+import InstagramEmbed from '@/components/InstagramEmbed';
+import BlogFaq from '@/components/BlogFaq';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -62,6 +64,39 @@ const BlogPostPage = () => {
 
   const isRealWedding = post.post_type === 'real_wedding';
   const gallery = post.gallery_images || [];
+  const SITE = 'https://leomentia-event.fr';
+  const absImg = post.image_url?.startsWith('/') ? `${SITE}${post.image_url}` : post.image_url;
+  const faqItems = (post.faq || []).filter((f) => f.question && f.answer);
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.meta_description || post.excerpt,
+      image: absImg,
+      datePublished: post.created_at,
+      dateModified: post.updated_at || post.created_at,
+      inLanguage: 'fr-FR',
+      mainEntityOfPage: `${SITE}/blog/${post.slug}`,
+      ...(post.focus_keyword ? { keywords: post.focus_keyword } : {}),
+      author: { '@type': 'Person', name: post.author, jobTitle: 'Wedding Planner & Designer', url: SITE },
+      publisher: { '@type': 'Organization', name: 'Léomentia Event', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE}/blog/${post.slug}` },
+      ],
+    },
+    ...(faqItems.length ? [{
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    }] : []),
+  ];
 
   const CtaSection = () => (
     <section className="py-24 lg:py-32 bg-coffee">
@@ -93,9 +128,11 @@ const BlogPostPage = () => {
     <div data-testid="blog-post-page" className="pt-20">
       <Seo
         title={`${post.title} — Léomentia Event`}
-        description={post.excerpt}
+        description={post.meta_description || post.excerpt}
         path={`/blog/${post.slug}`}
         image={post.image_url}
+        type="article"
+        jsonLd={jsonLd}
       />
 
       {/* Hero */}
@@ -166,7 +203,7 @@ const BlogPostPage = () => {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className="prose prose-lg max-w-none font-poppins text-coffee/80 
+            className="blog-content prose prose-lg max-w-none font-poppins text-coffee/80 
                        prose-headings:font-cormorant prose-headings:text-coffee 
                        prose-h2:text-2xl prose-h3:text-xl
                        prose-a:text-gold prose-a:no-underline hover:prose-a:underline
@@ -209,7 +246,7 @@ const BlogPostPage = () => {
       )}
 
       {/* Photo gallery (real wedding) */}
-      {isRealWedding && gallery.length > 0 && (
+      {gallery.length > 0 && (
         <section className="py-16 lg:py-24 bg-white" data-testid="real-wedding-gallery">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -217,7 +254,7 @@ const BlogPostPage = () => {
                 La galerie
               </span>
               <h2 className="font-cormorant text-3xl sm:text-4xl text-coffee">
-                Les plus beaux instants
+                {isRealWedding ? 'Les plus beaux instants' : 'En images'}
               </h2>
               <div className="section-divider mt-6" />
             </div>
@@ -242,6 +279,9 @@ const BlogPostPage = () => {
           </div>
         </section>
       )}
+
+      {post.instagram_url && <InstagramEmbed url={post.instagram_url} />}
+      <BlogFaq faq={faqItems} />
 
       {/* Lightbox */}
       <Dialog open={!!lightbox} onOpenChange={() => setLightbox(null)}>
