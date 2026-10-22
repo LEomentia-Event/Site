@@ -9,8 +9,10 @@ from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional
 import uuid
+import re
 from html import escape
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+import hmac
 import asyncio
 import httpx
 import time
@@ -32,6 +34,7 @@ BREVO_SENDER_NAME = os.environ.get('BREVO_SENDER_NAME', 'Léomentia Event')
 RECIPIENT_EMAIL = os.environ.get('RECIPIENT_EMAIL', 'contact@leomentia-event.fr')
 BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email'
 INSTAGRAM_URL = os.environ.get('INSTAGRAM_URL', 'https://www.instagram.com/leomentia.event/')
+REMINDER_DELAY_HOURS = 48
 QUESTIONNAIRE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeaox4gND8DxI5fViMA8T4cwXs4B5sm90qhyJcynr-65fJeDg/viewform'
 
 # Google Drive gallery configuration
@@ -234,6 +237,10 @@ async def submit_contact_form(form_data: ContactFormCreate):
     contact = ContactForm(**form_data.model_dump())
     doc = contact.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
+
+    doc['reminder_due_at'] = (contact.created_at + timedelta(hours=REMINDER_DELAY_HOURS)).isoformat()
+    doc['questionnaire_completed'] = False
+    doc['reminder_sent'] = False
 
     # Always persist the lead first, so nothing is ever lost even if email fails
     await db.contacts.insert_one(doc)
@@ -1014,6 +1021,161 @@ async def seed_real_wedding(_: dict = Depends(get_admin)):
     await db.blog_posts.update_one({"slug": slug}, {"$set": doc}, upsert=True)
     return {"message": "Real wedding example seeded", "slug": slug}
 
+
+
+# ============== QUESTIONNAIRE REMINDER ==============
+
+def _bearer_ok(request: Request, secret: str) -> bool:
+    auth = request.headers.get("Authorization", "")
+    return auth.startswith("Bearer ") and hmac.compare_digest(auth[7:].encode(), secret.encode())
+
+
+def _reminder_html(first_name: str) -> str:
+    return f"""
+            <div style="font-family: 'Georgia', 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background: #FFFCF8; padding: 40px 32px; color: #3d211a;">
+                <p style="text-align: center; letter-spacing: 4px; text-transform: uppercase; font-size: 12px; color: #99824d; font-family: Arial, sans-serif; margin-bottom: 24px;">
+                    Léomentia Event
+                </p>
+                <p style="font-size: 16px; line-height: 1.7;">Bonjour {escape(first_name)},</p>
+                <p style="font-size: 16px; line-height: 1.7;">
+                    Je reviens vers vous avec un petit rappel en douceur : pour que notre échange soit le plus riche possible, pensez à remplir mon court questionnaire. Il ne vous prendra que quelques minutes et me permettra de découvrir votre projet (date, lieu, nombre d'invités, envies…) avant notre appel.
+                </p>
+                <div style="text-align: center; margin: 32px 0;">
+                    <a href="{QUESTIONNAIRE_URL}" target="_blank" style="display: inline-block; background: #99824d; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 4px;">
+                        Remplir le questionnaire
+                    </a>
+                    <p style="font-family: Arial, sans-serif; font-size: 12px; color: #99824d; margin: 16px 0 0;">
+                        Si le bouton ne fonctionne pas : <a href="{QUESTIONNAIRE_URL}" style="color: #99824d;">{QUESTIONNAIRE_URL}</a>
+                    </p>
+                </div>
+                <p style="font-size: 16px; line-height: 1.7;">
+                    Si vous l'avez rempli entre-temps, merci beaucoup ! Vous pouvez ignorer ce message.
+                </p>
+                <p style="font-size: 16px; line-height: 1.7; margin-top: 28px;">À très bientôt,</p>
+                <p style="font-family: 'Georgia', serif; font-size: 22px; color: #99824d; margin-top: 4px;">Virginie</p>
+                <hr style="border: none; border-top: 1px solid #e6ddcf; margin: 32px 0 16px;" />
+                <p style="text-align: center; font-size: 12px; color: #99824d; font-family: Arial, sans-serif;">
+                    Léomentia Event — Wedding Planner &amp; Designer
+                </p>
+            </div>
+            """
+
+
+async def send_due_reminders() -> int:
+    now = datetime.now(timezone.utc)
+    due = await db.contacts.find({
+        "reminder_due_at": {"$lte": now.isoformat()},
+        "reminder_sent": False,
+        "questionnaire_completed": False,
+    }, {"_id": 0}).to_list(200)
+    sent = 0
+    for c in due:
+        email = c["email"].lower()
+        if await db.questionnaire_responses.find_one({"email": email}):
+            await db.contacts.update_many({"email": {"$regex": f"^{re.escape(email)}$", "$options": "i"}}, {"$set": {"questionnaire_completed": True}})
+            continue
+        # Claim first so overlapping runs never double-send.
+        claim = await db.contacts.update_one({"id": c["id"], "reminder_sent": False}, {"$set": {"reminder_sent": True}})
+        if not claim.modified_count:
+            continue
+        first_name = (c.get("name") or "").split(" ")[0]
+        ok = await send_brevo_email(
+            to_email=c["email"], to_name=c.get("name", ""),
+            subject="Léomentia Event \u2728 Un petit questionnaire pour préparer notre échange",
+            html_content=_reminder_html(first_name),
+            reply_to={"email": RECIPIENT_EMAIL, "name": "Virginie - Léomentia Event"},
+        )
+        attempts = c.get("reminder_attempts", 0) + 1
+        update = {"reminder_attempts": attempts}
+        if ok:
+            update["reminder_sent_at"] = datetime.now(timezone.utc).isoformat()
+            sent += 1
+        elif attempts < 3:
+            update["reminder_sent"] = False
+        await db.contacts.update_one({"id": c["id"]}, {"$set": update})
+    if due:
+        logger.info(f"Questionnaire reminders: {sent} sent / {len(due)} due")
+    return sent
+
+
+_reminder_tasks = set()
+
+
+@api_router.post("/cron/questionnaire-reminders")
+async def cron_questionnaire_reminders(request: Request):
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    if not _bearer_ok(request, os.environ['WEBHOOK_CRON_SECRET']):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    try:
+        envelope = await request.json()
+    except Exception:
+        envelope = {}
+    if not isinstance(envelope, dict):
+        raise HTTPException(status_code=400, detail="Invalid body")
+    run_id = request.headers.get("X-Webhook-Id") or envelope.get("run_id") or str(uuid.uuid4())
+    try:
+        await db.cron_runs.insert_one({"_id": run_id, "at": datetime.now(timezone.utc).isoformat()})
+    except Exception:
+        return {"status": "duplicate"}
+    task = asyncio.create_task(send_due_reminders())
+    _reminder_tasks.add(task)
+    task.add_done_callback(_reminder_tasks.discard)
+    return {"status": "accepted"}
+
+
+class QuestionnaireSubmission(BaseModel):
+    email: EmailStr
+
+
+@api_router.post("/questionnaire/webhook")
+async def questionnaire_webhook(data: QuestionnaireSubmission, request: Request):
+    secret = request.headers.get("X-Form-Secret", "")
+    if not hmac.compare_digest(secret.encode(), os.environ['FORM_WEBHOOK_SECRET'].encode()):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    email = data.email.lower()
+    await db.questionnaire_responses.update_one(
+        {"email": email}, {"$set": {"email": email, "at": datetime.now(timezone.utc).isoformat()}}, upsert=True
+    )
+    res = await db.contacts.update_many(
+        {"email": {"$regex": f"^{re.escape(email)}$", "$options": "i"}}, {"$set": {"questionnaire_completed": True}}
+    )
+    return {"ok": True, "matched": res.matched_count}
+
+
+@api_router.get("/admin/questionnaire-script")
+async def questionnaire_script(_: dict = Depends(get_admin)):
+    site = os.environ['SITE_URL'].rstrip('/')
+    secret = os.environ['FORM_WEBHOOK_SECRET']
+    script = f"""const WEBHOOK_URL = '{site}/api/questionnaire/webhook';
+const SECRET = '{secret}';
+
+function onFormSubmit(e) {{
+  const response = e.response;
+  let email = response.getRespondentEmail();
+  if (!email) {{
+    const items = response.getItemResponses();
+    for (let i = 0; i < items.length; i++) {{
+      const value = String(items[i].getResponse() || '').trim();
+      if (/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) {{ email = value; break; }}
+    }}
+  }}
+  if (!email) return;
+  UrlFetchApp.fetch(WEBHOOK_URL, {{
+    method: 'post',
+    contentType: 'application/json',
+    headers: {{ 'X-Form-Secret': SECRET }},
+    payload: JSON.stringify({{ email: email }}),
+    muteHttpExceptions: true,
+  }});
+}}
+"""
+    stats = {
+        "pending": await db.contacts.count_documents({"reminder_sent": False, "questionnaire_completed": False}),
+        "completed": await db.contacts.count_documents({"questionnaire_completed": True}),
+        "reminded": await db.contacts.count_documents({"reminder_sent_at": {"$exists": True}}),
+        "responses": await db.questionnaire_responses.count_documents({}),
+    }
+    return {"script": script, "stats": stats}
 
 # Include the router in the main app
 app.include_router(api_router)

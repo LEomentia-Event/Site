@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { LogOut, Sparkles, Pencil, Trash2, ExternalLink, MapPin } from 'lucide-react';
+import { LogOut, Sparkles, Pencil, Trash2, ExternalLink, MapPin, BellRing } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { adminApi, errorText, HOTSPOTS } from '@/lib/adminApi';
 import GenerateDialog from '@/components/admin/GenerateDialog';
 import PostEditor from '@/components/admin/PostEditor';
+import QuestionnaireDialog from '@/components/admin/QuestionnaireDialog';
 
 const PostRow = ({ post, onEdit, onDelete }) => (
   <div data-testid={`admin-post-${post.slug}`} className="flex flex-col sm:flex-row sm:items-center gap-4 bg-white rounded-xl border border-coffee/10 p-4">
@@ -41,6 +42,7 @@ export default function AdminDashboard({ onLogout }) {
   const [posts, setPosts] = useState([]);
   const [editing, setEditing] = useState(null);
   const [showGen, setShowGen] = useState(false);
+  const [showQ, setShowQ] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -75,10 +77,11 @@ export default function AdminDashboard({ onLogout }) {
           <p className="font-poppins text-gold text-xs uppercase tracking-[0.2em]">Espace admin</p>
           <h1 className="font-cormorant text-4xl text-coffee">Journal — articles</h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button data-testid="admin-new-ai-btn" onClick={() => setShowGen(true)} className="bg-gold hover:bg-gold/90 text-white">
             <Sparkles className="w-4 h-4 mr-2" />Nouvel article IA
           </Button>
+          <Button data-testid="admin-questionnaire-btn" variant="outline" onClick={() => setShowQ(true)}><BellRing className="w-4 h-4 mr-2" />Relance questionnaire</Button>
           <Button data-testid="admin-logout-btn" variant="outline" onClick={onLogout}><LogOut className="w-4 h-4 mr-2" />Déconnexion</Button>
         </div>
       </div>
@@ -86,6 +89,7 @@ export default function AdminDashboard({ onLogout }) {
         {posts.map((p) => <PostRow key={p.id} post={p} onEdit={setEditing} onDelete={remove} />)}
         {!posts.length && <p className="font-poppins text-coffee/60">Aucun article pour l'instant.</p>}
       </div>
+      <QuestionnaireDialog open={showQ} onOpenChange={setShowQ} />
       <GenerateDialog open={showGen} onOpenChange={setShowGen} onDone={(id) => { setShowGen(false); setEditing(id); }} />
     </div>
   );

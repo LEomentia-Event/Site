@@ -104,3 +104,10 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Questionnaire dans l’email de confirmation
 - Email client (Brevo) : encadré + bouton « Remplir le questionnaire » vers le Google Form (QUESTIONNAIRE_URL dans server.py) + lien texte de secours. Mécanisme d’envoi/retry inchangé.
+
+## 2026-06 — Relance questionnaire 48 h
+- Chaque demande de contact enregistre reminder_due_at (+48 h), questionnaire_completed, reminder_sent.
+- Cron plateforme horaire (.emergent/crons.yml « questionnaire-remind ») → POST /api/cron/questionnaire-reminders (Bearer WEBHOOK_CRON_SECRET, idempotence run_id, traitement en tâche de fond, claim anti-doublon, 3 tentatives max). E-mail Brevo de rappel avec bouton questionnaire.
+- Google Form → Apps Script onFormSubmit → POST /api/questionnaire/webhook (en-tête X-Form-Secret = FORM_WEBHOOK_SECRET) : marque le prospect « rempli » (matching e-mail insensible à la casse, réponses stockées dans questionnaire_responses).
+- Admin : bouton « Relance questionnaire » (compteurs + guide pas à pas + script à copier, GET /api/admin/questionnaire-script).
+- À faire par la cliente : coller le script dans Google Forms + déclencheur, après déploiement.

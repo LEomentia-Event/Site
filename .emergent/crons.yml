@@ -1,0 +1,8 @@
+crons:
+  - name: questionnaire-remind
+    description: "Relance 48 h après la demande les prospects qui n'ont pas rempli le questionnaire"
+    cron: "0 * * * *"
+    endpoint: "{{BASE_URL}}/api/cron/questionnaire-reminders"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true
