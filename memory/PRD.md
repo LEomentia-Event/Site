@@ -98,3 +98,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 ## 2026-06 — Formulaire de contact simplifié
 - 1 colonne, 4 champs : Prénom *, E-mail *, Téléphone (optionnel), Message * + note « champs obligatoires ». Date/lieu/invités supprimés (abordés en appel découverte).
 - Backend : champ phone ajouté, email de notification mis à jour (Prénom/Email/Téléphone/Message), contenu échappé (HTML).
+
+## 2026-06 — Photo « Organisation complète »
+- Remplacée par la photo Drive « ouverture-de-bal-mariage » (WebP 1200x1800, /images/service-organisation-complete.webp) sur Accueil + Services + sitemap.

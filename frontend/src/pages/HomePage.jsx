@@ -355,7 +355,7 @@ const HomePage = () => {
                   'Installation et coordination du jour J',
                 ],
                 image:
-                  '/images/service-complete.webp',
+                  '/images/service-organisation-complete.webp',
               },
               {
                 title: 'Organisation partielle & design',

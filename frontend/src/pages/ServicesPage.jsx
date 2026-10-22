@@ -24,7 +24,7 @@ const ServicesPage = () => {
         'Installation et coordination le jour J',
         'Présence de 8h du matin au dernier invité',
       ],
-      image: '/images/service-complete.webp',
+      image: '/images/service-organisation-complete.webp',
       popular: true,
     },
     {
