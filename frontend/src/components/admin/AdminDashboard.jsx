@@ -83,7 +83,7 @@ export default function AdminDashboard({ onLogout }) {
           <Button data-testid="admin-new-ai-btn" onClick={() => setShowGen(true)} className="bg-gold hover:bg-gold/90 text-white">
             <Sparkles className="w-4 h-4 mr-2" />Nouvel article IA
           </Button>
-          <Button data-testid="admin-covers-btn" variant="outline" onClick={() => setShowCovers(true)}><Images className="w-4 h-4 mr-2" />Couvertures galerie</Button>
+          <Button data-testid="admin-covers-btn" variant="outline" onClick={() => setShowCovers(true)}><Images className="w-4 h-4 mr-2" />Albums galerie</Button>
           <Button data-testid="admin-questionnaire-btn" variant="outline" onClick={() => setShowQ(true)}><BellRing className="w-4 h-4 mr-2" />Relance questionnaire</Button>
           <Button data-testid="admin-logout-btn" variant="outline" onClick={onLogout}><LogOut className="w-4 h-4 mr-2" />Déconnexion</Button>
         </div>

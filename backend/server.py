@@ -509,6 +509,10 @@ async def get_drive_albums(refresh: int = 0):
 
 async def _with_covers(albums):
     covers = {c["album_id"]: c["image_id"] async for c in db.album_covers.find({}, {"_id": 0})}
+    saved = (await db.settings.find_one({"_id": "album_order"}) or {}).get("ids", [])
+    rank = {aid: i for i, aid in enumerate(saved)}
+    # Albums not yet ordered (newly added Drive folders) come first.
+    albums = sorted(albums, key=lambda a: rank.get(a["id"], -1))
     out = []
     for a in albums:
         cover = next((i for i in a["images"] if i["id"] == covers.get(a["id"])), None)
@@ -519,6 +523,16 @@ async def _with_covers(albums):
 class AlbumCover(BaseModel):
     album_id: str
     image_id: Optional[str] = None
+
+
+class AlbumOrder(BaseModel):
+    ids: List[str]
+
+
+@api_router.put("/admin/album-order")
+async def set_album_order(data: AlbumOrder, _: dict = Depends(get_admin)):
+    await db.settings.update_one({"_id": "album_order"}, {"$set": {"ids": data.ids}}, upsert=True)
+    return {"ok": True}
 
 
 @api_router.put("/admin/album-cover")

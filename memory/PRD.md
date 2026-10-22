@@ -117,3 +117,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Couvertures des albums
 - Admin « Couvertures galerie » : choix de la photo de couverture par album (collection album_covers, PUT /api/admin/album-cover ; image_id vide = automatique). /api/drive/albums renvoie cover/cover_id ; GalleryPage utilise cover en priorité.
+
+## 2026-06 — Ordre des albums
+- Admin « Albums galerie » : flèches haut/bas pour ordonner les albums (settings._id=album_order, PUT /api/admin/album-order). Nouveaux dossiers Drive non classés affichés en premier. Ordre actuel : Elégant noir et blanc en 1er.
