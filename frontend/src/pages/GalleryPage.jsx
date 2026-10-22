@@ -97,7 +97,7 @@ const GalleryPage = () => {
   const allImages = albums.flatMap((a) => a.images || []);
   const hasUniverses = albums.length > 1;
 
-  const coverOf = (a) => a?.images?.[0]?.thumb || a?.videos?.[0]?.thumb || null;
+  const coverOf = (a) => a?.cover || a?.images?.[0]?.thumb || a?.videos?.[0]?.thumb || null;
   const countLabel = (a) => {
     const p = a?.count || (a?.images?.length || 0);
     const v = a?.video_count || (a?.videos?.length || 0);

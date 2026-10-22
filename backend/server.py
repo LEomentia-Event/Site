@@ -495,16 +495,39 @@ async def get_drive_albums(refresh: int = 0):
         return {"configured": False, "albums": []}
     now = time.time()
     if not refresh and _drive_cache["data"] is not None and (now - _drive_cache["ts"] < DRIVE_CACHE_TTL):
-        return {"configured": True, "cached": True, "albums": _drive_cache["data"]}
+        return {"configured": True, "cached": True, "albums": await _with_covers(_drive_cache["data"])}
     try:
         albums = await fetch_drive_albums()
         _drive_cache["data"] = albums
         _drive_cache["ts"] = now
-        return {"configured": True, "cached": False, "albums": albums}
+        return {"configured": True, "cached": False, "albums": await _with_covers(albums)}
     except HTTPException:
         if _drive_cache["data"] is not None:
-            return {"configured": True, "cached": True, "albums": _drive_cache["data"]}
+            return {"configured": True, "cached": True, "albums": await _with_covers(_drive_cache["data"])}
         raise
+
+
+async def _with_covers(albums):
+    covers = {c["album_id"]: c["image_id"] async for c in db.album_covers.find({}, {"_id": 0})}
+    out = []
+    for a in albums:
+        cover = next((i for i in a["images"] if i["id"] == covers.get(a["id"])), None)
+        out.append({**a, "cover_id": cover["id"] if cover else None, "cover": cover["thumb"] if cover else None})
+    return out
+
+
+class AlbumCover(BaseModel):
+    album_id: str
+    image_id: Optional[str] = None
+
+
+@api_router.put("/admin/album-cover")
+async def set_album_cover(data: AlbumCover, _: dict = Depends(get_admin)):
+    if data.image_id:
+        await db.album_covers.update_one({"album_id": data.album_id}, {"$set": data.model_dump()}, upsert=True)
+    else:
+        await db.album_covers.delete_one({"album_id": data.album_id})
+    return {"ok": True}
 
 
 async def _drive_folder_videos(folder_id: str):

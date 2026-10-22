@@ -114,3 +114,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Bio : formation
 - Section « À propos » (accueil) : paragraphe formation professionnelle de 8 mois auprès de Next Step, programme de Manon (ancienne wedding planner, fondatrice des Inséparables), lien Instagram.
+
+## 2026-06 — Couvertures des albums
+- Admin « Couvertures galerie » : choix de la photo de couverture par album (collection album_covers, PUT /api/admin/album-cover ; image_id vide = automatique). /api/drive/albums renvoie cover/cover_id ; GalleryPage utilise cover en priorité.
