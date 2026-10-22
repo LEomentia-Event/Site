@@ -41,7 +41,7 @@ const PrivacyPage = () => {
 
           <Section title="Responsable du traitement">
             <p>
-              Virginie Bocquelet (LEOMENTIA), entrepreneur individuel.
+              LEOMENTIA (Léomentia Event), entrepreneur individuel — identité complète dans les mentions légales.
               <br />
               39 B rue Émile Zola, 59135 Bellaing.
             </p>
@@ -72,7 +72,7 @@ const PrivacyPage = () => {
 
           <Section title="Destinataires des données">
             <p>
-              Vos données sont exclusivement destinées à Virginie Bocquelet
+              Vos données sont exclusivement destinées à Léomentia Event
               (LEOMENTIA) et ne sont ni cédées ni vendues à des tiers.
             </p>
           </Section>

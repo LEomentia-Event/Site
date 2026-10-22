@@ -118,7 +118,7 @@ class BlogPost(BaseModel):
     content: str
     image_url: Optional[str] = None
     category: str
-    author: str = "Virginie Bocquelet"
+    author: str = "Virginie"
     is_published: bool = True
     post_type: str = "article"  # "article" | "real_wedding"
     couple_names: Optional[str] = None
@@ -137,7 +137,7 @@ class BlogPostCreate(BaseModel):
     content: str
     image_url: Optional[str] = None
     category: str
-    author: str = "Virginie Bocquelet"
+    author: str = "Virginie"
     is_published: bool = True
     post_type: str = "article"
     couple_names: Optional[str] = None
@@ -808,7 +808,7 @@ async def seed_data():
 <p>Un wedding planner peut vous faire gagner un temps précieux et vous éviter bien des erreurs. C'est un investissement qui vaut la peine.</p>""",
             "image_url": "/images/blog-organiser.webp",
             "category": "Organisation",
-            "author": "Virginie Bocquelet",
+            "author": "Virginie",
             "is_published": True,
             "created_at": datetime.now(timezone.utc).isoformat()
         },
@@ -832,7 +832,7 @@ async def seed_data():
 <p>Au-delà du temps économisé, un wedding planner vous fait bénéficier de son réseau de prestataires, de tarifs négociés et de son expertise pour éviter les erreurs coûteuses.</p>""",
             "image_url": "/images/blog-cout.webp",
             "category": "Budget",
-            "author": "Virginie Bocquelet",
+            "author": "Virginie",
             "is_published": True,
             "created_at": datetime.now(timezone.utc).isoformat()
         },
@@ -860,7 +860,7 @@ async def seed_data():
 <p>Les derniers jours avant le mariage sont intenses. Gardez de l'énergie pour le jour J !</p>""",
             "image_url": "/images/showcase.webp",
             "category": "Conseils",
-            "author": "Virginie Bocquelet",
+            "author": "Virginie",
             "is_published": True,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
@@ -971,7 +971,7 @@ async def seed_real_wedding():
         ),
         "image_url": gallery[0],
         "category": "Mariage réel",
-        "author": "Virginie Bocquelet",
+        "author": "Virginie",
         "is_published": True,
         "post_type": "real_wedding",
         "couple_names": "Marie & Alex",

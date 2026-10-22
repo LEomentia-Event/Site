@@ -56,7 +56,7 @@ const HomePage = () => {
     <div data-testid="home-page" className="overflow-hidden">
       <Seo
         title="Léomentia Event — Wedding Planner & Designer | Organisez votre mariage sans stress"
-        description="Virginie Bocquelet, wedding planner & designer. Organisation complète, partielle et coordination jour J pour un mariage élégant, fluide et sans stress. Réservez votre appel découverte gratuit."
+        description="Virginie, wedding planner & designer. Organisation complète, partielle et coordination jour J pour un mariage élégant, fluide et sans stress. Réservez votre appel découverte gratuit."
         path="/"
       />
       {/* Hero Section */}
@@ -211,7 +211,7 @@ const HomePage = () => {
               <div className="aspect-[4/5] rounded-lg overflow-hidden img-zoom">
                 <img
                   src="/images/virginie-portrait.webp"
-                  alt="Virginie Bocquelet - Wedding Planner & Designer"
+                  alt="Virginie - Wedding Planner & Designer"
                   width="1200"
                   height="1799"
                   loading="lazy"

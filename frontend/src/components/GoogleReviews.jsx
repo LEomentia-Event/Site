@@ -9,6 +9,11 @@ const GOOGLE_PLACE_URL = 'https://share.google/RnHw6giYQDWTgyeXV';
 const FALLBACK_RATING = 5.0;
 const FALLBACK_TOTAL = 4;
 
+const shortName = (name = '') => {
+  const [first, ...rest] = name.trim().split(/\s+/);
+  return rest.length ? `${first} ${rest.map((w) => `${w.charAt(0)}.`).join(' ')}` : first;
+};
+
 const GoogleLogo = ({ className = 'w-5 h-5' }) => (
   <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09Z" />
@@ -92,7 +97,7 @@ const GoogleReviews = () => {
                     {r.author_photo ? (
                       <img
                         src={r.author_photo}
-                        alt={r.author_name}
+                        alt={shortName(r.author_name)}
                         width="44"
                         height="44"
                         loading="lazy"
@@ -106,7 +111,7 @@ const GoogleReviews = () => {
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-poppins text-sm font-medium text-coffee truncate">
-                        {r.author_name}
+                        {shortName(r.author_name)}
                       </p>
                       <p className="font-poppins text-xs text-coffee/50">{r.relative_time}</p>
                     </div>

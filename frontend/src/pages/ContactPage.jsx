@@ -60,7 +60,7 @@ const ContactPage = () => {
     <div data-testid="contact-page" className="pt-20">
       <Seo
         title="Contact — Léomentia Event | Réservez votre appel découverte"
-        description="Parlons de votre mariage. Contactez Virginie Bocquelet, wedding planner & designer, ou réservez directement un appel découverte gratuit de 30 minutes."
+        description="Parlons de votre mariage. Contactez Virginie, wedding planner & designer, ou réservez directement un appel découverte gratuit de 30 minutes."
         path="/contact"
       />
       {/* Hero */}

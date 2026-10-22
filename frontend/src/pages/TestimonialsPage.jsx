@@ -7,7 +7,7 @@ const TestimonialsPage = () => {
     <div data-testid="testimonials-page" className="pt-20">
       <Seo
         title="Avis clients — Léomentia Event"
-        description="Les avis Google des couples accompagnés par Virginie Bocquelet dans l'organisation de leur mariage. Découvrez leurs retours vérifiés sur Léomentia Event."
+        description="Les avis Google des couples accompagnés par Virginie dans l'organisation de leur mariage. Découvrez leurs retours vérifiés sur Léomentia Event."
         path="/temoignages"
       />
       {/* Hero */}

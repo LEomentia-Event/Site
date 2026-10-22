@@ -81,3 +81,7 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - P2 : Intégrer les vraies photos de mariage fournies par la cliente dans la galerie/seed.
 - P2 : Nettoyer les champs `price` inutilisés dans les tableaux de données de ServicesPage/HomePage.
 - P2 : Envisager un embed Calendly (iframe) sur la page Contact en plus des boutons.
+
+## 2026-06 — Nom « Bocquelet » masqué
+- Nom retiré partout (SEO meta, JSON-LD, manifest, alt, auteur des articles en base + seed, politique de confidentialité, noms des avis Google abrégés en « Prénom N. ») ; conservé uniquement dans /mentions-legales.
+- Exceptions non visibles : URL Calendly (identifiant du compte) et nom du destinataire de l’email Brevo interne.
