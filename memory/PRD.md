@@ -126,3 +126,8 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Crédits liens
 - Crédit photo Samuel Bocquillon → lien samuelbocquillon.com (3 albums). Crédit vidéo Nathan Moura → nathanmourafilms.com (album Strawberry Matcha : sous le titre, en-tête Vidéos, lecteur vidéo). VIDEO_CREDITS dans GalleryPage.jsx.
+
+## 2026-10 — Correctif Brevo production
+- Cause 1 : BREVO_SENDER_EMAIL (live) = adresse Gmail non validée → e-mails prospects rejetés. Corrigé par la cliente : contact@leomentia-event.fr (expéditeur validé, domaine SPF/DKIM/DMARC OK).
+- Cause 2 : contact@leomentia-event.fr en liste noire Brevo (hard bounce du 13/09, boîte inexistante à l’époque) → notifications bloquées. Débloqué via API, test délivré.
+- Build cloud : Chromium installé via apk (image Alpine) pour le prérendu.
