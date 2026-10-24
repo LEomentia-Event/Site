@@ -123,3 +123,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-06 — Galerie : défilement
 - Ouvrir un album fait défiler directement jusqu’au titre + 1re photo (plus de retour en haut de page) ; « Retour aux univers » ramène à la grille des albums.
+
+## 2026-06 — Crédits liens
+- Crédit photo Samuel Bocquillon → lien samuelbocquillon.com (3 albums). Crédit vidéo Nathan Moura → nathanmourafilms.com (album Strawberry Matcha : sous le titre, en-tête Vidéos, lecteur vidéo). VIDEO_CREDITS dans GalleryPage.jsx.

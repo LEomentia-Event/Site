@@ -2,7 +2,7 @@ import { Seo } from '@/components/Seo';
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera, Video } from 'lucide-react';
 import InteractiveShowcase from '@/components/InteractiveShowcase';
 import axios from 'axios';
 
@@ -37,15 +37,20 @@ const PHOTO_CREDITS = [
   { keys: ['romantisme', 'fleuri', 'strawberry', 'matcha', 'noir et blanc'], name: 'Samuel Bocquillon Photographe', url: 'https://www.samuelbocquillon.com/' },
 ];
 
-const creditFor = (name) => {
-  const n = norm(name || '');
-  const match = PHOTO_CREDITS.find((c) => c.keys.some((k) => n.includes(k)));
-  return match || null;
-};
+const VIDEO_CREDITS = [
+  { keys: ['strawberry', 'matcha'], name: 'Nathan Moura', url: 'https://www.nathanmourafilms.com/' },
+];
 
-const CreditName = ({ credit, className }) =>
+const findCredit = (list, name) => {
+  const n = norm(name || '');
+  return list.find((c) => c.keys.some((k) => n.includes(k))) || null;
+};
+const creditFor = (name) => findCredit(PHOTO_CREDITS, name);
+const videoCreditFor = (name) => findCredit(VIDEO_CREDITS, name);
+
+const CreditName = ({ credit, className, testId = 'gallery-photo-credit-link' }) =>
   credit.url ? (
-    <a href={credit.url} target="_blank" rel="noopener noreferrer" data-testid="gallery-photo-credit-link" className={className}>
+    <a href={credit.url} target="_blank" rel="noopener noreferrer" data-testid={testId} className={className}>
       {credit.name}
     </a>
   ) : (
@@ -285,6 +290,12 @@ const GalleryPage = () => {
                     Crédit photo · <CreditName credit={creditFor(activeAlbum?.name)} className="underline decoration-coffee/30 underline-offset-2 hover:text-gold hover:decoration-gold transition-colors" />
                   </p>
                 )}
+                {videoCreditFor(activeAlbum?.name) && (activeAlbum?.videos || []).length > 0 && (
+                  <p data-testid="gallery-video-credit" className="font-poppins text-xs text-coffee/45 italic mt-1">
+                    <Video className="inline w-3 h-3 mr-1 -mt-0.5" strokeWidth={1.5} />
+                    Crédit vidéo · <CreditName credit={videoCreditFor(activeAlbum?.name)} testId="gallery-video-credit-link" className="underline decoration-coffee/30 underline-offset-2 hover:text-gold hover:decoration-gold transition-colors" />
+                  </p>
+                )}
               </div>
               <span data-testid="gallery-photo-count" className="font-poppins text-sm text-coffee/60 whitespace-nowrap">
                 {countLabel(activeAlbum)}
@@ -321,6 +332,11 @@ const GalleryPage = () => {
                     Vidéos
                   </span>
                   <span className="ml-4 h-px flex-1 bg-coffee/10" />
+                  {videoCreditFor(activeAlbum?.name) && (
+                    <span className="ml-4 font-poppins text-xs text-coffee/45 italic">
+                      Crédit vidéo · <CreditName credit={videoCreditFor(activeAlbum?.name)} testId="album-videos-credit-link" className="underline decoration-coffee/30 underline-offset-2 hover:text-gold hover:decoration-gold transition-colors" />
+                    </span>
+                  )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {currentVideos.map((video, index) => (
@@ -441,6 +457,12 @@ const GalleryPage = () => {
                 style={{ border: 'none' }}
               />
             </div>
+          )}
+          {selectedVideo && videoCreditFor(activeAlbum?.name) && (
+            <p className="text-center font-poppins text-xs text-white/45 italic pb-3">
+              <Video className="inline w-3 h-3 mr-1 -mt-0.5" strokeWidth={1.5} />
+              Crédit vidéo · <CreditName credit={videoCreditFor(activeAlbum?.name)} testId="video-lightbox-credit-link" className="underline decoration-white/30 underline-offset-2 hover:text-white transition-colors" />
+            </p>
           )}
         </DialogContent>
       </Dialog>
