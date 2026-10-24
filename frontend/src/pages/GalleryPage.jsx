@@ -32,7 +32,7 @@ const taglineFor = (name) => {
 };
 
 const PHOTO_CREDITS = [
-  { keys: ['printaniere', 'douceur'], name: "L'Instant T Photographie" },
+  { keys: ['printaniere', 'douceur'], name: "L'Instant T Photographie", url: 'https://www.linstant-t-photographie.com/' },
   { keys: ['intimiste'], name: 'Clément Lepan Photographie' },
   { keys: ['romantisme', 'fleuri', 'strawberry', 'matcha', 'noir et blanc'], name: 'Samuel Bocquillon Photographe', url: 'https://www.samuelbocquillon.com/' },
 ];
