@@ -34,16 +34,23 @@ const taglineFor = (name) => {
 const PHOTO_CREDITS = [
   { keys: ['printaniere', 'douceur'], name: "L'Instant T Photographie" },
   { keys: ['intimiste'], name: 'Clément Lepan Photographie' },
-  { keys: ['romantisme', 'fleuri'], name: 'Samuel Bocquillon Photographe' },
-  { keys: ['strawberry', 'matcha'], name: 'Samuel Bocquillon Photographe' },
-  { keys: ['noir et blanc'], name: 'Samuel Bocquillon Photographe' },
+  { keys: ['romantisme', 'fleuri', 'strawberry', 'matcha', 'noir et blanc'], name: 'Samuel Bocquillon Photographe', url: 'https://www.samuelbocquillon.com/' },
 ];
 
 const creditFor = (name) => {
   const n = norm(name || '');
   const match = PHOTO_CREDITS.find((c) => c.keys.some((k) => n.includes(k)));
-  return match ? match.name : null;
+  return match || null;
 };
+
+const CreditName = ({ credit, className }) =>
+  credit.url ? (
+    <a href={credit.url} target="_blank" rel="noopener noreferrer" data-testid="gallery-photo-credit-link" className={className}>
+      {credit.name}
+    </a>
+  ) : (
+    credit.name
+  );
 
 const GalleryPage = () => {
   const [albums, setAlbums] = useState([]);
@@ -275,7 +282,7 @@ const GalleryPage = () => {
                     className="font-poppins text-xs text-coffee/45 italic mt-1"
                   >
                     <Camera className="inline w-3 h-3 mr-1 -mt-0.5" strokeWidth={1.5} />
-                    Crédit photo · {creditFor(activeAlbum?.name)}
+                    Crédit photo · <CreditName credit={creditFor(activeAlbum?.name)} className="underline decoration-coffee/30 underline-offset-2 hover:text-gold hover:decoration-gold transition-colors" />
                   </p>
                 )}
               </div>
@@ -399,7 +406,7 @@ const GalleryPage = () => {
                 {creditFor(activeAlbum?.name) && (
                   <p className="text-center font-poppins text-xs text-white/45 italic mt-3">
                     <Camera className="inline w-3 h-3 mr-1 -mt-0.5" strokeWidth={1.5} />
-                    Crédit photo · {creditFor(activeAlbum?.name)}
+                    Crédit photo · <CreditName credit={creditFor(activeAlbum?.name)} className="underline decoration-white/30 underline-offset-2 hover:text-white transition-colors" />
                   </p>
                 )}
               </div>
