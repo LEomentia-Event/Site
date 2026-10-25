@@ -134,3 +134,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-10 — Accueil : vrais avis Google
 - Section « Témoignages — Ce que disent les mariés » de l’accueil : remplace les 3 témoignages fictifs (/api/testimonials) par le composant GoogleReviews (note 5.0, 10 avis, défilement). Plus aucun avis fictif affiché sur le site.
+
+## 2026-10 — Favicon symbole
+- Favicon = symbole Léomentia (3 traits, vectoriel depuis LOGO_EVENT_BLANC_OR.svg) : favicon.svg (marron, or en mode sombre), favicon.ico 16/32/48, PNG 16/32, apple-touch 180 et icônes PWA 192/512 sur fond crème. Liens versionnés ?v=2.
