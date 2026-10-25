@@ -6,6 +6,8 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
+import json
+import hashlib
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional
 import uuid
@@ -1224,6 +1226,38 @@ app.include_router(admin_public_router)
 @app.on_event("startup")
 async def startup_seed_admin():
     await seed_admin()
+    await import_content_snapshot()
+
+
+async def import_content_snapshot():
+    # Syncs preview content (exported by scripts/export_content.py) once per snapshot version.
+    path = ROOT_DIR / 'content_snapshot.json'
+    if not path.exists():
+        return
+    raw = path.read_bytes()
+    version = hashlib.sha256(raw).hexdigest()
+    if (await db.settings.find_one({"_id": "content_snapshot"}) or {}).get("version") == version:
+        return
+    data = json.loads(raw)
+    posts = data.get("blog_posts", [])
+    claimed = [p["showcase_hotspot"] for p in posts if p.get("showcase_hotspot")]
+    slugs = [p["slug"] for p in posts]
+    if claimed:
+        await db.blog_posts.update_many(
+            {"showcase_hotspot": {"$in": claimed}, "slug": {"$nin": slugs}}, {"$set": {"showcase_hotspot": None}}
+        )
+    for p in posts:
+        await db.blog_posts.replace_one({"slug": p["slug"]}, p, upsert=True)
+    for c in data.get("album_covers", []):
+        await db.album_covers.replace_one({"album_id": c["album_id"]}, c, upsert=True)
+    if data.get("album_order"):
+        await db.settings.update_one({"_id": "album_order"}, {"$set": {"ids": data["album_order"]}}, upsert=True)
+    await db.settings.update_one(
+        {"_id": "content_snapshot"},
+        {"$set": {"version": version, "imported_at": datetime.now(timezone.utc).isoformat()}},
+        upsert=True,
+    )
+    logger.info(f"Content snapshot imported: {len(posts)} posts, {len(data.get('album_covers', []))} covers")
 
 app.add_middleware(
     CORSMiddleware,

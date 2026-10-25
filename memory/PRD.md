@@ -137,3 +137,8 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-10 — Favicon symbole
 - Favicon = symbole Léomentia (3 traits, vectoriel depuis LOGO_EVENT_BLANC_OR.svg) : favicon.svg (marron, or en mode sombre), favicon.ico 16/32/48, PNG 16/32, apple-touch 180 et icônes PWA 192/512 sur fond crème. Liens versionnés ?v=2.
+
+## 2026-10 — Synchro contenu aperçu → production
+- backend/scripts/export_content.py exporte blog_posts + album_covers + album_order vers backend/content_snapshot.json (à relancer avant chaque déploiement si du contenu a été modifié dans l’aperçu).
+- Au démarrage, import_content_snapshot() (server.py) importe le snapshot une seule fois par version (hash dans settings.content_snapshot) : upsert des articles par slug, libère les points « + » réclamés, couvertures + ordre des albums. Les articles propres à la prod sont conservés ; les modifs faites en prod restent tant que le snapshot ne change pas.
+- Non synchronisé volontairement : demandes de contact, questionnaires, comptes admin.
