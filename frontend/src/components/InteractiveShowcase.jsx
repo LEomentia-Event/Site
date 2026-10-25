@@ -14,6 +14,23 @@ const DEFAULT_HOTSPOTS = [
   { key: 'coordination', x: 78, y: 48, title: 'Coordination des prestataires', desc: 'Le jour J orchestré, sans le moindre stress.' },
 ];
 
+const HotspotContent = ({ h, testId }) => (
+  <>
+    <p className="font-cormorant text-lg text-coffee leading-snug pr-6">{h.title}</p>
+    <p className="font-poppins text-sm text-coffee/70 mt-1">{h.desc}</p>
+    {h.link && (
+      <Link
+        to={h.link}
+        data-testid={testId}
+        className="inline-flex items-center mt-3 font-poppins text-sm text-gold hover:text-gold-dark transition-colors"
+      >
+        Lire l'article
+        <ArrowRight className="w-4 h-4 ml-1" strokeWidth={1.5} />
+      </Link>
+    )}
+  </>
+);
+
 const InteractiveShowcase = ({
   image = DEFAULT_IMAGE,
   hotspots = DEFAULT_HOTSPOTS,
@@ -23,6 +40,7 @@ const InteractiveShowcase = ({
 }) => {
   const [active, setActive] = useState(null);
   const [links, setLinks] = useState({});
+  const withLink = (spot) => ({ ...spot, link: links[spot.key] || spot.link });
 
   useEffect(() => {
     axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/blog-showcase`).then((r) => setLinks(r.data || {})).catch(() => {});
@@ -56,7 +74,7 @@ const InteractiveShowcase = ({
           <div className="absolute inset-0 bg-coffee/10" />
 
           {hotspots.map((spot, i) => {
-            const h = { ...spot, link: links[spot.key] || spot.link };
+            const h = withLink(spot);
             const isOpen = active === i;
             const openLeft = h.x > 60; // ouvre la carte vers la gauche si proche du bord droit
             return (
@@ -87,30 +105,33 @@ const InteractiveShowcase = ({
                 {isOpen && (
                   <div
                     data-testid={`hotspot-card-${i}`}
-                    className={`absolute z-20 w-60 bg-cream rounded-lg shadow-xl p-4 top-1/2 -translate-y-1/2 ${
+                    className={`hidden sm:block absolute z-20 w-60 bg-cream rounded-lg shadow-xl p-4 top-1/2 -translate-y-1/2 ${
                       openLeft ? 'right-12' : 'left-12'
                     }`}
                   >
-                    <p className="font-cormorant text-lg text-coffee leading-snug">
-                      {h.title}
-                    </p>
-                    <p className="font-poppins text-sm text-coffee/70 mt-1">{h.desc}</p>
-                    {h.link && (
-                      <Link
-                        to={h.link}
-                        data-testid={`hotspot-link-${i}`}
-                        className="inline-flex items-center mt-3 font-poppins text-sm text-gold hover:text-gold-dark transition-colors"
-                      >
-                        Lire l'article
-                        <ArrowRight className="w-4 h-4 ml-1" strokeWidth={1.5} />
-                      </Link>
-                    )}
+                    <HotspotContent h={h} testId={`hotspot-link-${i}`} />
                   </div>
                 )}
               </div>
             );
           })}
         </div>
+
+        {/* Mobile : la carte s'affiche sous l'image, sinon elle est rognée par le cadre. */}
+        {active !== null && (
+          <div data-testid="hotspot-card-mobile" className="sm:hidden relative mt-4 bg-cream rounded-lg shadow-xl p-4">
+            <button
+              type="button"
+              aria-label="Fermer"
+              data-testid="hotspot-card-mobile-close"
+              onClick={() => setActive(null)}
+              className="absolute top-3 right-3 text-coffee/50 hover:text-coffee"
+            >
+              <X className="w-4 h-4" strokeWidth={2} />
+            </button>
+            <HotspotContent h={withLink(hotspots[active])} testId={`hotspot-link-mobile-${active}`} />
+          </div>
+        )}
       </div>
     </section>
   );
