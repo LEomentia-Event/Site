@@ -839,7 +839,7 @@ async def seed_data(_: dict = Depends(get_admin)):
             "wedding_date": "Septembre 2024",
             "content": "Une organisation impeccable du début à la fin. Virginie a su comprendre nos attentes et créer un mariage qui nous ressemblait vraiment. Son professionnalisme et sa bienveillance ont fait toute la différence.",
             "rating": 5,
-            "image_url": "/images/virginie-portrait.webp",
+            "image_url": "/images/wedding-planner-valenciennes.webp",
             "is_featured": True,
             "created_at": datetime.now(timezone.utc).isoformat()
         },

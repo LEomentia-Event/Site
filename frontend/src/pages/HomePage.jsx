@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import GoogleReviews from '@/components/GoogleReviews';
+import HomeFaq, { homeFaqJsonLd } from '@/components/HomeFaq';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -41,9 +42,10 @@ const HomePage = () => {
   return (
     <div data-testid="home-page" className="overflow-hidden">
       <Seo
-        title="Léomentia Event — Wedding Planner & Designer | Organisez votre mariage sans stress"
-        description="Virginie, wedding planner & designer. Organisation complète, partielle et coordination jour J pour un mariage élégant, fluide et sans stress. Réservez votre appel découverte gratuit."
+        title="Wedding Planner Valenciennes | Léomentia Event"
+        description="Wedding planner à Valenciennes et en Hauts-de-France : organisation complète, partielle ou coordination jour J. Réservez votre appel découverte gratuit."
         path="/"
+        jsonLd={homeFaqJsonLd}
       />
       {/* Hero Section */}
       <section
@@ -53,8 +55,8 @@ const HomePage = () => {
         <div className="absolute inset-0 overflow-hidden">
           <img
             src={HERO_POSTER}
-            alt=""
-            aria-hidden="true"
+            alt="Mariage élégant organisé par une wedding planner à Valenciennes"
+            fetchPriority="high"
             width="1080"
             height="1920"
             className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
@@ -82,16 +84,16 @@ const HomePage = () => {
           <span className="inline-block font-poppins text-peach text-xs sm:text-sm uppercase tracking-[0.4em] mb-8 opacity-0 animate-fade-in animate-delay-100">
             Wedding Planner & Designer
           </span>
-          <h1 className="font-cormorant font-light text-5xl sm:text-6xl lg:text-8xl text-white leading-[1.05] mb-8 opacity-0 animate-fade-in-up animate-delay-200">
-            Organisez votre mariage
-            <br />
+          <h1 className="font-cormorant font-light text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.1] mb-8 opacity-0 animate-fade-in-up animate-delay-200">
+            <span className="block text-2xl sm:text-4xl lg:text-5xl mb-3">Wedding planner à Valenciennes :</span>{' '}
+            organisez votre mariage{' '}
             <span className="italic text-peach">sans stress</span>
           </h1>
           <p className="font-poppins text-lg sm:text-xl text-white/90 max-w-2xl mx-auto mb-12 leading-relaxed opacity-0 animate-fade-in-up animate-delay-300">
-            Je suis Virginie, Wedding Planner & Designer chez Léomentia Event.
-            J'accompagne les futurs mariés qui souhaitent se libérer de la
-            charge mentale et vivre un mariage fluide, élégant et parfaitement
-            orchestré.
+            Je suis Virginie, wedding planner & designer à Valenciennes.
+            J'accompagne les futurs mariés des Hauts-de-France qui veulent se
+            libérer de la charge mentale et vivre un mariage fluide, élégant et
+            parfaitement orchestré.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-in-up animate-delay-400">
             <Link to="/services">
@@ -131,9 +133,9 @@ const HomePage = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-4">
-              L'organisation d'un mariage peut
+              Votre mariage dans les Hauts-de-France,
               <br />
-              vite devenir un casse-tête
+              sans la charge mentale
             </h2>
             <div className="section-divider mt-6"></div>
           </div>
@@ -196,8 +198,8 @@ const HomePage = () => {
             <div className="relative">
               <div className="aspect-[4/5] rounded-lg overflow-hidden img-zoom">
                 <img
-                  src="/images/virginie-portrait.webp"
-                  alt="Virginie - Wedding Planner & Designer"
+                  src="/images/wedding-planner-valenciennes.webp"
+                  alt="Virginie, wedding planner et designer à Valenciennes"
                   width="1200"
                   height="1799"
                   loading="lazy"
@@ -213,17 +215,15 @@ const HomePage = () => {
                 À propos
               </span>
               <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-8">
-                Une wedding planner à vos côtés pour sécuriser chaque détail
+                Une wedding planner à Valenciennes pour sécuriser chaque détail
               </h2>
               <div className="space-y-6 font-poppins text-coffee/80 leading-relaxed">
                 <p>
                   Je suis <strong className="text-coffee">Virginie</strong>,
-                  fondatrice de Léomentia Event.
-                </p>
-                <p>
-                  Ancienne opticienne, j'ai gardé la rigueur et la précision de
-                  mon ancien métier, mais je les mets aujourd'hui au service des
-                  moments de vie les plus précieux.
+                  fondatrice de Léomentia Event, wedding planner à Valenciennes
+                  et dans toute la région Hauts-de-France. Ancienne opticienne,
+                  j'ai gardé la rigueur et la précision de mon ancien métier
+                  pour les mettre au service de votre mariage.
                 </p>
                 <p>
                   Entre 2019 et 2021, j'ai accompagné une Wedding Planner &
@@ -336,7 +336,7 @@ const HomePage = () => {
               Services
             </span>
             <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-4">
-              Mes accompagnements
+              Mes accompagnements : organisation, design et coordination jour J
             </h2>
             <div className="section-divider mt-6"></div>
             <p data-testid="services-price-mention-home" className="font-poppins text-gold text-lg tracking-wide mt-6">
@@ -347,7 +347,8 @@ const HomePage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
-                title: 'Organisation complète',
+                title: 'Organisation complète de mariage',
+                alt: 'Organisation complète de mariage dans les Hauts-de-France',
                 price: '4 500€',
                 description:
                   'Pour les couples qui souhaitent une tranquillité totale.',
@@ -359,10 +360,11 @@ const HomePage = () => {
                   'Installation et coordination du jour J',
                 ],
                 image:
-                  '/images/service-organisation-complete.webp',
+                  '/images/organisation-mariage-hauts-de-france.webp',
               },
               {
-                title: 'Organisation partielle & design',
+                title: 'Organisation partielle & scénographie',
+                alt: 'Scénographie et design de mariage',
                 price: '2 900€',
                 description:
                   "Idéal si vous avez déjà commencé l'organisation mais souhaitez un accompagnement professionnel pour finaliser.",
@@ -377,6 +379,7 @@ const HomePage = () => {
               },
               {
                 title: 'Coordination jour J',
+                alt: 'Coordination jour J de mariage',
                 price: '1 200€',
                 description:
                   'Je prends les rênes quelques mois avant pour sécuriser chaque détail.',
@@ -391,6 +394,7 @@ const HomePage = () => {
               },
               {
                 title: 'Accompagnement sur mesure',
+                alt: 'Accompagnement sur mesure pour votre mariage',
                 price: 'Sur devis',
                 description:
                   'Des prestations à la carte selon vos besoins spécifiques.',
@@ -411,7 +415,7 @@ const HomePage = () => {
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={service.alt}
                     width="1200"
                     height="900"
                     loading="lazy"
@@ -472,7 +476,7 @@ const HomePage = () => {
               Processus
             </span>
             <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-4">
-              Comment je vous accompagne
+              Comment se déroule l'organisation de votre mariage
             </h2>
             <div className="section-divider mt-6"></div>
           </div>
@@ -534,7 +538,7 @@ const HomePage = () => {
                 Témoignages
               </span>
               <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-4">
-                Ce que disent les mariés
+                Témoignages de mariés
               </h2>
               <div className="section-divider mt-6"></div>
             </div>
@@ -559,6 +563,8 @@ const HomePage = () => {
         </section>
       )}
 
+      <HomeFaq />
+
       {/* CTA Section */}
       <section
         data-testid="cta-section"
@@ -574,7 +580,7 @@ const HomePage = () => {
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-white mb-6">
-            Et si on parlait de votre mariage ?
+            Et si on parlait de votre mariage à Valenciennes ?
           </h2>
           <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
             Je vous propose un appel découverte gratuit pour faire le point sur

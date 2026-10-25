@@ -142,3 +142,10 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - backend/scripts/export_content.py exporte blog_posts + album_covers + album_order vers backend/content_snapshot.json (à relancer avant chaque déploiement si du contenu a été modifié dans l’aperçu).
 - Au démarrage, import_content_snapshot() (server.py) importe le snapshot une seule fois par version (hash dans settings.content_snapshot) : upsert des articles par slug, libère les points « + » réclamés, couvertures + ordre des albums. Les articles propres à la prod sont conservés ; les modifs faites en prod restent tant que le snapshot ne change pas.
 - Non synchronisé volontairement : demandes de contact, questionnaires, comptes admin.
+
+## 2026-10 — SEO local Valenciennes (document seo-leomentia-event-valenciennes.pdf)
+- Accueil : title « Wedding Planner Valenciennes | Léomentia Event », meta/og/twitter réécrits, H1 « Wedding planner à Valenciennes : organisez votre mariage sans stress » (eyebrow conservé), intro hero + À propos réécrits, H2 localisés, H3 services renommés, alt textes, FAQ 6 questions (accordéon + JSON-LD FAQPage sur l’accueil, composant HomeFaq.jsx), bloc Zone d’intervention, CTA « … à Valenciennes ? ».
+- index.html : JSON-LD @graph (ProfessionalService Valenciennes, areaServed Nord/Pas-de-Calais/Aisne, founder « Virginie », sameAs Instagram + Facebook réels, WebSite, Service à partir de 1 200 €), sans aggregateRating.
+- Images renommées : wedding-planner-valenciennes.webp, organisation-mariage-hauts-de-france.webp. Hero poster fetchPriority high.
+- Footer : Valenciennes, Hauts-de-France ; vrais liens Instagram/Facebook. Redirections http→https / www→non-www déjà en 301/308.
+- Hors site à faire par la cliente : Google Business Profile, annuaires (Mariages.net, Zankyou, Pages Jaunes), avis Google, liens partenaires. Articles du document : non rédigés (choix cliente).

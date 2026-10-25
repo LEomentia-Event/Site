@@ -47,16 +47,16 @@ function absolutize(src) {
 const STATIC_IMAGES = {
   '/': [
     '/images/hero-poster.webp',
-    '/images/virginie-portrait.webp',
+    '/images/wedding-planner-valenciennes.webp',
     '/images/showcase.webp',
-    '/images/service-organisation-complete.webp',
+    '/images/organisation-mariage-hauts-de-france.webp',
     '/images/service-partial.webp',
     '/images/service-coordination.webp',
     '/images/service-custom.webp',
     '/images/cta-background.webp',
   ],
   '/services': [
-    '/images/service-organisation-complete.webp',
+    '/images/organisation-mariage-hauts-de-france.webp',
     '/images/service-partial.webp',
     '/images/service-coordination.webp',
     '/images/service-custom.webp',

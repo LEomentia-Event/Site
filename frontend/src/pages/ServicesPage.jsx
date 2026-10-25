@@ -24,7 +24,7 @@ const ServicesPage = () => {
         'Installation et coordination le jour J',
         'Présence de 8h du matin au dernier invité',
       ],
-      image: '/images/service-organisation-complete.webp',
+      image: '/images/organisation-mariage-hauts-de-france.webp',
       popular: true,
     },
     {

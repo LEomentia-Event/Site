@@ -4,22 +4,22 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#3d211a" />
-        <meta data-static name="description" content="Léomentia Event — Wedding Planner & Designer. Virginie organise votre mariage élégant et sans stress : organisation complète, partielle et coordination jour J." />
+        <meta data-static name="description" content="Wedding planner à Valenciennes et en Hauts-de-France : organisation complète, partielle ou coordination jour J. Réservez votre appel découverte gratuit." />
         <meta name="author" content="Léomentia Event — Virginie" />
         <meta name="robots" content="index, follow" />
 
         <meta data-static property="og:type" content="website" />
         <meta data-static property="og:site_name" content="Léomentia Event" />
         <meta data-static property="og:locale" content="fr_FR" />
-        <meta data-static property="og:title" content="Léomentia Event — Wedding Planner & Designer" />
-        <meta data-static property="og:description" content="Organisez votre mariage sans stress avec Virginie, wedding planner & designer." />
+        <meta data-static property="og:title" content="Wedding Planner à Valenciennes & Hauts-de-France | Léomentia Event" />
+        <meta data-static property="og:description" content="Wedding planner à Valenciennes et en Hauts-de-France : organisation complète, partielle ou coordination jour J. Réservez votre appel découverte gratuit." />
         <meta data-static property="og:image" content="https://leomentia-event.fr/og-image.jpg" />
         <meta data-static property="og:image:width" content="1200" />
         <meta data-static property="og:image:height" content="630" />
 
         <meta data-static name="twitter:card" content="summary_large_image" />
-        <meta data-static name="twitter:title" content="Léomentia Event — Wedding Planner & Designer" />
-        <meta data-static name="twitter:description" content="Organisez votre mariage sans stress avec Virginie, wedding planner & designer." />
+        <meta data-static name="twitter:title" content="Wedding Planner à Valenciennes & Hauts-de-France | Léomentia Event" />
+        <meta data-static name="twitter:description" content="Wedding planner à Valenciennes et en Hauts-de-France : organisation complète, partielle ou coordination jour J. Réservez votre appel découverte gratuit." />
         <meta data-static name="twitter:image" content="https://leomentia-event.fr/og-image.jpg" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,22 +36,58 @@
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link rel="manifest" href="/manifest.json?v=2" />
 
-        <title data-static>Léomentia Event — Wedding Planner & Designer | Mariage sans stress</title>
+        <title data-static>Wedding Planner Valenciennes | Léomentia Event</title>
 
         <script type="application/ld+json">
         {
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          "name": "Léomentia Event",
-          "description": "Wedding Planner & Designer — organisation de mariages élégants et sur mesure.",
-          "url": "https://leomentia-event.fr/",
-          "image": "https://leomentia-event.fr/images/virginie-portrait.webp",
-          "telephone": "+33661865155",
-          "email": "contact@leomentia-event.fr",
-          "founder": "Virginie",
-          "areaServed": "France",
-          "priceRange": "€€",
-          "sameAs": ["https://www.instagram.com/leomentia.event/"]
+          "@graph": [
+            {
+              "@type": "ProfessionalService",
+              "@id": "https://leomentia-event.fr/#business",
+              "name": "Léomentia Event",
+              "description": "Wedding planner et designer à Valenciennes : organisation complète, partielle et coordination jour J de mariage dans les Hauts-de-France.",
+              "url": "https://leomentia-event.fr/",
+              "logo": "https://leomentia-event.fr/icon-512.png",
+              "image": "https://leomentia-event.fr/og-image.jpg",
+              "telephone": "+33661865155",
+              "email": "contact@leomentia-event.fr",
+              "priceRange": "À partir de 1 200 €",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Valenciennes",
+                "addressRegion": "Hauts-de-France",
+                "addressCountry": "FR"
+              },
+              "areaServed": [
+                { "@type": "City", "name": "Valenciennes" },
+                { "@type": "AdministrativeArea", "name": "Nord" },
+                { "@type": "AdministrativeArea", "name": "Pas-de-Calais" },
+                { "@type": "AdministrativeArea", "name": "Aisne" },
+                { "@type": "AdministrativeArea", "name": "Hauts-de-France" }
+              ],
+              "founder": { "@type": "Person", "name": "Virginie", "jobTitle": "Wedding Planner & Designer" },
+              "sameAs": [
+                "https://www.instagram.com/leomentia.event/",
+                "https://www.facebook.com/p/L%C3%A9omentia-Event-61583428934990/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://leomentia-event.fr/#website",
+              "url": "https://leomentia-event.fr/",
+              "name": "Léomentia Event",
+              "inLanguage": "fr-FR",
+              "publisher": { "@id": "https://leomentia-event.fr/#business" }
+            },
+            {
+              "@type": "Service",
+              "serviceType": "Organisation de mariage",
+              "provider": { "@id": "https://leomentia-event.fr/#business" },
+              "areaServed": "Hauts-de-France",
+              "offers": { "@type": "Offer", "priceCurrency": "EUR", "price": "1200", "description": "À partir de 1 200 €" }
+            }
+          ]
         }
         </script>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>

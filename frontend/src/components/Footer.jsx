@@ -20,24 +20,26 @@ const Footer = () => {
               </span>
             </Link>
             <p className="font-poppins text-cream/80 leading-relaxed max-w-md mb-8">
-              Wedding Planner & Designer. J'accompagne les futurs mariés dans
-              l'organisation de leur mariage pour leur permettre de vivre
-              pleinement chaque instant.
+              Wedding Planner & Designer à Valenciennes. J'accompagne les futurs
+              mariés des Hauts-de-France dans l'organisation de leur mariage
+              pour leur permettre de vivre pleinement chaque instant.
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/leomentia.event/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Instagram de Léomentia Event"
                 data-testid="social-instagram"
                 className="w-10 h-10 rounded-full border border-peach/30 flex items-center justify-center hover:bg-peach/10 transition-colors"
               >
                 <Instagram className="w-5 h-5 text-peach" strokeWidth={1.5} />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/p/L%C3%A9omentia-Event-61583428934990/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Facebook de Léomentia Event"
                 data-testid="social-facebook"
                 className="w-10 h-10 rounded-full border border-peach/30 flex items-center justify-center hover:bg-peach/10 transition-colors"
               >
@@ -107,7 +109,7 @@ const Footer = () => {
                   className="w-5 h-5 mr-3 mt-0.5 flex-shrink-0"
                   strokeWidth={1.5}
                 />
-                France
+                <span data-testid="footer-location">Valenciennes, Hauts-de-France</span>
               </li>
             </ul>
           </div>
