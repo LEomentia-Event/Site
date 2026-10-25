@@ -10,17 +10,15 @@ import {
   Heart,
   CheckCircle,
   ArrowRight,
-  Star,
   Shield,
   Headphones,
   Sparkles,
 } from 'lucide-react';
-import axios from 'axios';
+import GoogleReviews from '@/components/GoogleReviews';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const HomePage = () => {
-  const [testimonials, setTestimonials] = useState([]);
   const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef(null);
   const HERO_VIDEO_ID = '1AbLHKcd79Fmez_dbjb_oziIUmO09-ac0';
@@ -38,18 +36,6 @@ const HomePage = () => {
     tryPlay();
     v.addEventListener('canplay', tryPlay, { once: true });
     return () => v.removeEventListener('canplay', tryPlay);
-  }, []);
-
-  useEffect(() => {
-    const fetchTestimonials = async () => {
-      try {
-        const res = await axios.get(`${API}/testimonials`);
-        setTestimonials(res.data.slice(0, 3));
-      } catch (e) {
-        console.error('Error fetching testimonials:', e);
-      }
-    };
-    fetchTestimonials();
   }, []);
 
   return (
@@ -537,13 +523,13 @@ const HomePage = () => {
       </section>
 
       {/* Testimonials Preview */}
-      {testimonials.length > 0 && (
+      {(
         <section
           data-testid="testimonials-preview"
-          className="py-24 lg:py-32 bg-cream"
+          className="pt-24 pb-16 lg:pt-32 lg:pb-24 bg-cream"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center">
               <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-4 block">
                 Témoignages
               </span>
@@ -552,52 +538,12 @@ const HomePage = () => {
               </h2>
               <div className="section-divider mt-6"></div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial) => (
-                <Card
-                  key={testimonial.id}
-                  className="testimonial-card bg-white border-coffee/10"
-                >
-                  <CardContent className="p-8">
-                    <div className="flex mb-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 text-gold fill-gold"
-                          strokeWidth={1.5}
-                        />
-                      ))}
-                    </div>
-                    <p className="font-poppins text-coffee/80 leading-relaxed mb-6">
-                      "{testimonial.content}"
-                    </p>
-                    <div className="flex items-center">
-                      <div className="w-12 h-12 rounded-full overflow-hidden mr-4">
-                        <img
-                          src={testimonial.image_url}
-                          alt={testimonial.couple_names}
-                          width="48"
-                          height="48"
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <p className="font-cormorant text-lg text-coffee">
-                          {testimonial.couple_names}
-                        </p>
-                        <p className="font-poppins text-sm text-gold">
-                          {testimonial.wedding_date}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+          <GoogleReviews />
 
-            <div className="text-center mt-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
               <Link to="/temoignages">
                 <Button
                   data-testid="cta-all-testimonials"

@@ -131,3 +131,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - Cause 1 : BREVO_SENDER_EMAIL (live) = adresse Gmail non validée → e-mails prospects rejetés. Corrigé par la cliente : contact@leomentia-event.fr (expéditeur validé, domaine SPF/DKIM/DMARC OK).
 - Cause 2 : contact@leomentia-event.fr en liste noire Brevo (hard bounce du 13/09, boîte inexistante à l’époque) → notifications bloquées. Débloqué via API, test délivré.
 - Build cloud : Chromium installé via apk (image Alpine) pour le prérendu.
+
+## 2026-10 — Accueil : vrais avis Google
+- Section « Témoignages — Ce que disent les mariés » de l’accueil : remplace les 3 témoignages fictifs (/api/testimonials) par le composant GoogleReviews (note 5.0, 10 avis, défilement). Plus aucun avis fictif affiché sur le site.
