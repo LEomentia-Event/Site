@@ -155,3 +155,4 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-10 — Bouton menu « Me contacter »
 - Bouton doré du menu (ordinateur + menu mobile) : « Réserver un appel » (Calendly) → « Me contacter » vers /contact. Boutons Calendly du hero et de la section finale inchangés.
+- « Me contacter » → /contact#formulaire : arrivée directe sur « Envoyez-moi un message » (ScrollToTop gère les ancres #, sinon haut de page).
