@@ -5,22 +5,22 @@ export const HOME_FAQ = [
   {
     question: 'Combien coûte une wedding planner à Valenciennes ?',
     answer:
-      "Mes accompagnements démarrent à partir de 1 200 € pour la coordination jour J. L'organisation partielle & design démarre à 2 900 € et l'organisation complète à 4 500 €. Le tarif dépend de la formule choisie et de l'ampleur du projet ; l'appel découverte gratuit permet de cadrer votre besoin.",
+      "Mes accompagnements démarrent à partir de 1 200 €. L'appel découverte est gratuit et permet de cadrer votre besoin.",
   },
   {
     question: 'Quelle différence entre organisation complète, partielle et coordination jour J ?',
     answer:
-      "L'organisation complète couvre tout le projet, de la recherche des prestataires au jour J. L'organisation partielle (avec design) finalise un projet déjà commencé. La coordination jour J sécurise le déroulé, avec une prise en main 2 mois avant.",
+      "L'organisation complète couvre tout le projet, de la recherche des prestataires au jour J. L'organisation partielle (avec design) organise votre journée de mariage avec les prestataires que vous avez déjà sélectionnés, et je co-construis avec vous l'intégralité du projet de décoration et de scénographie de votre mariage. La coordination jour J sécurise le déroulé de la journée, avec une prise en main idéalement 6 mois avant.",
   },
   {
     question: 'Combien de temps à l’avance faut-il vous contacter ?',
     answer:
-      "Idéalement 12 à 18 mois avant le mariage pour une organisation complète, 6 à 12 mois pour une organisation partielle, et 3 à 6 mois pour la coordination jour J. Même si la date approche, contactez-moi : je vous dirai honnêtement ce qui reste possible.",
+      "Idéalement 18 à 24 mois avant le mariage pour une organisation complète, 12 à 18 mois pour une organisation partielle, et 3 à 6 mois pour la coordination jour J. Même si la date approche, contactez-moi : je vous dirai honnêtement ce qui reste possible.",
   },
   {
     question: 'Intervenez-vous en dehors de Valenciennes ?',
     answer:
-      "Oui. Je me déplace sans frais dans un rayon de 50 km autour de Valenciennes. Au-delà, dans le Nord, le Pas-de-Calais, l'Aisne ou ailleurs en France, les frais de déplacement sont établis sur devis.",
+      "Oui, j'interviens uniquement dans les Hauts-de-France. Je me déplace sans frais dans un rayon de 50 km autour de Valenciennes. Au-delà, dans le Nord, le Pas-de-Calais ou l'Aisne, les frais de déplacement sont établis sur devis.",
   },
   {
     question: 'Comment se passe l’appel découverte ?',
@@ -30,7 +30,7 @@ export const HOME_FAQ = [
   {
     question: "Pouvez-vous m'aider si j'ai déjà réservé certains prestataires ?",
     answer:
-      "Oui, c'est le rôle de l'organisation partielle : audit de l'existant, coordination des prestataires déjà réservés et création de la scénographie.",
+      "Oui. En organisation complète, cela ne change rien : je ne limite pas le nombre de prestataires, que je recherche pour vous 5, 10 ou 15 prestataires, mon prix reste le même. Si vous avez déjà réservé une partie de vos prestataires, l'organisation partielle est faite pour vous : je reprends l'existant, je coordonne les prestataires déjà réservés et je crée avec vous la scénographie. Et la coordination jour J vous permet d'être sereins le jour de votre mariage, car les mariés sont les invités d'honneur de leur propre mariage.",
   },
 ];
 
@@ -76,7 +76,7 @@ export const HomeFaq = () => (
           <h3 className="font-cormorant text-2xl text-coffee mb-2">Zone d'intervention</h3>
           <p className="font-poppins text-coffee/75 leading-relaxed">
             J'interviens à Valenciennes, dans le Nord (Lille, Douai, Cambrai, Maubeuge, Dunkerque…), le
-            Pas-de-Calais et l'Aisne, ainsi qu'ailleurs en France sur demande.
+            Pas-de-Calais et l'Aisne.
           </p>
         </div>
       </div>
