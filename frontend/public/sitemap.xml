@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://leomentia-event.fr/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/services</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -51,9 +51,18 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/galerie</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=144aJnkzLoliFfxYGVWwlnvAjMx7Qwufp&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1e2IJzMhODqzkalxGCIXPvDKwcwI4L7Zc&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1UbnJG4HiwEtPTB1MdqyVpTlueQ6Trt5U&amp;sz=w2000</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1HN7X0cqJ9viD3LjmstI1SWTnSNBXTKyP&amp;sz=w2000</image:loc>
     </image:image>
@@ -171,29 +180,32 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/temoignages</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/blog-organiser.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1z3GBtqKNcmXLGNGU1UwHkyHI-KqbBfsD&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/blog-cout.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1k7v_QgDrSheUNAfCpFt8U5C8mmM35AQm&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/showcase.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1NLsCagTbEp-4CtFaWexfTKL2BjwzwX5_&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1euyqi_i5YLhQMtuBEsg6pxD0yQM17ZVr&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1Mf7XU9ALyaMwIr_Tw2cAHkvsODJT1kr9&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1VTubjds0cOH_ptnsddoeymk9LUqSfUpj&amp;sz=w2000</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1OI08vHjLU413mQpiEdNXn0uHxjan7-Mp&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1L-GDJvqN-S7b0l4qfTqzoro7kME7C60O&amp;sz=w2000</image:loc>
@@ -201,19 +213,19 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/contact</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/politique-de-confidentialite</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/mentions-legales</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -223,7 +235,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/blog-organiser.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1z3GBtqKNcmXLGNGU1UwHkyHI-KqbBfsD&amp;sz=w2000</image:loc>
     </image:image>
   </url>
   <url>
@@ -232,7 +244,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/blog-cout.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1k7v_QgDrSheUNAfCpFt8U5C8mmM35AQm&amp;sz=w2000</image:loc>
     </image:image>
   </url>
   <url>
@@ -241,7 +253,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/showcase.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1NLsCagTbEp-4CtFaWexfTKL2BjwzwX5_&amp;sz=w2000</image:loc>
     </image:image>
   </url>
   <url>
@@ -250,7 +262,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://leomentia-event.fr/images/blog-organiser.webp</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1euyqi_i5YLhQMtuBEsg6pxD0yQM17ZVr&amp;sz=w2000</image:loc>
     </image:image>
   </url>
   <url>
@@ -283,7 +295,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1VTubjds0cOH_ptnsddoeymk9LUqSfUpj&amp;sz=w2000</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1OI08vHjLU413mQpiEdNXn0uHxjan7-Mp&amp;sz=w2000</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1yMEBvlmgt9lTYuK20Q4GErDcPE0mkYFq&amp;sz=w2000</image:loc>

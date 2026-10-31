@@ -149,3 +149,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - Images renommées : wedding-planner-valenciennes.webp, organisation-mariage-hauts-de-france.webp. Hero poster fetchPriority high.
 - Footer : Valenciennes, Hauts-de-France ; vrais liens Instagram/Facebook. Redirections http→https / www→non-www déjà en 301/308.
 - Hors site à faire par la cliente : Google Business Profile, annuaires (Mariages.net, Zankyou, Pages Jaunes), avis Google, liens partenaires. Articles du document : non rédigés (choix cliente).
+
+## 2026-10 — Couvertures blog uniques
+- 7 articles : couvertures toutes différentes, issues de la galerie Drive, jamais réutilisées dans les galeries d’articles (organiser→maries-mariage-celebration, coût→wedding-designer, erreurs→first-look-maries, sur-mesure→panneau-bienvenue-ceremonie, plan de table→table-dhonneur, florale→studio-photo-decor, coordination→wedding-planner-coordination). Snapshot de contenu régénéré.

@@ -58,11 +58,12 @@
    "slug": "cout-wedding-planner",
    "excerpt": "Investir dans un wedding planner est-il rentable ? Décryptage des tarifs et de la valeur ajoutée.",
    "content": "<h2>Un investissement qui a du sens</h2>\n<p>Beaucoup de couples hésitent à faire appel à un wedding planner par peur du coût. Pourtant, cet investissement peut s'avérer très rentable.</p>\n\n<h3>Les différentes formules</h3>\n<p>Les tarifs varient selon le niveau d'accompagnement choisi :</p>\n<ul>\n<li><strong>Organisation complète :</strong> entre 4000€ et 8000€</li>\n<li><strong>Organisation partielle :</strong> entre 2500€ et 4000€</li>\n<li><strong>Coordination jour J :</strong> entre 1000€ et 2000€</li>\n</ul>\n\n<h3>Ce que vous gagnez</h3>\n<p>Au-delà du temps économisé, un wedding planner vous fait bénéficier de son réseau de prestataires, de tarifs négociés et de son expertise pour éviter les erreurs coûteuses.</p>",
-   "image_url": "/images/blog-cout.webp",
+   "image_url": "https://drive.google.com/thumbnail?id=1k7v_QgDrSheUNAfCpFt8U5C8mmM35AQm&sz=w2000",
    "category": "Budget",
    "author": "Virginie",
    "is_published": true,
-   "created_at": "2026-06-24T07:26:09.523488+00:00"
+   "created_at": "2026-06-24T07:26:09.523488+00:00",
+   "updated_at": "2026-10-31T07:52:14.113861+00:00"
   },
   {
    "id": "8cdcb1f6-d57c-4cb9-b0f8-e9f2e688152f",
@@ -70,11 +71,12 @@
    "slug": "erreurs-eviter-mariage",
    "excerpt": "Évitez ces pièges classiques pour un mariage réussi et sans accroc.",
    "content": "<h2>Apprenez des erreurs des autres</h2>\n<p>Après avoir accompagné de nombreux couples, voici les erreurs les plus fréquentes à éviter.</p>\n\n<h3>1. Ne pas définir de budget clair</h3>\n<p>Sans budget défini, les dépenses peuvent vite déraper et créer du stress.</p>\n\n<h3>2. Inviter trop de monde</h3>\n<p>Plus d'invités = plus de coûts. Privilégiez la qualité à la quantité.</p>\n\n<h3>3. Négliger le timing</h3>\n<p>Un planning mal géré le jour J peut gâcher les meilleurs moments.</p>\n\n<h3>4. Oublier le plan B météo</h3>\n<p>Même en été, prévoyez toujours une solution de repli en cas de mauvais temps.</p>\n\n<h3>5. Sous-estimer la fatigue</h3>\n<p>Les derniers jours avant le mariage sont intenses. Gardez de l'énergie pour le jour J !</p>",
-   "image_url": "/images/showcase.webp",
+   "image_url": "https://drive.google.com/thumbnail?id=1NLsCagTbEp-4CtFaWexfTKL2BjwzwX5_&sz=w2000",
    "category": "Conseils",
    "author": "Virginie",
    "is_published": true,
-   "created_at": "2026-06-24T07:26:09.523494+00:00"
+   "created_at": "2026-06-24T07:26:09.523494+00:00",
+   "updated_at": "2026-10-31T07:52:14.114297+00:00"
   },
   {
    "slug": "mariage-sur-mesure-lieu-scenographie",
@@ -88,14 +90,15 @@
    "excerpt": "Recherche du lieu, négociation et scénographie : découvrez les coulisses d'un mariage sur mesure, de l'écrin de caractère à l'arche florale.",
    "gallery_images": [],
    "id": "0564f64e-4902-4867-a9bd-a7cb960f9a86",
-   "image_url": "/images/blog-organiser.webp",
+   "image_url": "https://drive.google.com/thumbnail?id=1euyqi_i5YLhQMtuBEsg6pxD0yQM17ZVr&sz=w2000",
    "is_published": true,
    "location": null,
    "post_type": "article",
    "prestations": [],
    "title": "L'art de créer un mariage sur mesure : coulisses, lieu d'exception et scénographie",
    "venue": null,
-   "showcase_hotspot": "lieu"
+   "showcase_hotspot": "lieu",
+   "updated_at": "2026-10-31T07:52:14.114691+00:00"
   },
   {
    "id": "ee1359c8-2eac-4985-adc8-986f92c94def",
@@ -103,11 +106,12 @@
    "slug": "organiser-mariage-sans-stress",
    "excerpt": "Découvrez les secrets d'une organisation sereine pour vivre pleinement le plus beau jour de votre vie.",
    "content": "<h2>L'organisation d'un mariage peut sembler intimidante</h2>\n<p>Entre le choix du lieu, des prestataires, la gestion du budget et la coordination de tous les détails, il est facile de se sentir submergé. Voici mes conseils pour une organisation zen.</p>\n\n<h3>1. Commencez tôt</h3>\n<p>Idéalement, commencez à planifier 12 à 18 mois avant la date souhaitée. Cela vous laisse le temps de comparer les prestataires et de négocier les meilleurs tarifs.</p>\n\n<h3>2. Établissez un budget réaliste</h3>\n<p>Définissez clairement votre budget global et répartissez-le entre les différents postes : lieu, traiteur, décoration, photographe, etc.</p>\n\n<h3>3. Faites-vous accompagner</h3>\n<p>Un wedding planner peut vous faire gagner un temps précieux et vous éviter bien des erreurs. C'est un investissement qui vaut la peine.</p>",
-   "image_url": "/images/blog-organiser.webp",
+   "image_url": "https://drive.google.com/thumbnail?id=1z3GBtqKNcmXLGNGU1UwHkyHI-KqbBfsD&sz=w2000",
    "category": "Organisation",
    "author": "Virginie",
    "is_published": true,
-   "created_at": "2026-06-24T07:26:09.523474+00:00"
+   "created_at": "2026-06-24T07:26:09.523474+00:00",
+   "updated_at": "2026-10-31T07:52:14.110594+00:00"
   },
   {
    "id": "19c52132-4244-43e2-944d-d119b98d64a4",
@@ -197,7 +201,7 @@
      "answer": "Plusieurs options s'offrent à vous pour donner une seconde vie à vos compositions florales. Vous pouvez les offrir à vos invités en fin de soirée, les donner à des établissements de soins ou maisons de retraite, ou encore choisir dès le départ des plantes en pot qui pourront être replantées. Cette réflexion sur la destination des fleurs s'inscrit dans une démarche plus durable et donne un sens supplémentaire à votre décoration."
     }
    ],
-   "image_url": "https://drive.google.com/thumbnail?id=1VTubjds0cOH_ptnsddoeymk9LUqSfUpj&sz=w2000",
+   "image_url": "https://drive.google.com/thumbnail?id=1OI08vHjLU413mQpiEdNXn0uHxjan7-Mp&sz=w2000",
    "author": "Virginie",
    "is_published": true,
    "post_type": "article",
@@ -213,7 +217,7 @@
    "instagram_url": "https://www.instagram.com/p/DUIhIXIjDqP/",
    "showcase_hotspot": "floral",
    "created_at": "2026-10-22T11:57:07.784836+00:00",
-   "updated_at": "2026-10-22T11:58:57.777041+00:00"
+   "updated_at": "2026-10-31T07:53:06.471368+00:00"
   }
  ],
  "album_covers": [],
