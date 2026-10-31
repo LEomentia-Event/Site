@@ -93,16 +93,11 @@ const Navigation = () => {
               <Phone className="w-4 h-4 mr-2" strokeWidth={1.5} />
               <span className="font-poppins text-sm">06 61 86 51 55</span>
             </a>
-            <a
-              href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="cta-calendly-nav"
-            >
+            <Link to="/contact" data-testid="cta-contact-nav">
               <Button className="bg-gold hover:bg-gold-dark text-white font-poppins text-sm tracking-wide px-6 py-2 btn-shine">
-                Réserver un appel
+                Me contacter
               </Button>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -165,15 +160,11 @@ const Navigation = () => {
               <Phone className="w-5 h-5 mr-2" strokeWidth={1.5} />
               <span className="font-poppins">06 61 86 51 55</span>
             </a>
-            <a
-              href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link to="/contact" data-testid="mobile-cta-contact" onClick={() => setIsOpen(false)}>
               <Button className="bg-gold hover:bg-gold-dark text-white font-poppins tracking-wide px-8 py-3">
-                Réserver un appel
+                Me contacter
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

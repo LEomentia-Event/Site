@@ -152,3 +152,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-10 — Couvertures blog uniques
 - 7 articles : couvertures toutes différentes, issues de la galerie Drive, jamais réutilisées dans les galeries d’articles (organiser→maries-mariage-celebration, coût→wedding-designer, erreurs→first-look-maries, sur-mesure→panneau-bienvenue-ceremonie, plan de table→table-dhonneur, florale→studio-photo-decor, coordination→wedding-planner-coordination). Snapshot de contenu régénéré.
+
+## 2026-10 — Bouton menu « Me contacter »
+- Bouton doré du menu (ordinateur + menu mobile) : « Réserver un appel » (Calendly) → « Me contacter » vers /contact. Boutons Calendly du hero et de la section finale inchangés.
