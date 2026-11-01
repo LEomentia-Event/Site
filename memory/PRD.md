@@ -162,3 +162,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-11 — Bandeau mobile « Me contacter »
 - MobileContactBar.jsx : barre fixe en bas d’écran sur mobile uniquement (sm:hidden), toutes pages publiques, bouton doré → /contact#formulaire ; espace réservé sous le pied de page ; bannière cookies passe au-dessus tant qu’elle est affichée.
+
+## 2026-11 — Galerie : bouton retour du navigateur
+- L’album ouvert est dans l’URL (/galerie?album=<id>) : le retour du navigateur (ou « Retour aux univers ») ramène à la grille des univers au lieu de l’accueil ; la photo agrandie se ferme ; lien d’album partageable.

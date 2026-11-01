@@ -1,5 +1,6 @@
 import { Seo } from '@/components/Seo';
 import { useState, useEffect, useRef } from 'react';
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera, Video } from 'lucide-react';
@@ -59,7 +60,10 @@ const CreditName = ({ credit, className, testId = 'gallery-photo-credit-link' })
 
 const GalleryPage = () => {
   const [albums, setAlbums] = useState([]);
-  const [activeAlbum, setActiveAlbum] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const albumParam = searchParams.get('album');
   const [loading, setLoading] = useState(true);
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -89,14 +93,9 @@ const GalleryPage = () => {
         const driveRes = await axios.get(`${API}/drive/albums`);
         if (driveRes.data?.configured && driveRes.data.albums?.length) {
           setAlbums(driveRes.data.albums);
-          if (driveRes.data.albums.length === 1) {
-            setActiveAlbum(driveRes.data.albums[0]);
-          }
         } else {
           const res = await axios.get(`${API}/gallery`);
-          const a = mapMongoToAlbum(res.data);
-          setAlbums(a);
-          if (a.length === 1) setActiveAlbum(a[0]);
+          setAlbums(mapMongoToAlbum(res.data));
         }
       } catch (e) {
         console.error('Error fetching gallery:', e);
@@ -109,6 +108,12 @@ const GalleryPage = () => {
 
   const allImages = albums.flatMap((a) => a.images || []);
   const hasUniverses = albums.length > 1;
+  // The open album lives in the URL (?album=id) so the browser back button returns to the universes.
+  const activeAlbum = albums.length === 1
+    ? albums[0]
+    : albumParam === 'all'
+      ? { id: 'all', name: 'Toutes les photos', count: allImages.length, images: allImages }
+      : albums.find((a) => a.id === albumParam) || null;
 
   const coverOf = (a) => a?.cover || a?.images?.[0]?.thumb || a?.videos?.[0]?.thumb || null;
   const countLabel = (a) => {
@@ -139,18 +144,27 @@ const GalleryPage = () => {
     setSelectedImage(currentImages[i]);
   };
 
-  const pendingScroll = useRef(null);
+  const prevAlbumId = useRef(null);
 
-  // After a user picks/leaves an album, scroll to that section (fixed nav offset via scroll-mt).
+  // Scroll to the album when one opens, back to the universes when it closes (button or browser back).
   useEffect(() => {
-    if (!pendingScroll.current) return;
-    document.getElementById(pendingScroll.current)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    pendingScroll.current = null;
-  }, [activeAlbum]);
+    if (loading) return;
+    const prev = prevAlbumId.current;
+    const cur = activeAlbum?.id || null;
+    prevAlbumId.current = cur;
+    setSelectedImage(null);
+    setSelectedVideo(null);
+    const target = cur && cur !== prev && hasUniverses ? 'gallery-album' : !cur && prev ? 'gallery-universes' : null;
+    if (target) requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }, [activeAlbum?.id, loading, hasUniverses]);
 
   const openAlbum = (album) => {
-    pendingScroll.current = 'gallery-album';
-    setActiveAlbum(album);
+    setSearchParams({ album: album.id }, { state: { fromUniverses: true } });
+  };
+
+  const closeAlbum = () => {
+    if (location.state?.fromUniverses) navigate(-1);
+    else setSearchParams({}, { replace: true });
   };
 
   return (
@@ -265,10 +279,7 @@ const GalleryPage = () => {
             {hasUniverses && (
               <button
                 data-testid="back-to-universes"
-                onClick={() => {
-                  pendingScroll.current = 'gallery-universes';
-                  setActiveAlbum(null);
-                }}
+                onClick={closeAlbum}
                 className="inline-flex items-center font-poppins text-sm text-coffee/70 hover:text-gold transition-colors mb-8"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" strokeWidth={1.5} />
