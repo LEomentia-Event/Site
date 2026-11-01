@@ -159,3 +159,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-10 — FAQ accueil révisée par la cliente
 - Prix : « à partir de 1 200 € » uniquement ; partielle = prestataires déjà choisis + co-construction déco/scénographie ; coordination jour J prise en main idéalement 6 mois avant ; délais 18-24 mois (complète), 12-18 (partielle) ; intervention uniquement Hauts-de-France ; prestataires : nombre illimité en complète, « les mariés sont les invités d’honneur ». « Ailleurs en France » retiré partout.
+
+## 2026-11 — Bandeau mobile « Me contacter »
+- MobileContactBar.jsx : barre fixe en bas d’écran sur mobile uniquement (sm:hidden), toutes pages publiques, bouton doré → /contact#formulaire ; espace réservé sous le pied de page ; bannière cookies passe au-dessus tant qu’elle est affichée.

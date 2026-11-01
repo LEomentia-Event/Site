@@ -16,6 +16,7 @@ import ContactPage from "@/pages/ContactPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import LegalPage from "@/pages/LegalPage";
 import AdminPage from "@/pages/AdminPage";
+import MobileContactBar from "@/components/MobileContactBar";
 
 const PublicOnly = ({ children }) => (useLocation().pathname.startsWith("/admin") ? null : children);
 
@@ -42,6 +43,7 @@ function App() {
           </main>
           <PublicOnly>
             <Footer />
+            <MobileContactBar />
             <CookieConsent />
           </PublicOnly>
           <Toaster position="bottom-right" />
