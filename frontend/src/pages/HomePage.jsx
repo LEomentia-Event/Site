@@ -51,7 +51,7 @@ const HomePage = () => {
       {/* Hero Section */}
       <section
         data-testid="hero-section"
-        className="relative min-h-screen flex items-center justify-center grain"
+        className="on-dark relative min-h-screen flex items-center justify-center grain"
       >
         <div className="absolute inset-0 overflow-hidden">
           <img

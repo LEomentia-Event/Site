@@ -46,7 +46,7 @@ const Navigation = () => {
     <nav
       data-testid="main-navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'nav-glass shadow-sm' : 'bg-transparent'
+        isScrolled ? 'nav-glass shadow-sm' : `bg-transparent ${lightMode ? 'on-dark' : ''}`
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -119,7 +119,7 @@ const Navigation = () => {
       {/* Mobile Menu (full-screen, solid) */}
       <div
         data-testid="mobile-menu"
-        style={{ backgroundColor: '#FFFCF8' }}
+        style={{ backgroundColor: '#eeeaea' }}
         className={`lg:hidden fixed inset-0 z-[70] transform transition-transform duration-300 overflow-y-auto ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}

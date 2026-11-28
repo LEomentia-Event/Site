@@ -27,17 +27,18 @@ module.exports = {
                                 900: '#3d211a'
                         },
                         peach: {
-                                DEFAULT: '#f7d58f',
-                                light: '#fae6b8',
-                                50: '#fefbf4',
-                                100: '#fdf5e3'
+                                DEFAULT: '#eeeaea',
+                                light: '#f6f4f4',
+                                50: '#f9f8f8',
+                                100: '#f3f1f1'
                         },
                         gold: {
-                                DEFAULT: '#99824d',
-                                light: '#b39b66',
-                                dark: '#7a663a'
+                                DEFAULT: '#36381a',
+                                light: '#5a5d33',
+                                dark: '#24250f'
                         },
-                        cream: '#FFFCF8',
+                        cream: '#eeeaea',
+                        ink: '#000000',
                         background: 'hsl(var(--background))',
                         foreground: 'hsl(var(--foreground))',
                         card: {

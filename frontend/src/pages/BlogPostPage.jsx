@@ -137,7 +137,7 @@ const BlogPostPage = () => {
       />
 
       {/* Hero */}
-      <section className="relative py-24 lg:py-40">
+      <section className="on-dark relative py-24 lg:py-40">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${post.image_url}')` }}>
           <div className="absolute inset-0 bg-coffee/70"></div>
         </div>

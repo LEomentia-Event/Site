@@ -31,7 +31,7 @@
     left: 0;
     width: 4px;
     height: 0;
-    background: linear-gradient(180deg, #99824d, #f7d58f);
+    background: linear-gradient(180deg, #36381a, #eeeaea);
     transition: height 0.4s ease;
 }
 
@@ -51,7 +51,7 @@
     right: -50%;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, #99824d, transparent);
+    background: linear-gradient(90deg, #36381a, transparent);
 }
 
 /* Image hover zoom */
@@ -95,10 +95,10 @@
 
 /* Navigation glassmorphism */
 .nav-glass {
-    background: rgba(255, 252, 248, 0.85);
+    background: rgba(238, 234, 234, 0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(153, 130, 77, 0.1);
+    border-bottom: 1px solid rgba(54, 56, 26, 0.1);
 }
 
 /* Form input focus effect */
@@ -107,8 +107,8 @@
 }
 
 .input-elegant:focus {
-    border-color: #99824d;
-    box-shadow: 0 0 0 3px rgba(153, 130, 77, 0.1);
+    border-color: #36381a;
+    box-shadow: 0 0 0 3px rgba(54, 56, 26, 0.1);
 }
 
 /* Testimonial card */
@@ -123,7 +123,7 @@
     left: 20px;
     font-size: 80px;
     font-family: 'Poiret One', cursive;
-    color: #f7d58f;
+    color: #eeeaea;
     opacity: 0.5;
     line-height: 1;
 }
@@ -164,7 +164,7 @@
 .section-divider {
     width: 60px;
     height: 2px;
-    background: linear-gradient(90deg, #99824d, #f7d58f);
+    background: linear-gradient(90deg, #36381a, #eeeaea);
     margin: 0 auto;
 }
 
