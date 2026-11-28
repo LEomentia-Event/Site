@@ -37,7 +37,7 @@ const LegalPage = () => {
           <Row label="SIREN">999 705 932</Row>
           <Row label="SIRET">999 705 932 00013</Row>
           <Row label="N° TVA intracommunautaire">FR28999705932</Row>
-          <Row label="Adresse">39 B rue Émile Zola, 59135 Bellaing</Row>
+          <Row label="Adresse">39 rue Émile Zola, 59135 Bellaing</Row>
           <Row label="Directeur de la publication">Virginie Bocquelet</Row>
           <Row label="Hébergeur du site">
             Hostinger International Ltd — société à responsabilité limitée de droit chypriote.

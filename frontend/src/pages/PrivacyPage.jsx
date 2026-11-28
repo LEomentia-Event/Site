@@ -43,7 +43,7 @@ const PrivacyPage = () => {
             <p>
               LEOMENTIA (Léomentia Event), entrepreneur individuel — identité complète dans les mentions légales.
               <br />
-              39 B rue Émile Zola, 59135 Bellaing.
+              39 rue Émile Zola, 59135 Bellaing.
             </p>
           </Section>
 
