@@ -23,7 +23,7 @@ const ServicesPage = () => {
         'Conception de la décoration et scénographie',
         'Suivi régulier et disponibilité illimitée',
         'Installation et coordination le jour J',
-        'Présence de 8h du matin au dernier invité',
+        'Présence des préparatifs jusqu\'au gâteau',
       ],
       image: '/images/organisation-mariage-hauts-de-france.webp',
       popular: true,
