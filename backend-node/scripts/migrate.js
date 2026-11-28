@@ -1,32 +1,165 @@
-// Crée les tables si elles n'existent pas encore (idempotent — exécutable à
-// chaque déploiement sans risque). Lit backend/schema.sql et exécute chaque
-// instruction CREATE TABLE séparément (mysql2 ne supporte pas nativement le
-// multi-statement par défaut).
+// Exécuté à chaque déploiement (script de build "migrate" sur Hostinger) :
+// 1. crée les tables si elles n'existent pas (idempotent) ;
+// 2. importe le contenu exporté d'Emergent (content_snapshot.json : articles de
+//    blog, couvertures et ordre des albums), UNE SEULE FOIS par version du
+//    fichier — équivalent de import_content_snapshot() de l'ancien backend
+//    Python. Les modifications faites ensuite dans l'admin ne sont donc pas
+//    écrasées aux déploiements suivants, sauf si le fichier d'export change.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { pool } = require('../src/db');
 
-async function migrate() {
+async function createTables() {
   const raw = fs.readFileSync(path.join(__dirname, '..', 'schema.sql'), 'utf8');
-  // Retire les lignes de commentaire AVANT de découper par ';', sinon un commentaire
-  // placé juste au-dessus d'un CREATE TABLE fait rejeter tout le bloc (le filtre
-  // `startsWith('--')` s'appliquant alors au commentaire, pas à l'instruction SQL).
-  const withoutComments = raw
+  // Retire les lignes de commentaire AVANT de découper par ';', sinon un
+  // commentaire placé au-dessus d'un CREATE TABLE fait rejeter tout le bloc.
+  const statements = raw
     .split('\n')
     .filter((line) => !line.trim().startsWith('--'))
-    .join('\n');
-  const statements = withoutComments
+    .join('\n')
     .split(';')
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
   for (const stmt of statements) {
     await pool.query(stmt);
   }
-  console.log(`Migration terminée : ${statements.length} instructions exécutées.`);
+  console.log(`Tables : ${statements.length} instructions exécutées.`);
+}
+
+// Emplacements possibles de l'export, du plus spécifique au plus général.
+const SNAPSHOT_CANDIDATES = [
+  path.join(__dirname, '..', 'data', 'content_snapshot.json'),
+  path.join(__dirname, '..', '..', 'backend', 'content_snapshot.json'),
+];
+
+function toMysqlDate(value) {
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+async function getSetting(key) {
+  const [rows] = await pool.query('SELECT value FROM settings WHERE `key` = ? LIMIT 1', [key]);
+  if (!rows.length) return null;
+  const v = rows[0].value;
+  return typeof v === 'string' ? JSON.parse(v) : v;
+}
+
+async function setSetting(key, value) {
+  await pool.query(
+    'INSERT INTO settings (`key`, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)',
+    [key, JSON.stringify(value)]
+  );
+}
+
+async function importSnapshot() {
+  const file = SNAPSHOT_CANDIDATES.find((p) => fs.existsSync(p));
+  if (!file) {
+    console.log('Import de contenu : aucun content_snapshot.json trouvé, étape ignorée.');
+    return;
+  }
+  const raw = fs.readFileSync(file);
+  const version = crypto.createHash('sha256').update(raw).digest('hex');
+  const current = await getSetting('content_snapshot');
+  if (current && current.version === version) {
+    console.log('Import de contenu : déjà importé (même version), rien à faire.');
+    return;
+  }
+
+  const data = JSON.parse(raw.toString('utf8'));
+  const posts = data.blog_posts || [];
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+
+    // Un point "showcase" ne peut appartenir qu'à un article : on libère ceux
+    // que l'export attribue, s'ils sont tenus par un article hors export.
+    const claimed = posts.map((p) => p.showcase_hotspot).filter(Boolean);
+    const slugs = posts.map((p) => p.slug);
+    if (claimed.length) {
+      await conn.query(
+        'UPDATE blog_posts SET showcase_hotspot = NULL WHERE showcase_hotspot IN (?) AND slug NOT IN (?)',
+        [claimed, slugs.length ? slugs : ['']]
+      );
+      // Et entre articles de l'export, on libère d'abord pour éviter un
+      // conflit d'unicité temporaire pendant les mises à jour successives.
+      await conn.query('UPDATE blog_posts SET showcase_hotspot = NULL WHERE slug IN (?)', [slugs]);
+    }
+
+    for (const p of posts) {
+      const row = {
+        id: p.id || crypto.randomUUID(),
+        title: p.title,
+        slug: p.slug,
+        excerpt: p.excerpt || '',
+        content: p.content || '',
+        image_url: p.image_url || null,
+        category: p.category || 'Conseils',
+        author: p.author || 'Virginie',
+        is_published: p.is_published === false ? 0 : 1,
+        post_type: p.post_type || 'article',
+        couple_names: p.couple_names || null,
+        location: p.location || null,
+        venue: p.venue || null,
+        event_date: p.event_date || null,
+        prestations: JSON.stringify(p.prestations || []),
+        gallery_images: JSON.stringify(p.gallery_images || []),
+        drive_folder_id: p.drive_folder_id || null,
+        meta_description: p.meta_description || null,
+        focus_keyword: p.focus_keyword || null,
+        faq: JSON.stringify(p.faq || []),
+        instagram_url: p.instagram_url || null,
+        showcase_hotspot: p.showcase_hotspot || null,
+        created_at: toMysqlDate(p.created_at) || toMysqlDate(new Date().toISOString()),
+        updated_at: toMysqlDate(p.updated_at),
+      };
+      const cols = Object.keys(row);
+      const updates = cols.filter((c) => c !== 'id' && c !== 'slug').map((c) => `${c} = VALUES(${c})`);
+      await conn.query(
+        `INSERT INTO blog_posts (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})
+         ON DUPLICATE KEY UPDATE ${updates.join(', ')}`,
+        cols.map((c) => row[c])
+      );
+    }
+
+    for (const c of data.album_covers || []) {
+      if (!c.album_id || !c.image_id) continue;
+      await conn.query(
+        'INSERT INTO album_covers (album_id, image_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE image_id = VALUES(image_id)',
+        [c.album_id, c.image_id]
+      );
+    }
+    if (Array.isArray(data.album_order) && data.album_order.length) {
+      await conn.query(
+        'INSERT INTO settings (`key`, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)',
+        ['album_order', JSON.stringify(data.album_order)]
+      );
+    }
+    await conn.commit();
+  } catch (e) {
+    await conn.rollback();
+    throw e;
+  } finally {
+    conn.release();
+  }
+
+  await setSetting('content_snapshot', { version, imported_at: new Date().toISOString() });
+  console.log(
+    `Import de contenu : ${posts.length} articles, ${(data.album_covers || []).length} couvertures, ` +
+      `ordre de ${(data.album_order || []).length} albums (source : ${path.relative(path.join(__dirname, '..'), file)}).`
+  );
+}
+
+async function migrate() {
+  await createTables();
+  await importSnapshot();
 }
 
 if (require.main === module) {
   migrate()
+    .then(() => pool.end())
     .then(() => process.exit(0))
     .catch((e) => {
       console.error('Échec de la migration', e);
