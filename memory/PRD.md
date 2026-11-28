@@ -165,3 +165,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-11 — Galerie : bouton retour du navigateur
 - L’album ouvert est dans l’URL (/galerie?album=<id>) : le retour du navigateur (ou « Retour aux univers ») ramène à la grille des univers au lieu de l’accueil ; la photo agrandie se ferme ; lien d’album partageable.
+
+## 2026-11 — Crédit Mariage Botanique
+- Album « Mariage Botanique » (21 photos) : Crédit photo · Maxime Decarsin → maxime-decarsin.com (PHOTO_CREDITS, GalleryPage.jsx).
