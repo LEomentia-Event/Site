@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import { ADDRESS } from '@/lib/schema';
 
-const QUERY = encodeURIComponent(`Léomentia Event, ${ADDRESS.full}`);
+// Address-only query: a name+address query snaps to the Google Business Profile pin, which is misplaced.
+const QUERY = encodeURIComponent(`${ADDRESS.full}, France`);
 export const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${QUERY}`;
 
 // Click-to-load Google Maps (no Google cookies before the visitor asks for the map).

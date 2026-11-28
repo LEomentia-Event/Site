@@ -109,7 +109,7 @@ const ServicesPage = () => {
     <div data-testid="services-page" className="pt-20">
       <Seo
         title="Services & Formules — Léomentia Event | Wedding Planner"
-        description="Organisation complète dès 4 500 €, organisation partielle & scénographie dès 2 900 €, coordination jour J dès 1 200 € et accompagnement sur mesure, dans les Hauts-de-France."
+        description="Organisation complète, organisation partielle & scénographie, coordination jour J et accompagnement sur mesure dans les Hauts-de-France. Accompagnements à partir de 1 200 € (coordination jour J)."
         path="/services"
         jsonLd={[...servicesJsonLd, homeFaqJsonLd]}
       />
@@ -129,6 +129,9 @@ const ServicesPage = () => {
           <p data-testid="services-price-mention" className="font-poppins text-gold text-lg tracking-wide mt-8">
             À partir de 1 200€ (coordination jour J)
           </p>
+          <Link to="/blog/cout-wedding-planner" data-testid="services-pricing-article-link" className="inline-block mt-3 font-poppins text-sm text-coffee/70 underline decoration-gold/40 underline-offset-4 hover:text-gold transition-colors">
+            Comprendre les tarifs d'un wedding planner
+          </Link>
         </div>
       </section>
 

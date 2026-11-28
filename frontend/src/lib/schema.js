@@ -75,16 +75,16 @@ export const websiteJsonLd = {
   publisher: { '@id': BUSINESS_ID },
 };
 
+export const BUSINESS_REF = { '@id': BUSINESS_ID };
+
 const SERVICES = [
   {
     name: 'Organisation complète de mariage',
     description: 'Recherche et coordination de tous les prestataires, gestion du budget et du rétroplanning, design et coordination le jour J.',
-    price: '4500',
   },
   {
     name: 'Organisation partielle & scénographie',
     description: "Organisation de la journée avec les prestataires déjà choisis par les mariés et co-construction de toute la décoration et de la scénographie.",
-    price: '2900',
   },
   {
     name: 'Coordination jour J',
@@ -104,7 +104,7 @@ export const servicesJsonLd = SERVICES.map((s) => ({
   areaServed: 'Hauts-de-France',
   offers: s.price
     ? { '@type': 'Offer', priceCurrency: 'EUR', price: s.price, description: `À partir de ${Number(s.price).toLocaleString('fr-FR')} €` }
-    : { '@type': 'Offer', priceCurrency: 'EUR', description: 'Sur devis' },
+    : { '@type': 'Offer', priceCurrency: 'EUR', description: 'Sur devis personnalisé' },
 }));
 
 export const PAYMENT_SCHEDULE = '30 % à la signature, 30 % à mi-parcours et le solde 7 jours avant le jour J.';

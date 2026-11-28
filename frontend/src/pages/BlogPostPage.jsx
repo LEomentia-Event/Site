@@ -7,7 +7,7 @@ import { Calendar, User, ArrowLeft, ArrowRight, MapPin, Heart, Check, X } from '
 import axios from 'axios';
 import InstagramEmbed from '@/components/InstagramEmbed';
 import BlogFaq from '@/components/BlogFaq';
-import { personRef } from '@/lib/schema';
+import { personRef, BUSINESS_REF } from '@/lib/schema';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -81,7 +81,7 @@ const BlogPostPage = () => {
       mainEntityOfPage: `${SITE}/blog/${post.slug}`,
       ...(post.focus_keyword ? { keywords: post.focus_keyword } : {}),
       author: { ...personRef, jobTitle: 'Wedding Planner & Designer' },
-      publisher: { '@type': 'Organization', name: 'Léomentia Event', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
+      publisher: { ...BUSINESS_REF, '@type': 'Organization', name: 'Léomentia Event', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
     },
     {
       '@context': 'https://schema.org',
@@ -189,6 +189,9 @@ const BlogPostPage = () => {
                 <div className="flex items-center">
                   <Calendar className="w-4 h-4 mr-2" strokeWidth={1.5} />
                   {formatDate(post.created_at)}
+                  {post.updated_at && formatDate(post.updated_at) !== formatDate(post.created_at) && (
+                    <span data-testid="blog-post-updated"> · Mis à jour le {formatDate(post.updated_at)}</span>
+                  )}
                 </div>
                 <div className="flex items-center">
                   <User className="w-4 h-4 mr-2" strokeWidth={1.5} />
