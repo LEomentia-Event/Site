@@ -171,7 +171,7 @@ const GalleryPage = () => {
     <div data-testid="gallery-page" className="pt-20">
       <Seo
         title="Galerie de mariages — Léomentia Event"
-        description="Explorez nos univers de mariage : champêtre, élégant, intimiste, destination. Une sélection de réalisations élégantes signées Léomentia Event."
+        description="Explorez mon univers de mariage : champêtre, élégant, intimiste, destination. Une sélection de réalisations élégantes signées Léomentia Event."
         path="/galerie"
       />
 
@@ -182,7 +182,7 @@ const GalleryPage = () => {
             Portfolio
           </span>
           <h1 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl text-coffee mb-6">
-            Explorez nos univers de mariage
+            Explorez mon univers de mariage
           </h1>
           <p className="font-poppins text-lg text-coffee/70 max-w-2xl mx-auto">
             Chaque mariage raconte une ambiance. Choisissez l'univers qui vous
@@ -201,7 +201,7 @@ const GalleryPage = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-3 block">
-                Nos univers
+                Mes univers
               </span>
               <h2 className="font-cormorant text-3xl sm:text-4xl text-coffee">
                 Dans quel décor vous imaginez-vous ?
