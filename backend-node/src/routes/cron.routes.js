@@ -14,33 +14,16 @@ function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Relance sobre, comme un email personnel (voir contact.routes.js).
 function reminderHtml(firstName) {
+  const q = config.questionnaireUrl;
   return `
-    <div style="font-family: 'Georgia', 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background: #FFFCF8; padding: 40px 32px; color: #3d211a;">
-        <p style="text-align: center; letter-spacing: 4px; text-transform: uppercase; font-size: 12px; color: #99824d; font-family: Arial, sans-serif; margin-bottom: 24px;">
-            Léomentia Event
-        </p>
-        <p style="font-size: 16px; line-height: 1.7;">Bonjour ${escapeHtml(firstName)},</p>
-        <p style="font-size: 16px; line-height: 1.7;">
-            Je reviens vers vous avec un petit rappel en douceur : pour que notre échange soit le plus riche possible, pensez à remplir mon court questionnaire. Il ne vous prendra que quelques minutes et me permettra de découvrir votre projet (date, lieu, nombre d'invités, envies…) avant notre appel.
-        </p>
-        <div style="text-align: center; margin: 32px 0;">
-            <a href="${config.questionnaireUrl}" target="_blank" style="display: inline-block; background: #99824d; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 4px;">
-                Remplir le questionnaire
-            </a>
-            <p style="font-family: Arial, sans-serif; font-size: 12px; color: #99824d; margin: 16px 0 0;">
-                Si le bouton ne fonctionne pas : <a href="${config.questionnaireUrl}" style="color: #99824d;">${config.questionnaireUrl}</a>
-            </p>
-        </div>
-        <p style="font-size: 16px; line-height: 1.7;">
-            Si vous l'avez rempli entre-temps, merci beaucoup ! Vous pouvez ignorer ce message.
-        </p>
-        <p style="font-size: 16px; line-height: 1.7; margin-top: 28px;">À très bientôt,</p>
-        <p style="font-family: 'Georgia', serif; font-size: 22px; color: #99824d; margin-top: 4px;">Virginie</p>
-        <hr style="border: none; border-top: 1px solid #e6ddcf; margin: 32px 0 16px;" />
-        <p style="text-align: center; font-size: 12px; color: #99824d; font-family: Arial, sans-serif;">
-            Léomentia Event — Wedding Planner &amp; Designer
-        </p>
+    <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #222222;">
+        <p>Bonjour ${escapeHtml(firstName)},</p>
+        <p>Je reviens vers vous avec un petit rappel en douceur : pour que notre échange soit le plus riche possible, pensez à remplir mon court questionnaire. Il ne vous prendra que quelques minutes et me permettra de découvrir votre projet (date, lieu, nombre d'invités, envies…) avant notre appel.<br>
+        <a href="${q}">${q}</a></p>
+        <p>Si vous l'avez rempli entre-temps, merci beaucoup ! Vous pouvez ignorer ce message.</p>
+        <p>À très bientôt,<br>Virginie<br>Léomentia Event — Wedding Planner &amp; Designer</p>
     </div>`;
 }
 
@@ -66,7 +49,7 @@ async function sendDueReminders() {
     const ok = await sendBrevoEmail({
       toEmail: c.email,
       toName: c.name || '',
-      subject: 'Léomentia Event ✨ Un petit questionnaire pour préparer notre échange',
+      subject: 'Un petit questionnaire pour préparer notre échange – Léomentia Event',
       htmlContent: reminderHtml(firstName),
       replyTo: { email: config.recipientEmail, name: 'Virginie - Léomentia Event' },
     });

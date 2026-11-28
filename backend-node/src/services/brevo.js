@@ -1,5 +1,24 @@
 const config = require('../config');
 
+/** Version texte d'un email HTML : un email HTML seul ressemble davantage à une newsletter. */
+function htmlToText(html) {
+  return String(html)
+    .replace(/<a [^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/gi, (m, href, label) => (label.trim() === href ? href : `${label} (${href})`))
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6]|li)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -19,6 +38,7 @@ async function sendBrevoEmail({ toEmail, toName, subject, htmlContent, replyTo }
     to: [{ email: toEmail, name: toName }],
     subject,
     htmlContent,
+    textContent: htmlToText(htmlContent),
   };
   if (replyTo) payload.replyTo = replyTo;
 

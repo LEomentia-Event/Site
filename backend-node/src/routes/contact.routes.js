@@ -32,42 +32,21 @@ function adminEmailHtml({ name, email, phone, message }) {
     </div>`;
 }
 
+// Email au client volontairement sobre, comme un email personnel : pas de bandeau,
+// de fond coloré ni de gros bouton, qui font classer le message dans l'onglet
+// « Promotions » de Gmail. Une version texte est ajoutée automatiquement (brevo.js).
 function clientEmailHtml({ firstName }) {
+  const q = config.questionnaireUrl;
   return `
-    <div style="font-family: 'Georgia', 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background: #FFFCF8; padding: 40px 32px; color: #3d211a;">
-        <p style="text-align: center; letter-spacing: 4px; text-transform: uppercase; font-size: 12px; color: #99824d; font-family: Arial, sans-serif; margin-bottom: 24px;">
-            Léomentia Event
-        </p>
-        <p style="font-size: 16px; line-height: 1.7;">Bonjour ${escapeHtml(firstName)},</p>
-        <p style="font-size: 16px; line-height: 1.7;">
-            Je vous remercie chaleureusement pour votre message et pour l'intérêt que vous portez à mon travail.
-        </p>
-        <p style="font-size: 16px; line-height: 1.7;">
-            C'est toujours un immense plaisir de découvrir de nouveaux projets et d'imaginer les contours d'un événement unique, sur mesure et qui vous ressemble.
-        </p>
-        <p style="font-size: 16px; line-height: 1.7;">
-            Votre demande est bien arrivée entre mes mains. Je l'étudie avec la plus grande attention et je reviens vers vous sous <strong>48 heures (jours ouvrés)</strong> pour que nous puissions échanger de vive voix sur vos envies, vos attentes et l'organisation de ce joli moment.
-        </p>
-        <div style="background: #ffffff; border: 1px solid #e6ddcf; border-radius: 8px; padding: 24px; margin: 28px 0; text-align: center;">
-            <p style="font-size: 16px; line-height: 1.7; margin: 0 0 18px;">
-                Pour préparer au mieux notre échange, je vous invite à remplir ce court questionnaire : il me permettra de mieux connaître votre projet (date, lieu, nombre d'invités, envies…).
-            </p>
-            <a href="${config.questionnaireUrl}" target="_blank" style="display: inline-block; background: #99824d; color: #ffffff; font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 4px;">
-                Remplir le questionnaire
-            </a>
-            <p style="font-family: Arial, sans-serif; font-size: 12px; color: #99824d; margin: 16px 0 0;">
-                Si le bouton ne fonctionne pas : <a href="${config.questionnaireUrl}" style="color: #99824d;">${config.questionnaireUrl}</a>
-            </p>
-        </div>
-        <p style="font-size: 16px; line-height: 1.7;">
-            En attendant, n'hésitez pas à faire un tour sur <a href="${config.instagramUrl}" style="color: #99824d; font-weight: bold; text-decoration: none;">mon compte Instagram</a> pour découvrir mon univers et mes dernières réalisations.
-        </p>
-        <p style="font-size: 16px; line-height: 1.7; margin-top: 28px;">À très bientôt,</p>
-        <p style="font-family: 'Georgia', serif; font-size: 22px; color: #99824d; margin-top: 4px;">Virginie</p>
-        <hr style="border: none; border-top: 1px solid #e6ddcf; margin: 32px 0 16px;" />
-        <p style="text-align: center; font-size: 12px; color: #99824d; font-family: Arial, sans-serif;">
-            Léomentia Event — Wedding Planner &amp; Designer
-        </p>
+    <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #222222;">
+        <p>Bonjour ${escapeHtml(firstName)},</p>
+        <p>Je vous remercie chaleureusement pour votre message et pour l'intérêt que vous portez à mon travail.</p>
+        <p>C'est toujours un immense plaisir de découvrir de nouveaux projets et d'imaginer les contours d'un événement unique, sur mesure et qui vous ressemble.</p>
+        <p>Votre demande est bien arrivée entre mes mains. Je l'étudie avec la plus grande attention et je reviens vers vous sous 48 heures (jours ouvrés) pour que nous puissions échanger de vive voix sur vos envies, vos attentes et l'organisation de ce joli moment.</p>
+        <p>Pour préparer au mieux notre échange, je vous invite à remplir ce court questionnaire : il me permettra de mieux connaître votre projet (date, lieu, nombre d'invités, envies…).<br>
+        <a href="${q}">${q}</a></p>
+        <p>En attendant, n'hésitez pas à faire un tour sur mon compte Instagram pour découvrir mon univers et mes dernières réalisations : <a href="${config.instagramUrl}">${config.instagramUrl}</a></p>
+        <p>À très bientôt,<br>Virginie<br>Léomentia Event — Wedding Planner &amp; Designer</p>
     </div>`;
 }
 
@@ -99,7 +78,7 @@ router.post('/contact', asyncHandler(async (req, res) => {
   const clientSent = await sendBrevoEmail({
     toEmail: email,
     toName: name,
-    subject: 'Léomentia Event ✨ Parlons de votre joli projet',
+    subject: 'Parlons de votre joli projet – Léomentia Event',
     htmlContent: clientEmailHtml({ firstName }),
     replyTo: { email: config.recipientEmail, name: 'Virginie - Léomentia Event' },
   });
