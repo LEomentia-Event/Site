@@ -7,7 +7,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer-core');
+// puppeteer-core est chargé seulement si Chrome est disponible (voir run()).
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
 const PORT = 45678;
@@ -87,14 +87,13 @@ function startServer() {
 async function run() {
   const chrome = findChrome();
   if (!chrome) {
-    console.error(
-      '\n[prerender] FATAL: no Chrome/Chromium binary found.\n' +
-      '  SEO prerendering cannot run, which would ship a CSR-only build with empty <head> meta.\n' +
-      '  Install Google Chrome / Chromium in the build environment, or set PUPPETEER_EXECUTABLE_PATH\n' +
-      '  to its path. Checked: PUPPETEER_EXECUTABLE_PATH, /usr/bin/google-chrome(-stable), /usr/bin/chromium(-browser).\n'
-    );
-    process.exit(1);
+    // Pas de Chrome (cas de l'hébergement Hostinger) : on génère quand même une
+    // page HTML statique complète par route, sans navigateur — voir static-pages.js.
+    console.warn('[prerender] Chrome introuvable : génération statique sans navigateur (scripts/static-pages.js).');
+    await require('./static-pages').run();
+    return;
   }
+  const puppeteer = require('puppeteer-core');
   if (!fs.existsSync(path.join(BUILD_DIR, 'index.html'))) {
     console.error('[prerender] FATAL: build/index.html missing — run the build before prerender.');
     process.exit(1);
