@@ -135,7 +135,7 @@ const GoogleReviews = () => {
                 className="inline-flex items-center gap-3 border border-coffee/20 rounded-full px-8 py-3.5 font-poppins text-sm uppercase tracking-wider text-coffee hover:bg-coffee hover:text-cream transition-colors duration-300"
               >
                 <GoogleLogo className="w-5 h-5" />
-                Voir tous nos avis sur Google
+                Voir tous mes avis sur Google
               </a>
             </div>
           </>
@@ -143,8 +143,8 @@ const GoogleReviews = () => {
           /* Repli : note réelle + lien vers la fiche Google */
           <div className="max-w-2xl mx-auto text-center" data-testid="google-reviews-fallback">
             <p className="font-poppins text-coffee/70 leading-relaxed mb-8">
-              Nos mariés nous accordent une note de <strong>5/5</strong> sur Google.
-              Retrouvez leurs avis vérifiés directement sur notre fiche.
+              Mes mariés m’accordent une note de <strong>5/5</strong> sur Google.
+              Retrouvez leurs avis vérifiés directement sur ma fiche.
             </p>
             <a
               href={GOOGLE_PLACE_URL}
@@ -154,7 +154,7 @@ const GoogleReviews = () => {
               className="inline-flex items-center gap-3 border border-coffee/20 rounded-full px-8 py-3.5 font-poppins text-sm uppercase tracking-wider text-coffee hover:bg-coffee hover:text-cream transition-colors duration-300"
             >
               <GoogleLogo className="w-5 h-5" />
-              Lire nos avis sur Google
+              Lire mes avis sur Google
             </a>
           </div>
         )}

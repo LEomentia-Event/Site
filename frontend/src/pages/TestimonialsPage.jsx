@@ -20,7 +20,7 @@ const TestimonialsPage = () => {
             Ce que disent les mariés
           </h1>
           <p className="font-poppins text-lg text-coffee/70 max-w-2xl mx-auto">
-            Des retours authentiques, directement issus de notre fiche Google.
+            Des retours authentiques, directement issus de ma fiche Google.
           </p>
         </div>
       </section>
