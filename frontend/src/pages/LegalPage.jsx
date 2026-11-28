@@ -40,21 +40,18 @@ const LegalPage = () => {
           <Row label="Adresse">39 B rue Émile Zola, 59135 Bellaing</Row>
           <Row label="Directeur de la publication">Virginie Bocquelet</Row>
           <Row label="Hébergeur du site">
-            Emergent (Emergent Labs) — Agione Technologies Private Limited.
+            Hostinger International Ltd — société à responsabilité limitée de droit chypriote.
             <br />
-            255 California Street, Suite 550, San Francisco, CA 94111, États-Unis.
-            <br />
-            B-1103, Salarpuria Sattva Magnificia, Krishnarajapuram, Bangalore
-            560016, Inde.
+            61 Lordou Vironos Street, 6023 Larnaca, Chypre.
             <br />
             Site web :{' '}
             <a
-              href="https://emergent.sh"
+              href="https://www.hostinger.fr"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gold hover:underline"
             >
-              emergent.sh
+              hostinger.fr
             </a>
           </Row>
         </div>
