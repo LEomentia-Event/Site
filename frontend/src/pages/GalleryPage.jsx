@@ -4,7 +4,6 @@ import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera, Video } from 'lucide-react';
-import InteractiveShowcase from '@/components/InteractiveShowcase';
 import axios from 'axios';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -191,9 +190,6 @@ const GalleryPage = () => {
           </p>
         </div>
       </section>
-
-      {/* Interactive showcase (photo à points chauds) */}
-      <InteractiveShowcase />
 
       {/* Universe cards OR album grid */}
       {loading ? (
