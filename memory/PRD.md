@@ -177,3 +177,4 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - llms.txt généré au build (prebuild) ; sitemap unique avec lastmod réels (git pour pages, updated_at pour articles) ; robots.txt sans sitemap-blog.
 - Contact + footer : adresse + carte Google Maps à chargement au clic (MapEmbed).
 - Point 5 (14 avis) non fait, à la demande de la cliente.
+- Suite tests (iterations 16-17, 194/194 checks /app/tests/check_prerender_seo.py) : carte = adresse seule (la fiche Google Business est mal placée dans la Somme), prix 4 500/2 900 retirés partout (seul « à partir de 1 200 € » public), tableau article scrollable mobile, lien Services → article tarifs, « Mis à jour le », publisher @id. Toujours builder avec INDEXNOW_DRY_RUN=1 en test.

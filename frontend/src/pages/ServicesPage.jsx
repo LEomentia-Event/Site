@@ -11,7 +11,6 @@ const ServicesPage = () => {
     {
       id: 'complete',
       title: 'Organisation complète',
-      price: '4 500€',
       subtitle: 'La tranquillité absolue',
       description:
         'Pour les couples qui souhaitent confier l\'intégralité de l\'organisation à une professionnelle. De la première idée au dernier invité parti, je gère tout.',
@@ -32,7 +31,6 @@ const ServicesPage = () => {
     {
       id: 'partial',
       title: 'Organisation partielle & scénographie',
-      price: '2 900€',
       subtitle: 'L\'accompagnement sur mesure',
       description:
         'J\'organise votre journée de mariage avec les prestataires que vous avez déjà sélectionnés, et je co-construis avec vous l\'intégralité de la décoration et de la scénographie.',

@@ -185,7 +185,7 @@ const BlogPostPage = () => {
               <h1 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-white mb-6">
                 {post.title}
               </h1>
-              <div className="flex items-center justify-center space-x-6 text-cream/70 font-poppins text-sm">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-cream/70 font-poppins text-sm">
                 <div className="flex items-center">
                   <Calendar className="w-4 h-4 mr-2" strokeWidth={1.5} />
                   {formatDate(post.created_at)}

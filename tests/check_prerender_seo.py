@@ -66,8 +66,10 @@ for q in faq['mainEntity']:
     ok(q['acceptedAnswer']['text'][:60] in v, f'home answer in HTML: {q["name"][:40]}')
     print('   words', len(q['acceptedAnswer']['text'].split()))
 ok('Mes accompagnements démarrent à partir de 1 200 €, avec la formule coordination jour J' in v, 'home price FAQ text')
-for p in ['4 500', '2 900', '1 200', 'Sur devis']:
-    ok(p in v, f'home service card price {p}')
+# Only 'à partir de 1 200 €' (coordination jour J) is public; cards intentionally show no prices
+for p in ['4 500', '2 900']:
+    ok(p not in v and p not in json.dumps(bl, ensure_ascii=False), f'home has no old price {p}')
+ok('1 200' in v, 'home shows 1 200')
 biz = [b for b in bl if b['@type'] == 'ProfessionalService'][0]
 ok(biz['address']['streetAddress'] == '39 rue Émile Zola' and biz['address']['postalCode'] == '59135', 'biz address')
 ok(len(biz['areaServed']) == 8, 'biz areaServed 8')
@@ -84,8 +86,15 @@ t = Counter(b['@type'] for b in bl)
 ok(t['Service'] == 4 and t['FAQPage'] == 1, f'/services types {dict(t)}')
 ok('Échéances de paiement' in v and '30 % à la signature' in v, '/services payment schedule')
 ok('À partir de 1 200€ (coordination jour J)' in v or 'À partir de 1 200 € (coordination jour J)' in v, '/services hero price')
-for p in ['4 500', '2 900', '1 200', 'Sur devis']:
-    ok(p in v, f'/services card price {p}')
+for p in ['4 500', '2 900']:
+    ok(p not in v and p not in json.dumps(bl, ensure_ascii=False), f'/services has no old price {p}')
+md = re.findall(r'<meta[^>]*name="description"[^>]*content="([^"]*)"', h) or re.findall(r'<meta[^>]*content="([^"]*)"[^>]*name="description"', h)
+ok(md and '4 500' not in md[0] and '2 900' not in md[0], f'/services meta desc no per-formula prices: {md[:1]}')
+svc = [b for b in bl if b['@type'] == 'Service']
+priced = [b for b in svc if b.get('offers', {}).get('price')]
+ok(len(priced) == 1 and str(priced[0]['offers']['price']) == '1200', f'/services only one Service priced 1200 ({[b.get("name") for b in priced]})')
+ok(all(b['offers'].get('description') == 'Sur devis personnalisé' for b in svc if b not in priced), '/services other Services Sur devis personnalisé')
+ok('/blog/cout-wedding-planner' in h and 'Comprendre les tarifs' in v, '/services pricing article link')
 f = [b for b in bl if b['@type'] == 'FAQPage'][0]
 for q in f['mainEntity']:
     ok(q['acceptedAnswer']['text'][:60] in v, f'/services answer in HTML: {q["name"][:40]}')
@@ -98,7 +107,9 @@ h2 = [visible(x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>', h, re.S)]
 ok(len(h2) >= 9, f'/blog article titles as h2 ({len(h2)})')
 
 # Articles
+SHORT_OK = {'erreurs-eviter-mariage', 'organiser-mariage-sans-stress'}  # old short articles, expected
 for s in slugs:
+    if s in SHORT_OK: continue
     h, v, bl = globals()['V__blog_' + re.sub(r'\W', '_', s)]
     ok(len(v.split()) > 400, f'/blog/{s} article text ({len(v.split())} words)')
 h, v, bl = V__blog_cout_wedding_planner
@@ -109,6 +120,22 @@ for k in ['headline', 'datePublished', 'dateModified', 'author', 'image', 'publi
     ok(bool(a.get(k)), f'Article.{k}')
 ok('En bref' in v and '<table' in h, 'cout En bref + table')
 ok(len(([b for b in bl if b['@type'] == 'FAQPage'][0])['mainEntity']) == 3, 'cout FAQ 3')
+ok(a['publisher'].get('@id') == 'https://leomentia-event.fr/#business', f'Article publisher @id {a["publisher"]}')
+for p in ['4 500', '2 900']:
+    ok(p not in v and p not in json.dumps(bl, ensure_ascii=False), f'cout no old price {p}')
+ok('table-scroll' in h, 'cout table wrapped in .table-scroll')
+ok('Sur devis' in v and '1 200' in v, 'cout Sur devis + 1 200')
+# blog list + llms.txt
+hb, vb, blb = V__blog
+for p in ['4 500', '2 900']:
+    ok(p not in vb and p not in json.dumps(blb, ensure_ascii=False), f'/blog no old price {p}')
+llms = open(os.path.join(B, 'llms.txt'), encoding='utf8').read()
+for p in ['4 500', '2 900', '4500', '2900']:
+    ok(p not in llms, f'llms.txt no {p}')
+# all pages
+for r in routes:
+    hh, vv, bb = globals()['V_' + re.sub(r'\W', '_', r)]
+    ok('4 500' not in vv and '2 900' not in vv, f'{r} no 4 500/2 900 visible')
 
 # Static index shell
 ok('ld+json' not in open('/app/frontend/public/index.html').read(), 'public/index.html no static JSON-LD')

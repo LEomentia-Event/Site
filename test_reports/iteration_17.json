@@ -1,0 +1,27 @@
+{
+  "summary": "Retest of the Léomentia Event SEO/AI pass. Frontend and build output only; backend tests were skipped as requested. All 3 fixes and the 2 new features pass. Build: `INDEXNOW_DRY_RUN=1 PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium yarn build` finished; the IndexNow step was a dry run (15 URLs, nothing sent). I updated /app/tests/check_prerender_seo.py: it now expects no per-card prices and checks more (listed below). It returns 194 PASS, 0 FAIL. Fix 1 (maps): the contact-map and footer-map iframes both use q='39 rue Émile Zola, 59135 Bellaing, France' and, in screenshots, put the pin on Bellaing, next to Wallers and Petite-Forêt. Fix 2 (prices): '4 500' and '2 900' do not appear in the visible text or JSON-LD of any prerendered page, in llms.txt, in the live /services page or in the live article. The /services meta description gives only 'à partir de 1 200 € (coordination jour J)'. In the Service JSON-LD, only coordination has price 1200; the other 3 say 'Sur devis personnalisé'. The article's list, table and FAQ say 1 200 € for coordination jour J and 'Sur devis' for the others. Fix 3 (table, 390px): the .table-scroll wrapper has overflow-x:auto and is 358px wide; the table inside is 640px wide (min-width 640px); the price column has white-space:nowrap; the wrapper scrolls sideways (scrollLeft goes to 282); the page itself does not (scrollWidth 390 = clientWidth 390); the 'Faites glisser le tableau…' hint is visible. New: the services-pricing-article-link is visible and opens /blog/cout-wedding-planner; blog-post-updated shows '· Mis à jour le 28 novembre 2026'; the Article JSON-LD publisher has @id https://leomentia-event.fr/#business and dateModified is set. Regression: sitemap has 15 URLs, robots.txt is correct, llms.txt is fine, FAQ answers are in the HTML, 'Bocquelet' is not visible outside /mentions-legales, no page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Article hero, mobile 390px (/blog/cout-wedding-planner)", "issues": ["The date row is a flex row with space-x-6, so the published date, '· Mis à jour le 28 novembre 2026' and the author wrap into 3 narrow columns of 2 lines each. The middle dot is very faint. Suggestion: flex-wrap/justify-center with the updated date on its own line on mobile."]},
+      {"screen": "Article cout-wedding-planner content", "issues": ["The heading says 'Tableau comparatif des 3 formules' while the price list above it names 4 formulas (with accompagnement sur mesure). This is a content detail, not a bug."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/check_prerender_seo.py"],
+  "action_items": [
+    "Optional cleanup: HomePage.jsx (lines ~353, ~369) and ServicesPage.jsx (lines 14, 35) still hold unused `price: '4 500€'` / `'2 900€'` fields. They are never rendered but are shipped in build/static/js/main.*.js. Remove them so the old prices cannot appear again by accident and are not in the bundle that crawlers running JS can read.",
+    "Optional: on mobile, wrap the article meta row (date / updated date / author) more cleanly."
+  ],
+  "critical_code_review_comments": [
+    "The unused price fields in the service card arrays (HomePage/ServicesPage) contradict the pricing policy (only 1 200 € is public). Delete them.",
+    "MapEmbed now uses an address-only QUERY for both the embed and MAPS_LINK. It works; the comment explains why."
+  ],
+  "updated_files": ["/app/tests/check_prerender_seo.py (card-price checks now expect no prices; new checks for old prices across all routes, JSON-LD, llms.txt and /blog, /services meta description, Service offers, pricing article link, Article publisher @id, .table-scroll; old short articles skipped from the word-count check as expected)"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Always build with INDEXNOW_DRY_RUN=1, then run python3 /app/tests/check_prerender_seo.py; expect 0 FAIL. Only 'À partir de 1 200 €' (coordination jour J) is a public price; cards have no prices by design. The short old articles erreurs-eviter-mariage and organiser-mariage-sans-stress are exempt from the word-count check. Reviews skipped on purpose."
+}

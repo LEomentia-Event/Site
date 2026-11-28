@@ -350,7 +350,6 @@ const HomePage = () => {
               {
                 title: 'Organisation complète de mariage',
                 alt: 'Organisation complète de mariage dans les Hauts-de-France',
-                price: '4 500€',
                 description:
                   'Pour les couples qui souhaitent une tranquillité totale.',
                 features: [
@@ -366,7 +365,6 @@ const HomePage = () => {
               {
                 title: 'Organisation partielle & scénographie',
                 alt: 'Scénographie et design de mariage',
-                price: '2 900€',
                 description:
                   "Idéal si vous avez déjà commencé l'organisation mais souhaitez un accompagnement professionnel pour finaliser.",
                 features: [
