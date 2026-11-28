@@ -73,9 +73,10 @@ const Navigation = () => {
                 key={link.path}
                 to={link.path}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
+                aria-current={isActive(link.path) ? 'page' : undefined}
                 className={`font-poppins text-sm tracking-wide transition-colors duration-300 elegant-link ${
                   isActive(link.path)
-                    ? 'text-gold'
+                    ? `${lightMode ? 'text-white' : 'text-gold'} font-medium elegant-link-active`
                     : `${baseText} hover:text-gold`
                 }`}
               >
@@ -145,7 +146,7 @@ const Navigation = () => {
               data-testid={`mobile-nav-link-${link.label.toLowerCase()}`}
               className={`font-cormorant text-2xl tracking-wide transition-colors duration-300 ${
                 isActive(link.path)
-                  ? 'text-gold'
+                  ? 'text-gold font-medium underline underline-offset-8 decoration-1'
                   : 'text-coffee hover:text-gold'
               }`}
             >

@@ -31,7 +31,7 @@
     left: 0;
     width: 4px;
     height: 0;
-    background: linear-gradient(180deg, #36381a, #eeeaea);
+    background: linear-gradient(180deg, #eeeaea, transparent);
     transition: height 0.4s ease;
 }
 
@@ -123,8 +123,8 @@
     left: 20px;
     font-size: 80px;
     font-family: 'Poiret One', cursive;
-    color: #eeeaea;
-    opacity: 0.5;
+    color: #36381a;
+    opacity: 0.15;
     line-height: 1;
 }
 

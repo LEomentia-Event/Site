@@ -38,7 +38,7 @@ export default function AdminLogin({ onLogin }) {
             <Lock className="w-5 h-5 text-gold" strokeWidth={1.5} />
           </div>
           <h1 className="font-cormorant text-3xl text-coffee">Espace admin</h1>
-          <p className="font-poppins text-sm text-coffee/60 mt-1">Journal Léomentia Event</p>
+          <p className="font-poppins text-sm text-coffee/70 mt-1">Journal Léomentia Event</p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="admin-email">Email</Label>

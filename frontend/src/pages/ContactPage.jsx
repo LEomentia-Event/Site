@@ -85,7 +85,7 @@ const ContactPage = () => {
                   href="tel:0661865155"
                   className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-peach/20 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
                     <Phone className="w-5 h-5 text-gold" strokeWidth={1.5} />
                   </div>
                   <div>
@@ -100,7 +100,7 @@ const ContactPage = () => {
                   href="mailto:contact@leomentia-event.fr"
                   className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-peach/20 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
                     <Mail className="w-5 h-5 text-gold" strokeWidth={1.5} />
                   </div>
                   <div>
@@ -114,7 +114,7 @@ const ContactPage = () => {
                 </a>
 
                 <div className="flex items-start p-4">
-                  <div className="w-12 h-12 rounded-full bg-peach/20 flex items-center justify-center mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
                     <MapPin className="w-5 h-5 text-gold" strokeWidth={1.5} />
                   </div>
                   <div>
@@ -133,7 +133,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start p-4">
-                  <div className="w-12 h-12 rounded-full bg-peach/20 flex items-center justify-center mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
                     <Clock className="w-5 h-5 text-gold" strokeWidth={1.5} />
                   </div>
                   <div>
@@ -208,7 +208,7 @@ const ContactPage = () => {
                 </Card>
               ) : (
                 <form onSubmit={handleSubmit} data-testid="contact-form" className="space-y-6">
-                  <p data-testid="required-fields-note" className="font-poppins text-sm text-coffee/60">
+                  <p data-testid="required-fields-note" className="font-poppins text-sm text-coffee/70">
                     Les champs marqués d'un <span className="text-gold">*</span> sont obligatoires.
                   </p>
 
@@ -228,7 +228,7 @@ const ContactPage = () => {
 
                   <div className="space-y-2">
                     <Label htmlFor="phone" className="font-poppins text-coffee">
-                      Téléphone <span className="text-coffee/50 font-normal">(optionnel)</span>
+                      Téléphone <span className="text-coffee/70 font-normal">(optionnel)</span>
                     </Label>
                     <Input id="phone" name="phone" type="tel" data-testid="input-phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={FIELD_CLASS} placeholder="06 12 34 56 78" />
                   </div>
@@ -306,7 +306,7 @@ const ContactPage = () => {
           <div className="rounded-lg overflow-hidden bg-cream shadow-xl">
             <iframe
               data-testid="calendly-iframe"
-              src="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia?hide_gdpr_banner=1&background_color=fffcf8&primary_color=99824d&text_color=3d211a"
+              src="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia?hide_gdpr_banner=1&background_color=eeeaea&primary_color=36381a&text_color=3d211a"
               title="Réserver un appel découverte avec Virginie - Léomentia Event"
               className="w-full"
               style={{ height: '720px', border: 'none' }}

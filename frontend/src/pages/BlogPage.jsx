@@ -62,7 +62,7 @@ const BlogPage = () => {
 
       {loading ? (
         <section className="py-24 bg-white text-center">
-          <p className="font-poppins text-coffee/60">Chargement...</p>
+          <p className="font-poppins text-coffee/70">Chargement...</p>
         </section>
       ) : (
         <>
@@ -112,7 +112,7 @@ const BlogPage = () => {
                         <p className="font-poppins text-coffee/70 text-sm leading-relaxed mb-6">
                           {post.excerpt}
                         </p>
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-coffee/50 font-poppins text-sm">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-coffee/70 font-poppins text-sm">
                           {(post.venue || post.location) && (
                             <span className="flex items-center">
                               <MapPin className="w-4 h-4 mr-2" strokeWidth={1.5} />
@@ -181,7 +181,7 @@ const BlogPage = () => {
                           <p className="font-poppins text-coffee/70 text-sm mb-4 line-clamp-2">
                             {post.excerpt}
                           </p>
-                          <div className="flex items-center text-sm font-poppins text-coffee/50">
+                          <div className="flex items-center text-sm font-poppins text-coffee/70">
                             <Calendar className="w-4 h-4 mr-2" strokeWidth={1.5} />
                             {formatDate(post.created_at)}
                           </div>
@@ -196,7 +196,7 @@ const BlogPage = () => {
 
           {posts.length === 0 && (
             <section className="py-24 bg-white text-center">
-              <p className="font-poppins text-coffee/60">Aucun article pour le moment</p>
+              <p className="font-poppins text-coffee/70">Aucun article pour le moment</p>
             </section>
           )}
         </>

@@ -169,7 +169,7 @@ const HomePage = () => {
                 className="bg-white border-coffee/10 hover:border-gold/30 transition-all duration-300 group"
               >
                 <CardContent className="p-6 flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full bg-peach/20 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
                     <item.icon
                       className="w-5 h-5 text-gold"
                       strokeWidth={1.5}
@@ -207,7 +207,7 @@ const HomePage = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-peach/30 rounded-lg -z-10"></div>
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gold/10 rounded-lg -z-10"></div>
               <div className="absolute -top-6 -left-6 w-24 h-24 border-2 border-gold/30 rounded-lg -z-10"></div>
             </div>
 

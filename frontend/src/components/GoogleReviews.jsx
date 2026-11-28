@@ -73,7 +73,7 @@ const GoogleReviews = () => {
             </span>
             <div className="flex flex-col items-start">
               <Stars rating={hasReviews ? data.rating : FALLBACK_RATING} size="w-5 h-5" />
-              <span className="font-poppins text-sm text-coffee/60 mt-1">
+              <span className="font-poppins text-sm text-coffee/70 mt-1">
                 {(hasReviews ? data.total_ratings : FALLBACK_TOTAL)} avis
               </span>
             </div>
@@ -113,7 +113,7 @@ const GoogleReviews = () => {
                       <p className="font-poppins text-sm font-medium text-coffee truncate">
                         {shortName(r.author_name)}
                       </p>
-                      <p className="font-poppins text-xs text-coffee/50">{r.relative_time}</p>
+                      <p className="font-poppins text-xs text-coffee/70">{r.relative_time}</p>
                     </div>
                     <GoogleLogo className="w-5 h-5 flex-shrink-0 opacity-80" />
                   </div>

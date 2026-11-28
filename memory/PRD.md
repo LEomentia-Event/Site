@@ -178,3 +178,6 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 - Contact + footer : adresse + carte Google Maps à chargement au clic (MapEmbed).
 - Point 5 (14 avis) non fait, à la demande de la cliente.
 - Suite tests (iterations 16-17, 194/194 checks /app/tests/check_prerender_seo.py) : carte = adresse seule (la fiche Google Business est mal placée dans la Somme), prix 4 500/2 900 retirés partout (seul « à partir de 1 200 € » public), tableau article scrollable mobile, lien Services → article tarifs, « Mis à jour le », publisher @id. Toujours builder avec INDEXNOW_DRY_RUN=1 en test.
+
+## 2026-11 — Nouvelle palette
+- #3d211a (dominant, inchangé), #36381a olive = ancien « gold » (tailwind gold), #eeeaea = cream/peach (fonds clairs + accents sur fonds sombres), #000000 token ink. CSS vars shadcn mis à jour. Règles .on-dark/.bg-coffee (fin de index.css) : accents olive → #eeeaea sur fonds sombres (hero accueil, hero article, nav transparente, footer, CTA, cookie). Lien actif du menu souligné + font-medium. Calendly aux nouvelles couleurs. Logos/favicon inchangés. E-mails Brevo encore à l’ancienne palette (doré/crème).

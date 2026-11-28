@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only visual/contrast pass for the new palette (#eeeaea / #3d211a / #000 / #36381a). I tested at desktop 1920 and mobile 390 on /, /services, /galerie (album card, album open, lightbox, back), /temoignages, /blog, /blog/plan-de-table-mariage, /contact, /mentions-legales, /admin (login works and the dashboard was checked), plus the footer, cookie banner, mobile-contact-bar and mobile menu (open and close). An automated DOM scan of every visible element found no computed colors of old gold rgb(153,130,77), old peach rgb(247,213,143) or old cream rgb(255,252,248). The gold token resolves to rgb(54,56,26) and cream/peach to rgb(238,234,234). The on-dark overrides work: on the hero, the nav links, the phone and 'Me contacter' (#eeeaea background, coffee text) are readable, and on the blog post hero the category eyebrow 'ORGANISATION' and 'Retour au journal' are readable. The footer, cookie banner (accept = #eeeaea with coffee text), gallery card eyebrows (#eeeaea over photo) and the mobile contact bar (olive with white text) all read well. Regressions: the FAQ accordion opens (data-state=open), the gallery album opens and back-to-universes works, the lightbox opens and closes, and the mobile menu opens and closes. The only console error is the 'requestStorageAccess: Permission denied' noise from a third-party iframe. The remaining problems are small: one hard-coded old color in the Calendly URL, the active nav link looks the same as the others, a few decorative elements are nearly invisible, and some small text in coffee at 50% opacity fails AA.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ContactPage Calendly iframe", "issue": "Old palette still hard-coded in the embed URL: background_color=fffcf8&primary_color=99824d. The Calendly widget will still show the old cream and gold.", "selector": "/app/frontend/src/pages/ContactPage.jsx:309 iframe[src*=calendly]", "priority": "MEDIUM"},
+      {"component": "Navigation active link", "issue": "The active link uses text-gold, which is now olive #36381a. That is almost the same as the coffee #3d211a used by the other links, so you can't see which page is active on any page. On the home hero (on-dark), the active 'Accueil' is #eeeaea, exactly like the other links. Suggestion: add an always-visible underline for the active link (elegant-link::after width:100%), or use font-medium. On the hero, use white or font-medium for the active link.", "selector": "[data-testid=nav-link-*], [data-testid=mobile-nav-link-*]", "priority": "MEDIUM"},
+      {"component": "elegant-link hover underline on the hero", "issue": "index.css:140 sets .elegant-link::after to background #36381a. On the transparent hero nav (.on-dark), the hover underline is olive on a dark video and can't be seen. Add: .on-dark .elegant-link::after{background-color:#eeeaea}.", "selector": ".on-dark .elegant-link::after", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Icon circles on white/light cards (Home 'charge mentale' cards HomePage.jsx:172, Contact coordonnées ContactPage.jsx:88/103/117/136)", "issues": ["bg-peach/20 is #eeeaea at 20% on white, effectively about #fcfbfb, so the circle background is nearly invisible. Suggestion: use bg-peach at full strength (#eeeaea) or bg-gold/10."]},
+      {"screen": "Testimonial cards (App.css .testimonial-card::before)", "issues": ["The decorative quote mark is #eeeaea at opacity 0.5 on white cards, so it is invisible. Suggestion: color #36381a with opacity 0.15."]},
+      {"screen": "Home value cards on coffee (App.css .value-card::before)", "issues": ["The hover accent bar gradient starts at olive #36381a on the coffee background, so it is barely visible. Suggestion: a #eeeaea to transparent gradient."]},
+      {"screen": "Home about section decoration (HomePage.jsx:210 bg-peach/30)", "issues": ["The decorative square is #eeeaea at 30% on a white section, so it is almost invisible. Use bg-peach (100%) or bg-gold/10."]},
+      {"screen": "Small meta text (AA failures, contrast 3.08 on white)", "issues": ["text-coffee/50 at text-xs or text-sm: review dates in google-review-* cards, blog card dates in blog-post-* cards, '(optionnel)' in contact-form. Suggestion: text-coffee/70 (about 6:1). Also text-coffee/60 at 3.8 to 4.1: google-reviews-section '14 avis', required-fields-note, admin-login-form subtitle."]},
+      {"screen": "Google review stars", "issues": ["The stars (text-gold fill-gold) are now dark olive. That is readable but looks heavy and almost black. Optional: keep olive, or use a softer #5a5d33 (gold-light). Brand choice."]},
+      {"screen": "Admin dashboard", "issues": ["The category labels next to the 'Publié' badges are very light grey and hard to read. Raise them to text-coffee/70."]},
+      {"screen": "/blog listing", "issues": ["There is a large empty gap (about 150px) between the hero and the 'CONSEILS & INSPIRATIONS' section at 1920. Check that this is intended (probably not caused by the palette change)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Update the Calendly iframe URL in ContactPage.jsx:309 to background_color=eeeaea&primary_color=36381a (text_color=3d211a can stay)",
+    "Make the active nav link visually distinct: persistent underline or font-medium, on the hero too",
+    "Add .on-dark .elegant-link::after { background-color:#eeeaea } in index.css",
+    "Replace bg-peach/20, bg-peach/30 and testimonial quote #eeeaea@0.5 on white with a visible tint (bg-peach 100% or bg-gold/10; quote #36381a@0.15)",
+    "Optional AA fix: text-coffee/50 to text-coffee/70 for small meta text (review dates, blog dates, '(optionnel)')"
+  ],
+  "critical_code_review_comments": [
+    "The on-dark override rules only cover .text-gold, .border-gold, .bg-gold and hover:text-gold. Variants such as fill-gold, ring-gold, decoration-gold, text-gold/xx and group-hover:text-gold would stay olive on dark backgrounds. None are used on dark backgrounds right now, but this is fragile for future content.",
+    "MobileMenu sets an inline style backgroundColor '#eeeaea' instead of the bg-cream token. Minor DRY issue."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "92% (core visuals and regressions pass; 3 UI issues plus minor design tweaks)"},
+  "seed_data_creation": "None. I only logged in as admin and read data; nothing was modified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The palette tokens live in tailwind.config.js (gold=#36381a, peach and cream=#eeeaea) and the on-dark overrides are at the end of index.css. A DOM scan JS that walks all elements and checks computed color/background/border/fill for 153,130,77 / 247,213,143 / 255,252,248 returned zero hits on all public pages. Gallery selectors: universe-card-*, gallery-album-title, gallery-item-N, lightbox-close/prev/next, back-to-universes. FAQ: services-faq-item-N. In the mobile menu, close with mobile-menu-close (the overlay covers mobile-menu-button). Cookie: cookie-accept/cookie-refuse/cookie-learn-more."
+}

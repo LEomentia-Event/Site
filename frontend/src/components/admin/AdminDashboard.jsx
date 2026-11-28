@@ -19,7 +19,7 @@ const PostRow = ({ post, onEdit, onDelete }) => (
         <Badge variant="outline" className={post.is_published ? 'border-green-600 text-green-700' : 'border-amber-500 text-amber-700'}>
           {post.is_published ? 'Publié' : 'Brouillon'}
         </Badge>
-        <span className="font-poppins text-xs text-coffee/50">{post.category}</span>
+        <span className="font-poppins text-xs text-coffee/70">{post.category}</span>
         {post.showcase_hotspot && (
           <span className="font-poppins text-xs text-gold inline-flex items-center">
             <MapPin className="w-3 h-3 mr-1" />{HOTSPOTS[post.showcase_hotspot]}
@@ -90,7 +90,7 @@ export default function AdminDashboard({ onLogout }) {
       </div>
       <div className="space-y-3">
         {posts.map((p) => <PostRow key={p.id} post={p} onEdit={setEditing} onDelete={remove} />)}
-        {!posts.length && <p className="font-poppins text-coffee/60">Aucun article pour l'instant.</p>}
+        {!posts.length && <p className="font-poppins text-coffee/70">Aucun article pour l'instant.</p>}
       </div>
       <AlbumCoversDialog open={showCovers} onOpenChange={setShowCovers} />
       <QuestionnaireDialog open={showQ} onOpenChange={setShowQ} />

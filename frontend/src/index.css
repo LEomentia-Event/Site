@@ -285,3 +285,5 @@ code {
 :is(.bg-coffee, .bg-coffee\/95, .bg-coffee\/90, .bg-ink, .on-dark) .bg-gold { background-color: #eeeaea; color: #3d211a; }
 :is(.bg-coffee, .bg-coffee\/95, .bg-coffee\/90, .bg-ink, .on-dark) .bg-gold:hover { background-color: #ffffff; }
 :is(.bg-coffee, .bg-coffee\/95, .bg-coffee\/90, .bg-ink, .on-dark) .hover\:text-gold:hover { color: #ffffff; }
+.on-dark .elegant-link::after { background-color: #eeeaea; }
+.elegant-link-active::after { width: 100%; }
