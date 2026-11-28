@@ -49,17 +49,22 @@ async function callAnthropic(userPrompt) {
     },
     body: JSON.stringify({
       model: config.ai.model,
-      max_tokens: 4096,
+      // Article de 1200-1700 mots en HTML + FAQ en JSON : 4096 jetons pouvaient
+      // couper la réponse (JSON invalide → génération en erreur).
+      max_tokens: 12000,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userPrompt }],
     }),
-    signal: AbortSignal.timeout(120000),
+    signal: AbortSignal.timeout(300000), // la rédaction complète peut dépasser 2 min
   });
   if (!resp.ok) {
     const text = await resp.text().catch(() => '');
     throw new Error(`Anthropic API error ${resp.status}: ${text.slice(0, 300)}`);
   }
   const data = await resp.json();
+  if (data.stop_reason === 'max_tokens') {
+    throw new Error("L'article généré était trop long et a été coupé : relancez la génération.");
+  }
   const text = (data.content || []).map((b) => b.text || '').join('');
   return text;
 }
