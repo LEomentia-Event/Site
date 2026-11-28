@@ -13,7 +13,7 @@ export const BlogFaq = ({ faq = [] }) => {
           {items.map((f, i) => (
             <AccordionItem key={i} value={`faq-${i}`} data-testid={`blog-faq-item-${i}`} className="bg-cream/60 rounded-lg border border-coffee/10 px-5">
               <AccordionTrigger className="font-cormorant text-xl text-coffee text-left hover:no-underline">{f.question}</AccordionTrigger>
-              <AccordionContent className="font-poppins text-coffee/75 leading-relaxed">{f.answer}</AccordionContent>
+              <AccordionContent forceMount className="font-poppins text-coffee/75 leading-relaxed">{f.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

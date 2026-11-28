@@ -272,3 +272,6 @@ code {
 .blog-content a:hover { text-decoration: underline; }
 .blog-content strong { color: #3d211a; font-weight: 600; }
 .blog-content blockquote { border-left: 3px solid #99824d; padding-left: 1rem; font-style: italic; margin: 1.5rem 0; }
+.blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: 0.95rem; display: block; overflow-x: auto; }
+.blog-content th, .blog-content td { border: 1px solid rgba(61, 33, 26, 0.12); padding: 0.75rem 1rem; text-align: left; vertical-align: top; }
+.blog-content th { background: #fffcf8; color: #3d211a; font-weight: 600; }

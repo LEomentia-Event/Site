@@ -168,3 +168,12 @@ Site vitrine premium et responsive pour "Léomentia Event" (Wedding Planner & De
 
 ## 2026-11 — Crédit Mariage Botanique
 - Album « Mariage Botanique » (21 photos) : Crédit photo · Maxime Decarsin → maxime-decarsin.com (PHOTO_CREDITS, GalleryPage.jsx).
+
+## 2026-11 — Cahier des charges SEO / moteurs IA
+- JSON-LD par page, 1 script par type (src/lib/schema.js) : accueil ProfessionalService (adresse 39 rue Émile Zola 59135 Bellaing, horaires lun-sam 9h-19h, areaServed, sameAs Instagram/Facebook, TODO Mariages.net + GBP) + Person « Virginie Bocquelet » (données uniquement) + WebSite + FAQPage ; Services : 4 Service + FAQPage ; articles : Article + BreadcrumbList (+ FAQPage). JSON-LD statique retiré de index.html.
+- FAQ : réponses 40-60 mots, rendues dans le HTML même repliées (forceMount + data-[state=closed]:hidden). FAQ aussi sur /services + échéances de paiement 30/30/solde J-7.
+- Prix : « à partir de 1 200 € (coordination jour J) » ; article cout-wedding-planner réécrit (~1 150 mots, tableau, facteurs, paiement, FAQ 3) aligné sur 4 500/2 900/1 200/sur devis ; coordination « 6 mois avant » partout.
+- Blog : title/H1 « Conseils et inspirations pour votre mariage dans les Hauts-de-France », titres de liste en h2.
+- llms.txt généré au build (prebuild) ; sitemap unique avec lastmod réels (git pour pages, updated_at pour articles) ; robots.txt sans sitemap-blog.
+- Contact + footer : adresse + carte Google Maps à chargement au clic (MapEmbed).
+- Point 5 (14 avis) non fait, à la demande de la cliente.

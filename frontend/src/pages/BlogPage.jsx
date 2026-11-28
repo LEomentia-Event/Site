@@ -39,8 +39,8 @@ const BlogPage = () => {
   return (
     <div data-testid="blog-page" className="pt-20">
       <Seo
-        title="Mariages réels & Inspirations — Léomentia Event"
-        description="Des mariages réels racontés en détail et des conseils d'organisation pour préparer sereinement le plus beau jour de votre vie, par Léomentia Event."
+        title="Conseils et inspirations pour votre mariage dans les Hauts-de-France | Léomentia Event"
+        description="Prix d'un wedding planner, plan de table, scénographie, coordination des prestataires… Conseils concrets et inspirations pour préparer votre mariage dans les Hauts-de-France."
         path="/blog"
       />
 
@@ -51,11 +51,11 @@ const BlogPage = () => {
             Le Journal
           </span>
           <h1 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl text-coffee mb-6">
-            Mariages réels & Inspirations
+            Conseils et inspirations pour votre mariage dans les Hauts-de-France
           </h1>
           <p className="font-poppins text-lg text-coffee/70 max-w-2xl mx-auto">
-            Plongez dans de véritables histoires de couples, et retrouvez mes
-            conseils pour organiser votre mariage sereinement.
+            Tarifs, plan de table, scénographie, coordination des prestataires :
+            retrouvez mes conseils pour organiser votre mariage sereinement.
           </p>
         </div>
       </section>
@@ -106,9 +106,9 @@ const BlogPage = () => {
                             {post.couple_names}
                           </p>
                         )}
-                        <h3 className="font-cormorant text-2xl lg:text-3xl text-coffee mb-4 group-hover:text-gold transition-colors">
+                        <h2 className="font-cormorant text-2xl lg:text-3xl text-coffee mb-4 group-hover:text-gold transition-colors">
                           {post.title}
-                        </h3>
+                        </h2>
                         <p className="font-poppins text-coffee/70 text-sm leading-relaxed mb-6">
                           {post.excerpt}
                         </p>

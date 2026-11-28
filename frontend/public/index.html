@@ -38,58 +38,7 @@
 
         <title data-static>Wedding Planner Valenciennes | Léomentia Event</title>
 
-        <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ProfessionalService",
-              "@id": "https://leomentia-event.fr/#business",
-              "name": "Léomentia Event",
-              "description": "Wedding planner et designer à Valenciennes : organisation complète, partielle et coordination jour J de mariage dans les Hauts-de-France.",
-              "url": "https://leomentia-event.fr/",
-              "logo": "https://leomentia-event.fr/icon-512.png",
-              "image": "https://leomentia-event.fr/og-image.jpg",
-              "telephone": "+33661865155",
-              "email": "contact@leomentia-event.fr",
-              "priceRange": "À partir de 1 200 €",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Valenciennes",
-                "addressRegion": "Hauts-de-France",
-                "addressCountry": "FR"
-              },
-              "areaServed": [
-                { "@type": "City", "name": "Valenciennes" },
-                { "@type": "AdministrativeArea", "name": "Nord" },
-                { "@type": "AdministrativeArea", "name": "Pas-de-Calais" },
-                { "@type": "AdministrativeArea", "name": "Aisne" },
-                { "@type": "AdministrativeArea", "name": "Hauts-de-France" }
-              ],
-              "founder": { "@type": "Person", "name": "Virginie", "jobTitle": "Wedding Planner & Designer" },
-              "sameAs": [
-                "https://www.instagram.com/leomentia.event/",
-                "https://www.facebook.com/p/L%C3%A9omentia-Event-61583428934990/"
-              ]
-            },
-            {
-              "@type": "WebSite",
-              "@id": "https://leomentia-event.fr/#website",
-              "url": "https://leomentia-event.fr/",
-              "name": "Léomentia Event",
-              "inLanguage": "fr-FR",
-              "publisher": { "@id": "https://leomentia-event.fr/#business" }
-            },
-            {
-              "@type": "Service",
-              "serviceType": "Organisation de mariage",
-              "provider": { "@id": "https://leomentia-event.fr/#business" },
-              "areaServed": "Hauts-de-France",
-              "offers": { "@type": "Offer", "priceCurrency": "EUR", "price": "1200", "description": "À partir de 1 200 €" }
-            }
-          ]
-        }
-        </script>
+        <!-- JSON-LD is rendered per page by react-helmet-async (src/lib/schema.js) and baked in by the prerender. -->
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>

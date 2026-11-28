@@ -3,4 +3,3 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://leomentia-event.fr/sitemap.xml
-Sitemap: https://leomentia-event.fr/api/sitemap-blog.xml

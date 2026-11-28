@@ -24,7 +24,6 @@ function readEnv(key) {
 }
 
 const API_BASE = (process.env.REACT_APP_BACKEND_URL || readEnv('REACT_APP_BACKEND_URL') || '').replace(/\/+$/, '');
-const TODAY = new Date().toISOString().slice(0, 10);
 const MAX_GALLERY_IMAGES = 50;
 
 function xmlEscape(s) {
@@ -64,15 +63,31 @@ const STATIC_IMAGES = {
 };
 
 const STATIC_ROUTES = [
-  { loc: '/', changefreq: 'weekly', priority: '1.0' },
-  { loc: '/services', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/galerie', changefreq: 'monthly', priority: '0.8' },
-  { loc: '/temoignages', changefreq: 'monthly', priority: '0.7' },
-  { loc: '/blog', changefreq: 'weekly', priority: '0.7' },
-  { loc: '/contact', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/politique-de-confidentialite', changefreq: 'yearly', priority: '0.3' },
-  { loc: '/mentions-legales', changefreq: 'yearly', priority: '0.3' },
+  { loc: '/', changefreq: 'weekly', priority: '1.0', src: ['src/pages/HomePage.jsx', 'src/components/HomeFaq.jsx', 'src/lib/schema.js'] },
+  { loc: '/services', changefreq: 'monthly', priority: '0.9', src: ['src/pages/ServicesPage.jsx', 'src/components/HomeFaq.jsx'] },
+  { loc: '/galerie', changefreq: 'monthly', priority: '0.8', src: ['src/pages/GalleryPage.jsx'] },
+  { loc: '/temoignages', changefreq: 'monthly', priority: '0.7', src: ['src/pages/TestimonialsPage.jsx', 'src/components/GoogleReviews.jsx'] },
+  { loc: '/blog', changefreq: 'weekly', priority: '0.7', src: ['src/pages/BlogPage.jsx'] },
+  { loc: '/contact', changefreq: 'monthly', priority: '0.9', src: ['src/pages/ContactPage.jsx'] },
+  { loc: '/politique-de-confidentialite', changefreq: 'yearly', priority: '0.3', src: ['src/pages/PrivacyPage.jsx'] },
+  { loc: '/mentions-legales', changefreq: 'yearly', priority: '0.3', src: ['src/pages/LegalPage.jsx'] },
 ];
+
+// Real last-modified date of a static page = latest git commit touching its source files.
+function gitLastmod(files) {
+  try {
+    const out = require('child_process')
+      .execSync(`git log -1 --format=%cI -- ${files.join(' ')}`, { cwd: path.join(__dirname, '..'), stdio: ['ignore', 'pipe', 'ignore'] })
+      .toString()
+      .trim();
+    return out ? out.slice(0, 10) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+const dayOf = (iso) => (iso ? new Date(iso).toISOString().slice(0, 10) : null);
+const latest = (dates) => dates.filter(Boolean).sort().pop() || null;
 
 function imagesXml(images) {
   const uniq = [...new Set(images.map(absolutize).filter(Boolean))];
@@ -86,7 +101,7 @@ function urlXml({ loc, lastmod, changefreq, priority, images }) {
   return (
     '  <url>\n' +
     `    <loc>${SITE_URL}${loc}</loc>\n` +
-    `    <lastmod>${lastmod}</lastmod>\n` +
+    (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '') +
     `    <changefreq>${changefreq}</changefreq>\n` +
     `    <priority>${priority}</priority>` +
     imgs +
@@ -148,11 +163,13 @@ async function main() {
     let images = STATIC_IMAGES[r.loc] || [];
     if (r.loc === '/galerie') images = galleryImages;
     if (r.loc === '/blog') images = blogListImages;
-    return { ...r, lastmod: TODAY, images };
+    let lastmod = gitLastmod(r.src);
+    if (r.loc === '/blog') lastmod = latest([lastmod, ...publishedPosts.map((p) => dayOf(p.updated_at || p.created_at))]);
+    return { loc: r.loc, changefreq: r.changefreq, priority: r.priority, lastmod, images };
   });
 
   for (const p of publishedPosts) {
-    const lastmod = p.created_at ? new Date(p.created_at).toISOString().slice(0, 10) : TODAY;
+    const lastmod = dayOf(p.updated_at || p.created_at);
     const images = [p.image_url, ...(p.gallery_images || [])].filter(Boolean);
     entries.push({ loc: `/blog/${p.slug}`, lastmod, changefreq: 'monthly', priority: '0.6', images });
   }
@@ -171,6 +188,32 @@ async function main() {
   console.log(
     `[sitemap] wrote ${entries.length} URLs (${publishedPosts.length} blog) with ~${totalImages} image tag(s) -> public/sitemap.xml`
   );
+
+  // llms.txt (plain markdown for AI crawlers). Keep the committed file if the API was unreachable.
+  if (publishedPosts.length) {
+    const oneLine = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    const llms = [
+      '# Léomentia Event — Wedding planner à Valenciennes (Hauts-de-France)',
+      '',
+      '> Léomentia Event accompagne les futurs mariés des Hauts-de-France (Valenciennes, Lille, Douai, Cambrai, Maubeuge, Dunkerque, Pas-de-Calais, Aisne) : organisation complète, organisation partielle & scénographie, coordination jour J et accompagnement sur mesure.',
+      '> Accompagnements à partir de 1 200 € (coordination jour J) ; appel découverte gratuit de 30 à 45 minutes. Contact : 06 61 86 51 55 · contact@leomentia-event.fr.',
+      '',
+      '## Pages principales',
+      '',
+      `- [Accueil](${SITE_URL}/) : présentation, FAQ et zone d'intervention.`,
+      `- [Services et tarifs](${SITE_URL}/services) : détail des 4 formules, prix de départ et échéances de paiement.`,
+      `- [Contact](${SITE_URL}/contact) : formulaire, téléphone, adresse et réservation de l'appel découverte.`,
+      `- [Témoignages](${SITE_URL}/temoignages) : avis Google des mariés.`,
+      `- [Galerie](${SITE_URL}/galerie) : photos et vidéos de mariages organisés.`,
+      '',
+      '## Articles du blog',
+      '',
+      ...publishedPosts.map((p) => `- [${oneLine(p.title)}](${SITE_URL}/blog/${p.slug}) : ${oneLine(p.meta_description || p.excerpt)}`),
+      '',
+    ].join('\n');
+    fs.writeFileSync(path.join(__dirname, '..', 'public', 'llms.txt'), llms, 'utf8');
+    console.log(`[sitemap] wrote public/llms.txt (${publishedPosts.length} articles)`);
+  }
 }
 
 main().catch((e) => {

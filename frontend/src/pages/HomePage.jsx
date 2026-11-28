@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import GoogleReviews from '@/components/GoogleReviews';
 import HomeFaq, { homeFaqJsonLd } from '@/components/HomeFaq';
+import { businessJsonLd, personJsonLd, websiteJsonLd } from '@/lib/schema';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -45,7 +46,7 @@ const HomePage = () => {
         title="Wedding Planner Valenciennes | Léomentia Event"
         description="Wedding planner à Valenciennes et en Hauts-de-France : organisation complète, partielle ou coordination jour J. Réservez votre appel découverte gratuit."
         path="/"
-        jsonLd={homeFaqJsonLd}
+        jsonLd={[businessJsonLd, personJsonLd, websiteJsonLd, homeFaqJsonLd]}
       />
       {/* Hero Section */}
       <section
@@ -384,7 +385,7 @@ const HomePage = () => {
                 description:
                   'Je prends les rênes quelques mois avant pour sécuriser chaque détail.',
                 features: [
-                  'Prise en main 2 mois avant',
+                  'Prise en main idéalement 6 mois avant',
                   'Coordination des prestataires',
                   'Gestion du timing jour J',
                   'Vous profitez pleinement',

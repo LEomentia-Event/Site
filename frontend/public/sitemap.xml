@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://leomentia-event.fr/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/services</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -51,9 +51,72 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/galerie</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1SkFgsBF1NkAKMTKp9U2FK9qGPqhHy1kC&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1QZ7-ln0F3h3XTXMg_EPw9vAyGG04pCi8&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1VGMPalZk0V7PJmyB2YwNA0navAOkKCG9&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1gc8MJdv2eazdYURkuOk4B6KpC9TBfQDN&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1Ux1AH0AL4Dx5jLx7Lx-fxTqK3M4iY5Dp&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1UTyfyBr2_-I6uFQ0cyx8O8YELL0aOVVY&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1iwkCa0OD8YisKoqxGd3mOp-5jWxcySuH&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1HxFWluTxN5IspX5aBaSs-Zyc_Bs5VCcL&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1aJRjhvWTp6bjCEoYYSrjwKdyNHmw1G1y&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1FyacNfR-7hRe5bE3rojC95RlWDiP_Oa1&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1mqi0XbqIAnO2kybEl6UygB0MXw4gHEwK&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1QCax8pxObaCimpmu4ZpOCdNc4Jz1nb-G&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1nv1FZrE-33BJ5W1PrWjP11muofbRjnz3&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1j3nG0AuzmRENJugqjc9Vgc8YtMh3O_G4&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=198CCmdFQb3Mlwa8rMKzH610W4fGcGog7&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1MpYpsxUjenY8un82TryqCLLh5O290Ou7&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1_7IP3MV4XTN-D666Ey2xfw46LDhi7cKy&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1nqXKLCh5TLbTRJDZSO3weFsTXowQnFnQ&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1tEkh54Fltcltf6pG20VFSMZ_TC7SpeMp&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=10ZR17xUTFvfin6dcXtfp8p12MmgmsLX-&amp;sz=w2000</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=14E-Ryv7vd8J1TbNa0bY_TM9Idho16UVo&amp;sz=w2000</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=144aJnkzLoliFfxYGVWwlnvAjMx7Qwufp&amp;sz=w2000</image:loc>
     </image:image>
@@ -141,52 +204,16 @@
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1OI08vHjLU413mQpiEdNXn0uHxjan7-Mp&amp;sz=w2000</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1voJP1nCJUzsSc2iAYeQ6hmNwzTNbTfWj&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1FraXGY6aNjkGL5V_EI5TMcQdOzUWhJ8Y&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1N0KsAmCDhsGo1WM9po-qJD9qS0cCzckc&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1m7oRZ8Ys-V1f7vmjQ0oxCiQG8hY2mP8e&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1AXFWhsg8gihKxn7qlxfc00HJ8MVZbf7e&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1gfUFPxgFuOarh5tqixjZZ_j4E3RdVywb&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1Saz4TaDgnPd7sjfvL8tN6k1JS_D-B_XN&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1Mjp8jsBFXF1vwqULEbhrZmzFB1DjBnC_&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1alSphDpwQDH0_zrWfTH_Akpuq4jakn74&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1FRbJBxMw3wjTIyp2jtbw770Y3_r7VSs8&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1kv569WssvtWvi0tpNQPg58_JVGgF_vaJ&amp;sz=w2000</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1NFeQ89CODr8JFdF55YrufCZHvYy9BOp_&amp;sz=w2000</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://leomentia-event.fr/temoignages</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -213,25 +240,25 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/contact</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/politique-de-confidentialite</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/mentions-legales</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog/organiser-mariage-sans-stress</loc>
-    <lastmod>2026-06-24</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -240,7 +267,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog/cout-wedding-planner</loc>
-    <lastmod>2026-06-24</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -249,7 +276,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog/erreurs-eviter-mariage</loc>
-    <lastmod>2026-06-24</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -258,7 +285,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog/mariage-sur-mesure-lieu-scenographie</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -291,7 +318,7 @@
   </url>
   <url>
     <loc>https://leomentia-event.fr/blog/scenographie-florale-mariage</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>

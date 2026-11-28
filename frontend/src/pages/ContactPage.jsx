@@ -1,3 +1,5 @@
+import MapEmbed from '@/components/MapEmbed';
+import { ADDRESS } from '@/lib/schema';
 import { Seo } from '@/components/Seo';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -117,10 +119,15 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <p className="font-poppins font-medium text-coffee mb-1">
-                      Zone d'intervention
+                      Adresse
                     </p>
-                    <p className="font-poppins text-coffee/70">
-                      Valenciennes & Hauts-de-France
+                    <address data-testid="contact-address" className="font-poppins text-coffee/70 not-italic">
+                      Léomentia Event<br />
+                      {ADDRESS.street}<br />
+                      {ADDRESS.postalCode} {ADDRESS.city}
+                    </address>
+                    <p className="font-poppins text-coffee/70 mt-2">
+                      Zone d'intervention : Valenciennes & Hauts-de-France
                     </p>
                   </div>
                 </div>
@@ -140,6 +147,8 @@ const ContactPage = () => {
                 </div>
               </div>
 
+              <MapEmbed testId="contact-map" className="h-64 mb-8" />
+
               {/* Calendly CTA */}
               <Card className="bg-coffee border-none">
                 <CardContent className="p-8 text-center">
@@ -148,7 +157,7 @@ const ContactPage = () => {
                   </h3>
                   <p className="font-poppins text-cream/80 mb-6">
                     Réservez directement un créneau pour un appel découverte
-                    gratuit de 30 minutes.
+                    gratuit de 30 à 45 minutes.
                   </p>
                   <a
                     href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"

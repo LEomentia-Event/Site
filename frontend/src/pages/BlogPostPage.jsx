@@ -7,6 +7,7 @@ import { Calendar, User, ArrowLeft, ArrowRight, MapPin, Heart, Check, X } from '
 import axios from 'axios';
 import InstagramEmbed from '@/components/InstagramEmbed';
 import BlogFaq from '@/components/BlogFaq';
+import { personRef } from '@/lib/schema';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -70,7 +71,7 @@ const BlogPostPage = () => {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': 'Article',
       headline: post.title,
       description: post.meta_description || post.excerpt,
       image: absImg,
@@ -79,7 +80,7 @@ const BlogPostPage = () => {
       inLanguage: 'fr-FR',
       mainEntityOfPage: `${SITE}/blog/${post.slug}`,
       ...(post.focus_keyword ? { keywords: post.focus_keyword } : {}),
-      author: { '@type': 'Person', name: post.author, jobTitle: 'Wedding Planner & Designer', url: SITE },
+      author: { ...personRef, jobTitle: 'Wedding Planner & Designer' },
       publisher: { '@type': 'Organization', name: 'Léomentia Event', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
     },
     {

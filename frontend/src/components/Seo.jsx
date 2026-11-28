@@ -34,7 +34,9 @@ export const Seo = ({ title, description, path = '', image = DEFAULT_IMAGE, type
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={img} />
-      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
+      {(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map((item, i) => (
+        <script key={`${item['@type']}-${i}`} type="application/ld+json">{JSON.stringify(item)}</script>
+      ))}
     </Helmet>
   );
 };

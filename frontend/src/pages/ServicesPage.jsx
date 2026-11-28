@@ -1,3 +1,5 @@
+import { FaqList, homeFaqJsonLd } from '@/components/HomeFaq';
+import { servicesJsonLd, PAYMENT_SCHEDULE } from '@/lib/schema';
 import { Seo } from '@/components/Seo';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -29,11 +31,11 @@ const ServicesPage = () => {
     },
     {
       id: 'partial',
-      title: 'Organisation partielle & design',
+      title: 'Organisation partielle & scénographie',
       price: '2 900€',
       subtitle: 'L\'accompagnement sur mesure',
       description:
-        'Idéal si vous avez déjà commencé l\'organisation mais souhaitez un accompagnement professionnel pour finaliser le projet et créer une scénographie cohérente.',
+        'J\'organise votre journée de mariage avec les prestataires que vous avez déjà sélectionnés, et je co-construis avec vous l\'intégralité de la décoration et de la scénographie.',
       features: [
         'Audit complet de votre organisation actuelle',
         'Conseils sur les prestataires restants',
@@ -54,7 +56,7 @@ const ServicesPage = () => {
       description:
         'Je prends les rênes quelques mois avant le mariage pour sécuriser chaque détail et coordonner tous les prestataires. Vous profitez pleinement de votre journée.',
       features: [
-        'Prise en main 2 mois avant le mariage',
+        'Prise en main idéalement 6 mois avant le mariage',
         'Rencontre avec tous vos prestataires',
         'Création du planning minute par minute',
         'Répétition générale si souhaitée',
@@ -107,8 +109,9 @@ const ServicesPage = () => {
     <div data-testid="services-page" className="pt-20">
       <Seo
         title="Services & Formules — Léomentia Event | Wedding Planner"
-        description="Organisation complète, organisation partielle & design, coordination jour J et accompagnement sur mesure. Des formules à partir de 1 200€ pour orchestrer votre mariage."
+        description="Organisation complète dès 4 500 €, organisation partielle & scénographie dès 2 900 €, coordination jour J dès 1 200 € et accompagnement sur mesure, dans les Hauts-de-France."
         path="/services"
+        jsonLd={[...servicesJsonLd, homeFaqJsonLd]}
       />
       {/* Hero */}
       <section className="py-24 lg:py-32 bg-cream">
@@ -124,7 +127,7 @@ const ServicesPage = () => {
             chaque histoire. Trouvez celle qui vous correspond.
           </p>
           <p data-testid="services-price-mention" className="font-poppins text-gold text-lg tracking-wide mt-8">
-            À partir de 1 200€
+            À partir de 1 200€ (coordination jour J)
           </p>
         </div>
       </section>
@@ -236,6 +239,22 @@ const ServicesPage = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Paiement + FAQ */}
+      <section data-testid="services-faq-section" className="py-16 lg:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div data-testid="payment-schedule" className="rounded-lg border border-coffee/10 bg-cream/60 p-8 mb-16">
+            <h2 className="font-cormorant text-3xl text-coffee mb-3">Échéances de paiement</h2>
+            <p className="font-poppins text-coffee/75 leading-relaxed">
+              Pour toutes les formules, le règlement se fait en trois fois : {PAYMENT_SCHEDULE}
+            </p>
+          </div>
+          <h2 className="font-cormorant text-3xl sm:text-4xl text-coffee text-center mb-10">
+            Questions fréquentes
+          </h2>
+          <FaqList testId="services-faq" />
         </div>
       </section>
 
