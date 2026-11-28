@@ -4,7 +4,6 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import CookieConsent from "@/components/CookieConsent";
 import ScrollToTop from "@/components/ScrollToTop";
 import HomePage from "@/pages/HomePage";
 import ServicesPage from "@/pages/ServicesPage";
@@ -44,7 +43,6 @@ function App() {
           <PublicOnly>
             <Footer />
             <MobileContactBar />
-            <CookieConsent />
           </PublicOnly>
           <Toaster position="bottom-right" />
         </BrowserRouter>

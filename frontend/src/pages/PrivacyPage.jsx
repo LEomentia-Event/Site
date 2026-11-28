@@ -98,19 +98,15 @@ const PrivacyPage = () => {
 
           <Section title="Cookies">
             <p>
-              Le site utilise des cookies afin d'assurer son bon fonctionnement
-              et, sous réserve de votre consentement, de mesurer son audience
-              (statistiques de fréquentation).
+              Le site ne dépose aucun cookie de mesure d'audience ni de cookie
+              publicitaire.
             </p>
             <p>
-              Les cookies de mesure d'audience ne sont déposés qu'après avoir
-              recueilli votre consentement via le bandeau prévu à cet effet.
-              Leur durée de conservation n'excède pas 13 mois.
-            </p>
-            <p>
-              Vous pouvez retirer votre consentement à tout moment. Pour cela,
-              supprimez les cookies de votre navigateur : le bandeau de
-              consentement s'affichera de nouveau lors de votre prochaine visite.
+              Certains contenus proposés par des services tiers (prise de
+              rendez-vous Calendly, vidéos hébergées sur Google Drive,
+              publications Instagram) peuvent déposer leurs propres cookies
+              lorsque vous les affichez ou interagissez avec eux, conformément à
+              la politique de confidentialité de chacun de ces services.
             </p>
           </Section>
         </div>
