@@ -13,7 +13,7 @@ const ServicesPage = () => {
       title: 'Organisation complète',
       subtitle: 'La tranquillité absolue',
       description:
-        'Pour les couples qui souhaitent confier l\'intégralité de l\'organisation à une professionnelle. De la première idée au dernier invité parti, je gère tout.',
+        'Pour les couples qui souhaitent confier l\'intégralité de l\'organisation à une professionnelle. De la première idée jusqu\'au jour J, je gère tout.',
       features: [
         'Premier rendez-vous pour comprendre votre vision',
         'Recherche et sélection des prestataires',
