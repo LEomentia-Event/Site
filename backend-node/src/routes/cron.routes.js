@@ -107,7 +107,8 @@ router.post('/questionnaire/webhook', asyncHandler(async (req, res) => {
 }));
 
 router.get('/admin/questionnaire-script', requireAdmin, asyncHandler(async (req, res) => {
-  const site = config.siteUrl;
+  // Le webhook vit sur l'API, qui peut être sur un autre domaine que le site public.
+  const site = `https://${req.get('host')}`;
   const secret = config.formWebhookSecret;
   const script = `const WEBHOOK_URL = '${site}/api/questionnaire/webhook';
 const SECRET = '${secret}';
