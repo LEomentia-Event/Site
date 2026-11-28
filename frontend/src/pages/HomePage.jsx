@@ -82,13 +82,10 @@ const HomePage = () => {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-32">
-          <span className="inline-block font-poppins text-peach text-xs sm:text-sm uppercase tracking-[0.4em] mb-8 opacity-0 animate-fade-in animate-delay-100">
-            Wedding Planner & Designer
-          </span>
-          <h1 className="font-cormorant font-light text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.1] mb-8 opacity-0 animate-fade-in-up animate-delay-200">
-            <span className="block text-2xl sm:text-4xl lg:text-5xl mb-3">Wedding planner à Valenciennes :</span>{' '}
-            organisez votre mariage{' '}
-            <span className="italic text-peach">sans stress</span>
+          <h1 className="font-cormorant font-light text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] mb-8 opacity-0 animate-fade-in-up animate-delay-200">
+            <span className="block text-2xl sm:text-4xl lg:text-5xl mb-3">Wedding Planner & Designer à Valenciennes :</span>{' '}
+            Mariés pressés, stressés : ici le « presque » n’existe pas,{' '}
+            <span className="italic text-peach">vivez léger !</span>
           </h1>
           <p className="font-poppins text-lg sm:text-xl text-white/90 max-w-2xl mx-auto mb-12 leading-relaxed opacity-0 animate-fade-in-up animate-delay-300">
             Je suis Virginie, wedding planner & designer à Valenciennes.
