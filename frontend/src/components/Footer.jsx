@@ -1,5 +1,3 @@
-import MapEmbed from '@/components/MapEmbed';
-import { ADDRESS } from '@/lib/schema';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Instagram, Facebook, Heart } from 'lucide-react';
 
@@ -111,14 +109,11 @@ const Footer = () => {
                   className="w-5 h-5 mr-3 mt-0.5 flex-shrink-0"
                   strokeWidth={1.5}
                 />
-                <address data-testid="footer-location" className="not-italic">
-                  {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
+                <p data-testid="footer-location">
+                  Valenciennes &amp; Hauts-de-France
                   <br />
-                  Valenciennes, Hauts-de-France
-                </address>
-              </li>
-              <li>
-                <MapEmbed testId="footer-map" className="h-36 mt-2" dark />
+                  Je me déplace chez vous et sur votre lieu de réception
+                </p>
               </li>
             </ul>
           </div>

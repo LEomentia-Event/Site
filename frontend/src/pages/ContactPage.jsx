@@ -1,5 +1,3 @@
-import MapEmbed from '@/components/MapEmbed';
-import { ADDRESS } from '@/lib/schema';
 import { Seo } from '@/components/Seo';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -374,15 +372,11 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <p className="font-poppins font-medium text-coffee mb-1">
-                      Adresse
+                      Zone d'intervention
                     </p>
-                    <address data-testid="contact-address" className="font-poppins text-coffee/70 not-italic">
-                      Léomentia Event<br />
-                      {ADDRESS.street}<br />
-                      {ADDRESS.postalCode} {ADDRESS.city}
-                    </address>
-                    <p className="font-poppins text-coffee/70 mt-2">
-                      Zone d'intervention : Valenciennes & Hauts-de-France
+                    <p data-testid="contact-area" className="font-poppins text-coffee/70">
+                      Valenciennes &amp; Hauts-de-France. Je me déplace chez vous
+                      et sur votre lieu de réception.
                     </p>
                   </div>
                 </div>
@@ -402,7 +396,6 @@ const ContactPage = () => {
                 </div>
               </div>
 
-              <MapEmbed testId="contact-map" className="h-64 mb-8" />
 
               {/* Calendly CTA */}
               <Card className="bg-coffee border-none">

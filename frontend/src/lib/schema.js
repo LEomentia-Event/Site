@@ -25,7 +25,6 @@ export const businessJsonLd = {
   priceRange: 'À partir de 1 200 €',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: ADDRESS.street,
     postalCode: ADDRESS.postalCode,
     addressLocality: ADDRESS.city,
     addressRegion: 'Hauts-de-France',
