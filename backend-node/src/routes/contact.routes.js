@@ -23,7 +23,7 @@ function adminEmailHtml({ name, email, phone, wedding_date, source, message }) {
             <p><strong>Prénom:</strong> ${escapeHtml(name)}</p>
             <p><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p><strong>Téléphone:</strong> ${escapeHtml(phone || 'Non renseigné')}</p>
-            <p><strong>Date du mariage:</strong> ${escapeHtml(wedding_date || 'Non renseignée')}</p>
+            <p><strong>Date de l'événement:</strong> ${escapeHtml(wedding_date || 'Non renseignée')}</p>
             <p><strong>M'a connue par:</strong> ${escapeHtml(source || 'Non renseigné')}</p>
             <p><strong>Message:</strong></p>
             <p style="background: white; padding: 15px; border-left: 3px solid #99824d; white-space: pre-line;">

@@ -223,7 +223,7 @@ const ContactPage = () => {
 
                   <div className="space-y-2">
                     <Label htmlFor="wedding_date" className="font-poppins text-coffee">
-                      Date du mariage <span className="text-coffee/70 font-normal">(optionnel)</span>
+                      Date de l'événement <span className="text-coffee/70 font-normal">(optionnel)</span>
                     </Label>
                     <Input
                       id="wedding_date"
