@@ -1,8 +1,13 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 
-// Mobile-only sticky contact bar, visible on every public page.
-export const MobileContactBar = () => (
+// Barre de contact fixe sur mobile, sur toutes les pages publiques sauf la page
+// Contact : là, elle faisait doublon (et prêtait à confusion) avec le bouton
+// « Envoyer le message » du formulaire.
+export const MobileContactBar = () => {
+  const { pathname } = useLocation();
+  if (pathname.replace(/\/+$/, '') === '/contact') return null;
+  return (
   <>
     <div aria-hidden="true" className="h-16 sm:hidden" />
     <div
@@ -20,6 +25,7 @@ export const MobileContactBar = () => (
       </Link>
     </div>
   </>
-);
+  );
+};
 
 export default MobileContactBar;
