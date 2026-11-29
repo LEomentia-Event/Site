@@ -1,3 +1,4 @@
+import FormulasCarousel from '@/components/FormulasCarousel';
 import ContactCta from '@/components/ContactCta';
 import { FaqList, homeFaqJsonLd } from '@/components/HomeFaq';
 import { servicesJsonLd, PAYMENT_SCHEDULE } from '@/lib/schema';
@@ -86,6 +87,21 @@ const ServicesPage = () => {
     },
   ];
 
+  // Version mobile : cartes à faire défiler (voir FormulasCarousel).
+  const formulas = services.map((s) => {
+    const devis = !s.price || s.price === 'Sur devis';
+    return {
+      id: s.id,
+      title: s.title,
+      tag: s.subtitle,
+      description: s.description,
+      priceLabel: devis ? null : 'À partir de',
+      price: devis ? 'Sur devis' : s.price.replace(/\s*€$/, '\u00a0€'),
+      features: s.features,
+      popular: s.popular,
+    };
+  });
+
   const options = [
     {
       title: 'Désinstallation décoration',
@@ -113,7 +129,7 @@ const ServicesPage = () => {
         jsonLd={[...servicesJsonLd, homeFaqJsonLd]}
       />
       {/* Hero */}
-      <section className="py-24 lg:py-32 bg-cream">
+      <section className="pt-10 pb-8 sm:py-24 lg:py-32 bg-cream">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-4 block">
             Services
@@ -125,8 +141,8 @@ const ServicesPage = () => {
             Des formules pensées pour s'adapter à chaque projet, chaque budget,
             chaque histoire. Trouvez celle qui vous correspond.
           </p>
-          <p data-testid="services-price-mention" className="font-poppins text-gold text-lg tracking-wide mt-8">
-            À partir de 1 200€ (coordination jour J)
+          <p data-testid="services-price-mention" className="font-poppins text-gold text-lg tracking-wide mt-6 sm:mt-8">
+            À partir de 1&nbsp;200&nbsp;€ (coordination jour&nbsp;J)
           </p>
           <Link to="/blog/cout-wedding-planner" data-testid="services-pricing-article-link" className="inline-block mt-3 font-poppins text-sm text-coffee/70 underline decoration-gold/40 underline-offset-4 hover:text-gold transition-colors">
             Comprendre les tarifs d'un wedding planner
@@ -135,9 +151,13 @@ const ServicesPage = () => {
       </section>
 
       {/* Services */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-12 lg:py-24 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-24">
+          {/* Mobile : formules en cartes à faire glisser */}
+          <FormulasCarousel items={formulas} className="lg:hidden" testId="services-carousel" />
+
+          {/* PC : présentation détaillée avec photos */}
+          <div className="hidden lg:block space-y-24">
             {services.map((service, index) => (
               <div
                 key={service.id}

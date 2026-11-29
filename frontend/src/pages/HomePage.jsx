@@ -1,3 +1,4 @@
+import FormulasCarousel from '@/components/FormulasCarousel';
 import GuideOffer from '@/components/GuideOffer';
 import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
@@ -21,6 +22,50 @@ import HomeFaq, { homeFaqJsonLd } from '@/components/HomeFaq';
 import { businessJsonLd, personJsonLd, websiteJsonLd } from '@/lib/schema';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+// Formules affichées en carrousel sur mobile (version courte de la page Services).
+const HOME_FORMULAS = [
+  {
+    id: 'complete',
+    title: 'Organisation complète',
+    tag: 'La tranquillité absolue',
+    description: 'Je gère tout, de la première idée jusqu\u2019au jour J.',
+    price: 'Sur devis',
+    features: [
+      'Recherche et sélection des prestataires',
+      'Gestion du budget',
+      'Rétroplanning complet',
+      'Conception de la décoration',
+      'Installation et coordination du jour J',
+    ],
+    popular: true,
+  },
+  {
+    id: 'partial',
+    title: 'Organisation partielle & scénographie',
+    tag: 'Sur mesure',
+    description: 'Vous avez commencé ; je vous accompagne pour finaliser et sublimer.',
+    price: 'Sur devis',
+    features: ['Audit de votre organisation', 'Création de la scénographie', 'Coordination des prestataires', 'Suivi personnalisé'],
+  },
+  {
+    id: 'coordination',
+    title: 'Coordination jour J',
+    tag: 'Le jour parfait',
+    description: 'Je prends les rênes quelques mois avant pour sécuriser chaque détail.',
+    priceLabel: 'À partir de',
+    price: '1\u00a0200\u00a0€',
+    features: ['Prise en main idéalement 6 mois avant', 'Coordination des prestataires', 'Gestion du timing jour J', 'Vous profitez pleinement'],
+  },
+  {
+    id: 'custom',
+    title: 'Accompagnement sur mesure',
+    tag: 'À la carte',
+    description: 'Des prestations selon vos besoins spécifiques.',
+    price: 'Sur devis',
+    features: ['Coaching organisation', 'Création de papeterie', 'Scénographie et décoration', 'Conseil stratégique'],
+  },
+];
 
 const HomePage = () => {
   const [videoReady, setVideoReady] = useState(false);
@@ -328,7 +373,7 @@ const HomePage = () => {
       {/* Services Section */}
       <section
         data-testid="services-section"
-        className="py-24 lg:py-32 bg-cream"
+        className="py-24 lg:py-32 bg-cream overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -344,7 +389,10 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Mobile : formules en cartes à faire glisser */}
+          <FormulasCarousel items={HOME_FORMULAS} className="md:hidden" testId="home-formulas-carousel" />
+
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
                 title: 'Organisation complète de mariage',

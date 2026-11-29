@@ -287,3 +287,12 @@ code {
 :is(.bg-coffee, .bg-coffee\/95, .bg-coffee\/90, .bg-ink, .on-dark) .hover\:text-gold:hover { color: #ffffff; }
 .on-dark .elegant-link::after { background-color: #eeeaea; }
 .elegant-link-active::after { width: 100%; }
+
+/* Carrousel horizontal sans barre de défilement visible (formules sur mobile) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
