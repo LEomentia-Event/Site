@@ -1,8 +1,9 @@
 // Shared JSON-LD (schema.org) objects; one <script> per type is rendered by <Seo jsonLd=[...] />.
 export const SITE = 'https://leomentia-event.fr';
 const BUSINESS_ID = `${SITE}/#business`;
-// Fiche Google Business Profile de Léomentia Event (lien de partage fourni par Alexis).
-export const GOOGLE_PROFILE_URL = 'https://share.google/NLl5UydJUTzpJiWUz';
+// Fiche Google Business Profile de Léomentia Event (adresse Maps officielle,
+// identique au lien de partage https://share.google/NLl5UydJUTzpJiWUz).
+export const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=891663846483735615';
 const PERSON_ID = `${SITE}/#virginie`;
 
 export const ADDRESS = {

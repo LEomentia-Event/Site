@@ -181,7 +181,14 @@ async function run() {
   ]);
   // Adresse Google Maps officielle de la fiche (fournie par l'API Google) : ajoutée à sameAs.
   if (reviews && reviews.google_maps_uri) {
-    business = { ...business, sameAs: [...new Set([...(business.sameAs || []), reviews.google_maps_uri])] };
+    // On ne garde que l'identifiant de la fiche (cid), sans les paramètres de suivi.
+    let uri = reviews.google_maps_uri;
+    try {
+      const u = new URL(uri);
+      const cid = u.searchParams.get('cid');
+      if (cid) uri = `https://maps.google.com/?cid=${cid}`;
+    } catch {}
+    business = { ...business, sameAs: [...new Set([...(business.sameAs || []), uri])] };
   }
   const published = (posts || []).filter((p) => p.is_published !== false);
   const articleLinks = published
