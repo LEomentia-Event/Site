@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS contacts (
   wedding_date        VARCHAR(60),
   wedding_location    VARCHAR(190),
   guest_count         VARCHAR(60),
+  source              VARCHAR(120),
   message             TEXT         NOT NULL,
   created_at          DATETIME     NOT NULL,
   reminder_due_at     DATETIME     NOT NULL,

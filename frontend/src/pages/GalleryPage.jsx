@@ -1,7 +1,7 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, ChevronLeft, ChevronRight, Play, ArrowLeft, ArrowRight, Camera, Video } from 'lucide-react';
 import axios from 'axios';
@@ -476,29 +476,12 @@ const GalleryPage = () => {
       </Dialog>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-cream">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-cormorant text-3xl sm:text-4xl text-coffee mb-6">
-            Envie de créer votre propre histoire ?
-          </h2>
-          <p className="font-poppins text-lg text-coffee/70 max-w-2xl mx-auto mb-10">
-            Chaque mariage est unique. Discutons ensemble de votre vision pour
-            créer un événement qui vous ressemble.
-          </p>
-          <a
-            href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              data-testid="cta-calendly-gallery"
-              className="bg-gold hover:bg-gold-dark text-white font-poppins text-sm uppercase tracking-wider px-10 py-6"
-            >
-              Discutons de votre mariage
-            </Button>
-          </a>
-        </div>
-      </section>
+      <ContactCta
+        light
+        testId="cta-contact-gallery"
+        title="Envie de créer votre propre histoire ?"
+        text="Chaque mariage est unique. Parlons de votre vision, par message ou lors d'un appel découverte offert de 20 minutes."
+      />
     </div>
   );
 };

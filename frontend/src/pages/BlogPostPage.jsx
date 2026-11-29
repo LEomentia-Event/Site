@@ -1,9 +1,10 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Calendar, User, ArrowLeft, ArrowRight, MapPin, Heart, Check, X } from 'lucide-react';
+import { Calendar, User, ArrowLeft, MapPin, Heart, Check, X } from 'lucide-react';
 import axios from 'axios';
 import InstagramEmbed from '@/components/InstagramEmbed';
 import BlogFaq from '@/components/BlogFaq';
@@ -100,29 +101,11 @@ const BlogPostPage = () => {
   ];
 
   const CtaSection = () => (
-    <section className="py-24 lg:py-32 bg-coffee">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="font-cormorant text-3xl sm:text-4xl text-white mb-6">
-          {isRealWedding ? 'Envie du même bonheur ?' : "Besoin d'aide pour votre mariage ?"}
-        </h2>
-        <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
-          Je vous accompagne pour transformer votre vision en une expérience inoubliable.
-        </p>
-        <a
-          href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Button
-            data-testid="cta-calendly-blogpost"
-            className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-10 py-6"
-          >
-            Discutons de votre mariage
-            <ArrowRight className="w-4 h-4 ml-2" strokeWidth={1.5} />
-          </Button>
-        </a>
-      </div>
-    </section>
+    <ContactCta
+      testId="cta-contact-blogpost"
+      title={isRealWedding ? 'Envie du même bonheur ?' : "Besoin d'aide pour votre mariage ?"}
+      text="Je vous accompagne pour transformer votre vision en une expérience inoubliable. Écrivez-moi ou réservez un appel découverte offert de 20 minutes."
+    />
   );
 
   return (

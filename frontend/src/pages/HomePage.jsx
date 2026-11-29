@@ -1,3 +1,4 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -562,40 +563,11 @@ const HomePage = () => {
       <HomeFaq />
 
       {/* CTA Section */}
-      <section
-        data-testid="cta-section"
-        className="py-24 lg:py-32 bg-coffee relative overflow-hidden grain"
-      >
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url('/images/cta-background.webp')`,
-            }}
-          ></div>
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-white mb-6">
-            Et si on parlait de votre mariage à Valenciennes ?
-          </h2>
-          <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
-            Je vous propose un appel découverte gratuit pour faire le point sur
-            votre organisation et voir comment je peux vous accompagner.
-          </p>
-          <a
-            href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              data-testid="cta-calendly-final"
-              className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-10 py-6 btn-shine"
-            >
-              Réserver mon appel découverte
-            </Button>
-          </a>
-        </div>
-      </section>
+      <ContactCta
+        testId="cta-contact-home"
+        title="Et si on parlait de votre mariage à Valenciennes ?"
+        text="Racontez-moi votre projet, ou réservez un appel découverte offert de 20 minutes, sans engagement, pour faire le point sur votre organisation."
+      />
     </div>
   );
 };

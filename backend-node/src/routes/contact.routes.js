@@ -13,7 +13,7 @@ function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function adminEmailHtml({ name, email, phone, message }) {
+function adminEmailHtml({ name, email, phone, wedding_date, source, message }) {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <h2 style="color: #3d211a; border-bottom: 2px solid #99824d; padding-bottom: 10px;">
@@ -23,6 +23,8 @@ function adminEmailHtml({ name, email, phone, message }) {
             <p><strong>Prénom:</strong> ${escapeHtml(name)}</p>
             <p><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p><strong>Téléphone:</strong> ${escapeHtml(phone || 'Non renseigné')}</p>
+            <p><strong>Date du mariage:</strong> ${escapeHtml(wedding_date || 'Non renseignée')}</p>
+            <p><strong>M'a connue par:</strong> ${escapeHtml(source || 'Non renseigné')}</p>
             <p><strong>Message:</strong></p>
             <p style="background: white; padding: 15px; border-left: 3px solid #99824d; white-space: pre-line;">
                 ${escapeHtml(message)}
@@ -52,6 +54,7 @@ function clientEmailHtml({ firstName }) {
 
 router.post('/contact', asyncHandler(async (req, res) => {
   const { name, email, phone, wedding_date, wedding_location, guest_count, message } = req.body || {};
+  const source = String((req.body || {}).source || '').slice(0, 120) || null;
   if (!name || !email || !message) {
     return res.status(422).json({ detail: 'name, email et message sont requis' });
   }
@@ -59,18 +62,32 @@ router.post('/contact', asyncHandler(async (req, res) => {
   const createdAt = nowIso();
   const reminderDueAt = addHoursIso(createdAt, config.reminderDelayHours);
 
-  await query(
+  const insertWithSource = () => query(
+    `INSERT INTO contacts
+      (id, name, email, phone, wedding_date, wedding_location, guest_count, source, message, created_at, reminder_due_at, questionnaire_completed, reminder_sent)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0)`,
+    [id, name, email, phone || null, wedding_date || null, wedding_location || null, guest_count || null, source, message, isoToMysql(createdAt), isoToMysql(reminderDueAt)]
+  );
+  // Repli si la migration (colonne « source ») n'est pas encore passée : la
+  // demande est enregistrée quand même, la source figure dans l'email.
+  const insertWithoutSource = () => query(
     `INSERT INTO contacts
       (id, name, email, phone, wedding_date, wedding_location, guest_count, message, created_at, reminder_due_at, questionnaire_completed, reminder_sent)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0)`,
     [id, name, email, phone || null, wedding_date || null, wedding_location || null, guest_count || null, message, isoToMysql(createdAt), isoToMysql(reminderDueAt)]
   );
+  try {
+    await insertWithSource();
+  } catch (err) {
+    if (err && err.code === 'ER_BAD_FIELD_ERROR') await insertWithoutSource();
+    else throw err;
+  }
 
   const adminSent = await sendBrevoEmail({
     toEmail: config.recipientEmail,
     toName: 'Virginie Bocquelet',
     subject: `Nouvelle demande de ${name} - Léomentia Event`,
-    htmlContent: adminEmailHtml({ name, email, phone, message }),
+    htmlContent: adminEmailHtml({ name, email, phone, wedding_date, source, message }),
     replyTo: { email, name },
   });
 

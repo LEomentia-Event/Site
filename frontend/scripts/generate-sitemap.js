@@ -196,7 +196,7 @@ async function main() {
       '# Léomentia Event — Wedding planner à Valenciennes (Hauts-de-France)',
       '',
       '> Léomentia Event accompagne les futurs mariés des Hauts-de-France (Valenciennes, Lille, Douai, Cambrai, Maubeuge, Dunkerque, Pas-de-Calais, Aisne) : organisation complète, organisation partielle & scénographie, coordination jour J et accompagnement sur mesure.',
-      '> Accompagnements à partir de 1 200 € (coordination jour J) ; appel découverte gratuit de 30 à 45 minutes. Contact : 06 61 86 51 55 · contact@leomentia-event.fr.',
+      '> Accompagnements à partir de 1 200 € (coordination jour J) ; appel découverte offert de 20 minutes, sans engagement. Contact : 06 61 86 51 55 · contact@leomentia-event.fr.',
       '',
       '## Pages principales',
       '',

@@ -1,3 +1,4 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 
 const Row = ({ label, children }) => (
@@ -56,6 +57,7 @@ const LegalPage = () => {
           </Row>
         </div>
       </section>
+      <ContactCta light testId="cta-contact-legal" />
     </div>
   );
 };

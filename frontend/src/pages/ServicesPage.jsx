@@ -1,3 +1,4 @@
+import ContactCta from '@/components/ContactCta';
 import { FaqList, homeFaqJsonLd } from '@/components/HomeFaq';
 import { servicesJsonLd, PAYMENT_SCHEDULE } from '@/lib/schema';
 import { Seo } from '@/components/Seo';
@@ -260,29 +261,11 @@ const ServicesPage = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-coffee">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-cormorant text-3xl sm:text-4xl text-white mb-6">
-            Vous ne savez pas quelle formule choisir ?
-          </h2>
-          <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
-            Pas de panique ! Réservez un appel découverte gratuit et je vous
-            conseillerai la formule la plus adaptée à votre projet.
-          </p>
-          <a
-            href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              data-testid="cta-calendly-services"
-              className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-10 py-6 btn-shine"
-            >
-              Réserver mon appel découverte
-            </Button>
-          </a>
-        </div>
-      </section>
+      <ContactCta
+        testId="cta-contact-services"
+        title="Vous ne savez pas quelle formule choisir ?"
+        text="Pas de panique ! Écrivez-moi ou réservez un appel découverte offert de 20 minutes : je vous conseillerai la formule la plus adaptée à votre projet."
+      />
     </div>
   );
 };

@@ -25,6 +25,26 @@ async function createTables() {
     await pool.query(stmt);
   }
   console.log(`Tables : ${statements.length} instructions exécutées.`);
+  await addMissingColumns();
+}
+
+// Colonnes ajoutées après la création initiale des tables (CREATE TABLE IF NOT
+// EXISTS ne les ajoute pas à une table existante).
+const EXTRA_COLUMNS = [
+  { table: 'contacts', column: 'source', ddl: 'VARCHAR(120) NULL AFTER guest_count' },
+];
+
+async function addMissingColumns() {
+  for (const { table, column, ddl } of EXTRA_COLUMNS) {
+    const [rows] = await pool.query(
+      'SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+      [table, column]
+    );
+    if (!rows.length) {
+      await pool.query(`ALTER TABLE \`${table}\` ADD COLUMN \`${column}\` ${ddl}`);
+      console.log(`Colonne ajoutée : ${table}.${column}`);
+    }
+  }
 }
 
 // Emplacements possibles de l'export, du plus spécifique au plus général.

@@ -1,5 +1,5 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
-import { Button } from '@/components/ui/button';
 import GoogleReviews from '@/components/GoogleReviews';
 
 const TestimonialsPage = () => {
@@ -29,29 +29,11 @@ const TestimonialsPage = () => {
       <GoogleReviews />
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-coffee">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-cormorant text-3xl sm:text-4xl text-white mb-6">
-            Prêts à vivre votre plus belle journée ?
-          </h2>
-          <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
-            Rejoignez les couples qui ont fait confiance à Léomentia Event pour
-            leur mariage.
-          </p>
-          <a
-            href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              data-testid="cta-calendly-testimonials"
-              className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-10 py-6"
-            >
-              Réserver un appel découverte
-            </Button>
-          </a>
-        </div>
-      </section>
+      <ContactCta
+        testId="cta-contact-testimonials"
+        title="Prêts à vivre votre plus belle journée ?"
+        text="Rejoignez les couples qui m'ont fait confiance pour leur mariage : écrivez-moi ou réservez un appel découverte offert de 20 minutes."
+      />
     </div>
   );
 };

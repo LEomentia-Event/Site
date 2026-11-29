@@ -1,7 +1,7 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Calendar, ArrowRight, MapPin, Heart } from 'lucide-react';
 import axios from 'axios';
@@ -203,30 +203,11 @@ const BlogPage = () => {
       )}
 
       {/* CTA */}
-      <section className="py-24 lg:py-32 bg-coffee">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-cormorant text-3xl sm:text-4xl text-white mb-6">
-            Et si le prochain, c'était le vôtre ?
-          </h2>
-          <p className="font-poppins text-lg text-cream/80 max-w-2xl mx-auto mb-10">
-            Racontez-moi votre projet : je vous aide à en faire une histoire
-            aussi belle que celles-ci.
-          </p>
-          <a
-            href="https://calendly.com/virginie-bocquelet-pro/rdv-avec-virginie-de-leomentia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              data-testid="cta-contact-blog"
-              className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-10 py-6"
-            >
-              Discutons de votre mariage
-              <ArrowRight className="w-4 h-4 ml-2" strokeWidth={1.5} />
-            </Button>
-          </a>
-        </div>
-      </section>
+      <ContactCta
+        testId="cta-contact-blog"
+        title="Et si le prochain, c'était le vôtre ?"
+        text="Racontez-moi votre projet : je vous aide à en faire une histoire aussi belle que celles-ci. Appel découverte offert de 20 minutes."
+      />
     </div>
   );
 };

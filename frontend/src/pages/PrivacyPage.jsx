@@ -1,3 +1,4 @@
+import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 
 const Section = ({ title, children }) => (
@@ -111,6 +112,7 @@ const PrivacyPage = () => {
           </Section>
         </div>
       </section>
+      <ContactCta light testId="cta-contact-privacy" />
     </div>
   );
 };

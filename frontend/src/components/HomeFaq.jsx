@@ -25,7 +25,7 @@ export const HOME_FAQ = [
   {
     question: 'Comment se passe l’appel découverte ?',
     answer:
-      "C'est un appel gratuit et sans engagement de 30 à 45 minutes, par téléphone ou en visio, à réserver en ligne. Vous me présentez votre projet, votre budget et vos envies, puis je vous conseille la formule la plus adaptée.",
+      "C'est un appel gratuit et sans engagement de 20 minutes, par téléphone ou en visio, à réserver en ligne. Vous me présentez votre projet, votre budget et vos envies, puis je vous conseille la formule la plus adaptée.",
   },
   {
     question: "Pouvez-vous m'aider si j'ai déjà réservé certains prestataires ?",
