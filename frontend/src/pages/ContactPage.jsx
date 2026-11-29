@@ -94,19 +94,19 @@ const ContactPage = () => {
         path="/contact"
       />
       {/* Hero */}
-      <section className="py-24 lg:py-32 bg-cream">
+      <section className="pt-8 pb-8 lg:pt-14 lg:pb-12 bg-cream">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-4 block">
+          <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-3 block">
             Contact
           </span>
-          <h1 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl text-coffee mb-6">
+          <h1 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl text-coffee mb-4">
             Parlons de votre mariage
           </h1>
           <p className="font-poppins text-lg text-coffee/70 max-w-2xl mx-auto">
             Vous avez un projet ? Une question ? Écrivez-moi, ou réservez
             directement un appel découverte offert de 20 minutes.
           </p>
-          <div data-testid="contact-virginie" className="mt-10 inline-flex items-center gap-4 text-left bg-white/70 border border-gold/20 rounded-full pl-2 pr-6 py-2">
+          <div data-testid="contact-virginie" className="mt-6 inline-flex items-center gap-4 text-left bg-white/70 border border-gold/20 rounded-full pl-2 pr-6 py-2">
             <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
               <img
                 src="/images/virginie-portrait.webp"
@@ -124,107 +124,10 @@ const ContactPage = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-16 lg:py-24 bg-white">
+      {/* Contact Section : formulaire d'abord, coordonnées ensuite */}
+      <section className="pt-10 pb-16 lg:pt-16 lg:pb-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Contact Info */}
-            <div>
-              <h2 className="font-cormorant text-3xl text-coffee mb-8">
-                Mes coordonnées
-              </h2>
-
-              <div className="space-y-6 mb-12">
-                <a
-                  href="tel:0661865155"
-                  className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
-                    <Phone className="w-5 h-5 text-gold" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <p className="font-poppins font-medium text-coffee mb-1">
-                      Téléphone
-                    </p>
-                    <p className="font-poppins text-coffee/70">06 61 86 51 55</p>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:contact@leomentia-event.fr"
-                  className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
-                >
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
-                    <Mail className="w-5 h-5 text-gold" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <p className="font-poppins font-medium text-coffee mb-1">
-                      Email
-                    </p>
-                    <p className="font-poppins text-coffee/70">
-                      contact@leomentia-event.fr
-                    </p>
-                  </div>
-                </a>
-
-                <div className="flex items-start p-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-gold" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <p className="font-poppins font-medium text-coffee mb-1">
-                      Adresse
-                    </p>
-                    <address data-testid="contact-address" className="font-poppins text-coffee/70 not-italic">
-                      Léomentia Event<br />
-                      {ADDRESS.street}<br />
-                      {ADDRESS.postalCode} {ADDRESS.city}
-                    </address>
-                    <p className="font-poppins text-coffee/70 mt-2">
-                      Zone d'intervention : Valenciennes & Hauts-de-France
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start p-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
-                    <Clock className="w-5 h-5 text-gold" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <p className="font-poppins font-medium text-coffee mb-1">
-                      Disponibilité
-                    </p>
-                    <p className="font-poppins text-coffee/70">
-                      Du lundi au samedi, 9h - 19h
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <MapEmbed testId="contact-map" className="h-64 mb-8" />
-
-              {/* Calendly CTA */}
-              <Card className="bg-coffee border-none">
-                <CardContent className="p-8 text-center">
-                  <h3 className="font-cormorant text-2xl text-peach mb-4">
-                    Préférez un appel ?
-                  </h3>
-                  <p className="font-poppins text-cream/80 mb-6">
-                    Appel découverte offert, 20 min, sans engagement : choisissez
-                    directement le créneau qui vous convient.
-                  </p>
-                  <a href="#rendez-vous">
-                    <Button
-                      data-testid="cta-calendly-contact"
-                      className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-8 py-3 w-full"
-                    >
-                      Réserver un appel découverte
-                    </Button>
-                  </a>
-                </CardContent>
-              </Card>
-            </div>
-
             {/* Contact Form */}
             <div id="formulaire" className="scroll-mt-24">
               <h2 className="font-cormorant text-3xl text-coffee mb-6">
@@ -426,6 +329,103 @@ const ContactPage = () => {
                 </form>
               )}
             </div>
+            {/* Contact Info */}
+            <div>
+              <h2 className="font-cormorant text-3xl text-coffee mb-8">
+                Mes coordonnées
+              </h2>
+
+              <div className="space-y-6 mb-12">
+                <a
+                  href="tel:0661865155"
+                  className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                    <Phone className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="font-poppins font-medium text-coffee mb-1">
+                      Téléphone
+                    </p>
+                    <p className="font-poppins text-coffee/70">06 61 86 51 55</p>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:contact@leomentia-event.fr"
+                  className="flex items-start p-4 rounded-lg hover:bg-cream transition-colors group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                    <Mail className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="font-poppins font-medium text-coffee mb-1">
+                      Email
+                    </p>
+                    <p className="font-poppins text-coffee/70">
+                      contact@leomentia-event.fr
+                    </p>
+                  </div>
+                </a>
+
+                <div className="flex items-start p-4">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="font-poppins font-medium text-coffee mb-1">
+                      Adresse
+                    </p>
+                    <address data-testid="contact-address" className="font-poppins text-coffee/70 not-italic">
+                      Léomentia Event<br />
+                      {ADDRESS.street}<br />
+                      {ADDRESS.postalCode} {ADDRESS.city}
+                    </address>
+                    <p className="font-poppins text-coffee/70 mt-2">
+                      Zone d'intervention : Valenciennes & Hauts-de-France
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start p-4">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mr-4 flex-shrink-0">
+                    <Clock className="w-5 h-5 text-gold" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="font-poppins font-medium text-coffee mb-1">
+                      Disponibilité
+                    </p>
+                    <p className="font-poppins text-coffee/70">
+                      Du lundi au samedi, 9h - 19h
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <MapEmbed testId="contact-map" className="h-64 mb-8" />
+
+              {/* Calendly CTA */}
+              <Card className="bg-coffee border-none">
+                <CardContent className="p-8 text-center">
+                  <h3 className="font-cormorant text-2xl text-peach mb-4">
+                    Préférez un appel ?
+                  </h3>
+                  <p className="font-poppins text-cream/80 mb-6">
+                    Appel découverte offert, 20 min, sans engagement : choisissez
+                    directement le créneau qui vous convient.
+                  </p>
+                  <a href="#rendez-vous">
+                    <Button
+                      data-testid="cta-calendly-contact"
+                      className="bg-peach hover:bg-peach-light text-coffee font-poppins text-sm uppercase tracking-wider px-8 py-3 w-full"
+                    >
+                      Réserver un appel découverte
+                    </Button>
+                  </a>
+                </CardContent>
+              </Card>
+            </div>
+
           </div>
         </div>
       </section>
