@@ -208,7 +208,7 @@ async function run() {
     '/galerie': (p) =>
       `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>` +
       (drive && drive.albums && drive.albums.length
-        ? `<section><h2>Nos univers de mariage</h2><ul>${drive.albums
+        ? `<section><h2>Mes univers de mariage</h2><ul>${drive.albums
             .map((a) => `<li>${esc(a.name)} — ${a.count || 0} photo(s)${a.video_count ? `, ${a.video_count} vidéo(s)` : ''}</li>`)
             .join('')}</ul></section>`
         : ''),
@@ -323,6 +323,13 @@ async function run() {
     [
       'DirectorySlash Off',
       'DirectoryIndex index.html',
+      // Adresse inconnue : vrai code 404, avec l'application qui affiche la page « introuvable ».
+      'ErrorDocument 404 /app.html',
+      '<IfModule mod_headers.c>',
+      '  <FilesMatch "\\.html$">',
+      '    Header set Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""',
+      '  </FilesMatch>',
+      '</IfModule>',
       '<IfModule mod_rewrite.c>',
       '  RewriteEngine On',
       '  RewriteBase /',
@@ -330,9 +337,11 @@ async function run() {
       '  RewriteCond %{REQUEST_FILENAME}/index.html -f',
       '  RewriteRule ^(.+?)/?$ $1/index.html [L]',
       '  RewriteRule ^(index|app)\\.html$ - [L]',
+      // Routes de l'application sans page statique : l'admin, et un article publié
+      // depuis le dernier build (sa page statique arrivera au build suivant).
       '  RewriteCond %{REQUEST_FILENAME} !-f',
       '  RewriteCond %{REQUEST_FILENAME} !-d',
-      '  RewriteRule . /app.html [L]',
+      '  RewriteRule ^(admin|blog/[^/.]+)/?$ /app.html [L]',
       '</IfModule>',
       '',
     ].join('\n'),

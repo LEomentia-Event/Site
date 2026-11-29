@@ -172,9 +172,49 @@ async function importSnapshot() {
   );
 }
 
+// Corrections ciblées du contenu des articles (remplacement d'un passage
+// précis, appliqué une seule fois). Plus sûr qu'une réimportation complète,
+// qui écraserait les retouches faites depuis l'administration.
+const CONTENT_PATCHES = [
+  {
+    id: '2026-11-29-cout-appel-20min',
+    slug: 'cout-wedding-planner',
+    find: "L'appel découverte est gratuit et sans engagement : il dure 30 à 45 minutes et permet",
+    replace: "L'appel découverte est offert et sans engagement : il dure 20 minutes et permet",
+  },
+  {
+    id: '2026-11-29-cout-presence',
+    slug: 'cout-wedding-planner',
+    find: 'installation et coordination le jour J, présence de 8 h au dernier invité.',
+    replace: "installation et coordination le jour J, présence des préparatifs jusqu'au gâteau.",
+  },
+  {
+    id: '2026-11-29-cout-premiere-idee',
+    slug: 'cout-wedding-planner',
+    find: "je vous accompagne de la première idée jusqu'au départ du dernier invité.",
+    replace: "je vous accompagne de la première idée jusqu'au jour J.",
+  },
+];
+
+async function applyContentPatches() {
+  const done = (await getSetting('content_patches')) || [];
+  const applied = [];
+  for (const p of CONTENT_PATCHES) {
+    if (done.includes(p.id)) continue;
+    const [r] = await pool.query(
+      'UPDATE blog_posts SET content = REPLACE(content, ?, ?), updated_at = UTC_TIMESTAMP() WHERE slug = ? AND INSTR(content, ?) > 0',
+      [p.find, p.replace, p.slug, p.find]
+    );
+    console.log(`Correction ${p.id} : ${r.affectedRows ? 'appliquée' : 'texte introuvable (déjà modifié ?)'}`);
+    applied.push(p.id);
+  }
+  if (applied.length) await setSetting('content_patches', [...done, ...applied]);
+}
+
 async function migrate() {
   await createTables();
   await importSnapshot();
+  await applyContentPatches();
 }
 
 if (require.main === module) {

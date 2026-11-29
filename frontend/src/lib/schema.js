@@ -12,7 +12,9 @@ export const ADDRESS = {
 
 export const businessJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  // LocalBusiness explicite (ProfessionalService en est un sous-type) : certains
+  // robots ne reconnaissent l'entreprise que sous ce nom.
+  '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': BUSINESS_ID,
   name: 'Léomentia Event',
   description:
@@ -31,9 +33,13 @@ export const businessJsonLd = {
     addressCountry: 'FR',
   },
   areaServed: [
-    ...['Valenciennes', 'Lille', 'Douai', 'Cambrai', 'Maubeuge', 'Dunkerque'].map((name) => ({ '@type': 'City', name })),
+    ...['Valenciennes', 'Bellaing', 'Denain', 'Saint-Amand-les-Eaux', 'Lille', 'Douai', 'Cambrai', 'Maubeuge', 'Dunkerque'].map(
+      (name) => ({ '@type': 'City', name })
+    ),
+    { '@type': 'AdministrativeArea', name: 'Nord' },
     { '@type': 'AdministrativeArea', name: 'Pas-de-Calais' },
     { '@type': 'AdministrativeArea', name: 'Aisne' },
+    { '@type': 'AdministrativeArea', name: 'Hauts-de-France' },
   ],
   openingHoursSpecification: [
     {
@@ -44,8 +50,9 @@ export const businessJsonLd = {
     },
   ],
   founder: { '@id': PERSON_ID },
-  // TODO: ajouter l'URL de la fiche Mariages.net et du Google Business Profile quand elles seront fournies.
+  // TODO: ajouter l'URL de la fiche Google Business Profile quand elle sera fournie.
   sameAs: [
+    'https://www.mariages.net/organisation-mariage/leomentia-event--e412181',
     'https://www.instagram.com/leomentia.event/',
     'https://www.facebook.com/p/L%C3%A9omentia-Event-61583428934990/',
   ],

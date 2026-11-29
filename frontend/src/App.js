@@ -16,6 +16,7 @@ import PrivacyPage from "@/pages/PrivacyPage";
 import LegalPage from "@/pages/LegalPage";
 import AdminPage from "@/pages/AdminPage";
 import GuidePage from "@/pages/GuidePage";
+import NotFoundPage from "@/pages/NotFoundPage";
 import MobileContactBar from "@/components/MobileContactBar";
 
 const PublicOnly = ({ children }) => (useLocation().pathname.startsWith("/admin") ? null : children);
@@ -40,6 +41,7 @@ function App() {
               <Route path="/politique-de-confidentialite" element={<PrivacyPage />} />
               <Route path="/mentions-legales" element={<LegalPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           <PublicOnly>
