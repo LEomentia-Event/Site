@@ -1,6 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const { query, parseJsonField } = require('../db');
 const { requireAdmin, createToken } = require('../middleware/auth');
 const { slugify, uniqueSlug } = require('../utils/slug');

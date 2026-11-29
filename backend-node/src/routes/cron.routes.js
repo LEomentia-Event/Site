@@ -1,6 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const { query } = require('../db');
 const { requireAdmin, bearerOk } = require('../middleware/auth');
 const { sendBrevoEmail } = require('../services/brevo');

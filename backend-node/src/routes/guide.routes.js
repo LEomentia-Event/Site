@@ -4,7 +4,7 @@
 // (voir cron.routes.js → sendDueGuideEmails). La séquence s'arrête dès que la
 // personne envoie une demande via le formulaire de contact, ou se désinscrit.
 const express = require('express');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const { query } = require('../db');
 const { sendBrevoEmail } = require('../services/brevo');
 const config = require('../config');

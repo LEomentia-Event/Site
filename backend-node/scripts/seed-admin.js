@@ -2,7 +2,7 @@
 // ADMIN_EMAIL / ADMIN_PASSWORD (.env). Appelé automatiquement au démarrage du
 // serveur (équivalent du seed_admin() exécuté au "startup" FastAPI).
 const bcrypt = require('bcryptjs');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const config = require('../src/config');
 const { query } = require('../src/db');
 
