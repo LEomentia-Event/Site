@@ -1,6 +1,8 @@
 // Shared JSON-LD (schema.org) objects; one <script> per type is rendered by <Seo jsonLd=[...] />.
 export const SITE = 'https://leomentia-event.fr';
 const BUSINESS_ID = `${SITE}/#business`;
+// Fiche Google Business Profile de Léomentia Event (lien de partage fourni par Alexis).
+export const GOOGLE_PROFILE_URL = 'https://share.google/NLl5UydJUTzpJiWUz';
 const PERSON_ID = `${SITE}/#virginie`;
 
 export const ADDRESS = {
@@ -50,11 +52,32 @@ export const businessJsonLd = {
     },
   ],
   founder: { '@id': PERSON_ID },
-  // TODO: ajouter l'URL de la fiche Google Business Profile quand elle sera fournie.
+  // La version statique (scripts/static-pages.js) y ajoute aussi l'adresse Google Maps
+  // officielle renvoyée par l'API Google au moment du build.
   sameAs: [
+    GOOGLE_PROFILE_URL,
     'https://www.mariages.net/organisation-mariage/leomentia-event--e412181',
     'https://www.instagram.com/leomentia.event/',
     'https://www.facebook.com/p/L%C3%A9omentia-Event-61583428934990/',
+  ],
+};
+
+// Texte « À propos » : partagé par l'accueil, la page /a-propos et sa version
+// statique (scripts/static-pages.js). « {formation} » = lien vers la formation.
+export const ABOUT = {
+  title: 'Une wedding planner à Valenciennes pour sécuriser chaque détail',
+  paragraphs: [
+    "Je suis Virginie, fondatrice de Léomentia Event, wedding planner à Valenciennes et dans toute la région Hauts-de-France. Ancienne opticienne, j'ai gardé la rigueur et la précision de mon ancien métier pour les mettre au service de votre mariage.",
+    "Entre 2019 et 2021, j'ai accompagné une Wedding Planner & Designer sur de nombreux mariages. Cette expérience m'a appris à anticiper les imprévus, coordonner les prestataires et orchestrer chaque détail avec précision.",
+    "J'ai ensuite suivi pendant 8 mois Next Step, le programme d'accompagnement de Manon, ancienne wedding planner et fondatrice {formation}. Cette formation m'a permis de structurer mon entreprise, ma méthode de travail et le suivi de chaque couple, pour vous offrir un accompagnement clair, rigoureux et pleinement professionnel.",
+    'Mon rôle est simple : structurer votre projet, sécuriser votre organisation et transformer votre vision en une expérience inoubliable.',
+  ],
+  formation: { label: '« Les Inséparables »', href: 'https://www.instagram.com/les_inseparables_businesscoach/' },
+  signature: 'Ici, le "presque" n\'existe pas.',
+  values: [
+    { title: 'Fiabilité', description: 'Ce qui est prévu est fait, dans les temps et avec soin.' },
+    { title: 'Écoute', description: 'Je prends le temps de comprendre votre vision pour créer un mariage qui vous ressemble.' },
+    { title: 'Dévouement', description: "Je coordonne l'invisible et sublime le visible pour créer une expérience mémorable." },
   ],
 };
 
@@ -64,8 +87,11 @@ export const personJsonLd = {
   '@id': PERSON_ID,
   name: 'Virginie Bocquelet',
   jobTitle: 'Wedding planner & designer',
+  description:
+    "Fondatrice de Léomentia Event, wedding planner à Valenciennes. Ancienne opticienne, elle a accompagné une wedding planner & designer de 2019 à 2021, puis suivi le programme Next Step (Les Inséparables).",
+  knowsAbout: ['Organisation de mariage', 'Coordination jour J', 'Scénographie de mariage', 'Décoration de mariage'],
   worksFor: { '@id': BUSINESS_ID },
-  url: `${SITE}/`,
+  url: `${SITE}/a-propos`,
   image: `${SITE}/images/wedding-planner-valenciennes.webp`,
 };
 
@@ -82,6 +108,16 @@ export const websiteJsonLd = {
 };
 
 export const BUSINESS_REF = { '@id': BUSINESS_ID };
+
+export const aboutPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE}/a-propos`,
+  name: 'À propos de Virginie — Léomentia Event',
+  inLanguage: 'fr-FR',
+  mainEntity: { '@id': PERSON_ID },
+  about: { '@id': BUSINESS_ID },
+};
 
 const SERVICES = [
   {

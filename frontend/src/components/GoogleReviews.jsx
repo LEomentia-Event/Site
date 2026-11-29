@@ -1,3 +1,4 @@
+import { GOOGLE_PROFILE_URL } from '@/lib/schema';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Star } from 'lucide-react';
@@ -5,7 +6,7 @@ import { Star } from 'lucide-react';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 // Lien vers la fiche Google (repli tant que l'API/les avis ne sont pas configurés)
-const GOOGLE_PLACE_URL = 'https://share.google/RnHw6giYQDWTgyeXV';
+const GOOGLE_PLACE_URL = GOOGLE_PROFILE_URL;
 const FALLBACK_RATING = 5.0;
 const FALLBACK_TOTAL = 4;
 

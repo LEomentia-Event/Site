@@ -64,6 +64,7 @@ const STATIC_IMAGES = {
 
 const STATIC_ROUTES = [
   { loc: '/', changefreq: 'weekly', priority: '1.0', src: ['src/pages/HomePage.jsx', 'src/components/HomeFaq.jsx', 'src/lib/schema.js'] },
+  { loc: '/a-propos', changefreq: 'monthly', priority: '0.7', src: ['src/pages/AboutPage.jsx', 'src/components/AboutStory.jsx', 'src/lib/schema.js'] },
   { loc: '/services', changefreq: 'monthly', priority: '0.9', src: ['src/pages/ServicesPage.jsx', 'src/components/HomeFaq.jsx'] },
   { loc: '/galerie', changefreq: 'monthly', priority: '0.8', src: ['src/pages/GalleryPage.jsx'] },
   { loc: '/temoignages', changefreq: 'monthly', priority: '0.7', src: ['src/pages/TestimonialsPage.jsx', 'src/components/GoogleReviews.jsx'] },
@@ -202,6 +203,7 @@ async function main() {
       '## Pages principales',
       '',
       `- [Accueil](${SITE_URL}/) : présentation, FAQ et zone d'intervention.`,
+      `- [À propos](${SITE_URL}/a-propos) : parcours de Virginie (ancienne opticienne, expérience terrain 2019-2021, formation Next Step) et ses valeurs.`,
       `- [Services et tarifs](${SITE_URL}/services) : détail des 4 formules, prix de départ et échéances de paiement.`,
       `- [Contact](${SITE_URL}/contact) : formulaire, téléphone, zone d'intervention et réservation de l'appel découverte.`,
       `- [Rétroplanning de mariage offert](${SITE_URL}/retroplanning-mariage) : checklist PDF des étapes d'organisation, de 2 ans avant au jour J, envoyée par email.`,

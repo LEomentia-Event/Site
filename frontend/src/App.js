@@ -16,6 +16,7 @@ import PrivacyPage from "@/pages/PrivacyPage";
 import LegalPage from "@/pages/LegalPage";
 import AdminPage from "@/pages/AdminPage";
 import GuidePage from "@/pages/GuidePage";
+import AboutPage from "@/pages/AboutPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import MobileContactBar from "@/components/MobileContactBar";
 
@@ -31,6 +32,7 @@ function App() {
           <main>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/a-propos" element={<AboutPage />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/galerie" element={<GalleryPage />} />
               <Route path="/temoignages" element={<TestimonialsPage />} />

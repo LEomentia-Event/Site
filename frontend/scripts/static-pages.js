@@ -26,6 +26,7 @@ const API = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
 
 const PAGES = [
   { route: '/', file: 'HomePage.jsx' },
+  { route: '/a-propos', file: 'AboutPage.jsx' },
   { route: '/services', file: 'ServicesPage.jsx' },
   { route: '/galerie', file: 'GalleryPage.jsx' },
   { route: '/temoignages', file: 'TestimonialsPage.jsx' },
@@ -38,6 +39,7 @@ const PAGES = [
 
 const NAV = [
   ['/', 'Accueil'],
+  ['/a-propos', 'À propos'],
   ['/services', 'Services et tarifs'],
   ['/galerie', 'Galerie'],
   ['/temoignages', 'Avis clients'],
@@ -171,12 +173,16 @@ async function run() {
 
   const schema = await loadSchema();
   const homeFaq = loadHomeFaq();
-  const business = schema.businessJsonLd;
+  let business = schema.businessJsonLd;
   const [posts, reviews, drive] = await Promise.all([
     getJson('/api/blog'),
     getJson('/api/google-reviews'),
     getJson('/api/drive/albums'),
   ]);
+  // Adresse Google Maps officielle de la fiche (fournie par l'API Google) : ajoutée à sameAs.
+  if (reviews && reviews.google_maps_uri) {
+    business = { ...business, sameAs: [...new Set([...(business.sameAs || []), reviews.google_maps_uri])] };
+  }
   const published = (posts || []).filter((p) => p.is_published !== false);
   const articleLinks = published
     .map((p) => `<li><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a> — ${esc(p.excerpt || '')}</li>`)
@@ -212,6 +218,14 @@ async function run() {
             .map((a) => `<li>${esc(a.name)} — ${a.count || 0} photo(s)${a.video_count ? `, ${a.video_count} vidéo(s)` : ''}</li>`)
             .join('')}</ul></section>`
         : ''),
+    '/a-propos': () =>
+      `<h1>${esc(schema.ABOUT.title)}</h1>` +
+      schema.ABOUT.paragraphs
+        .map((t) => `<p>${esc(t).replace('{formation}', `<a href="${schema.ABOUT.formation.href}">${esc(schema.ABOUT.formation.label)}</a>`)}</p>`)
+        .join('') +
+      `<p><em>${esc(schema.ABOUT.signature)}</em></p>` +
+      `<section><h2>Mes valeurs</h2>${schema.ABOUT.values.map((v) => `<h3>${esc(v.title)}</h3><p>${esc(v.description)}</p>`).join('')}</section>` +
+      '<p><a href="/contact">Me contacter</a> · <a href="/services">Mes formules</a></p>',
     '/temoignages': (p) => `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${reviewsHtml}`,
     '/blog': (p) => `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${articleLinks ? `<ul>${articleLinks}</ul>` : ''}`,
   };
@@ -224,6 +238,7 @@ async function run() {
   const jsonLdFor = {
     '/': [business, schema.personJsonLd, schema.websiteJsonLd, homeFaqJsonLd].filter(Boolean),
     '/services': [...(schema.servicesJsonLd || []), homeFaqJsonLd],
+    '/a-propos': [schema.aboutPageJsonLd, schema.personJsonLd].filter(Boolean),
   };
 
   let count = 0;

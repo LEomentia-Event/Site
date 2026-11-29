@@ -24,6 +24,7 @@ const Navigation = () => {
 
   const navLinks = [
     { path: '/', label: 'Accueil' },
+    { path: '/a-propos', label: 'À propos' },
     { path: '/services', label: 'Services' },
     { path: '/galerie', label: 'Galerie' },
     { path: '/temoignages', label: 'Témoignages' },
@@ -67,14 +68,14 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
                 aria-current={isActive(link.path) ? 'page' : undefined}
-                className={`font-poppins text-sm tracking-wide transition-colors duration-300 elegant-link ${
+                className={`font-poppins text-sm tracking-wide whitespace-nowrap transition-colors duration-300 elegant-link ${
                   isActive(link.path)
                     ? `${lightMode ? 'text-white' : 'text-gold'} font-medium elegant-link-active`
                     : `${baseText} hover:text-gold`
@@ -89,7 +90,7 @@ const Navigation = () => {
           <div className="hidden lg:flex items-center space-x-4">
             <a
               href="tel:0661865155"
-              className={`flex items-center hover:text-gold transition-colors ${baseText}`}
+              className={`hidden xl:flex items-center whitespace-nowrap hover:text-gold transition-colors ${baseText}`}
             >
               <Phone className="w-4 h-4 mr-2" strokeWidth={1.5} />
               <span className="font-poppins text-sm">06 61 86 51 55</span>

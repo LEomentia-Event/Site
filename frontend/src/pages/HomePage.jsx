@@ -1,3 +1,4 @@
+import { AboutStory, AboutValues } from '@/components/AboutStory';
 import FormulasCarousel from '@/components/FormulasCarousel';
 import GuideOffer from '@/components/GuideOffer';
 import ContactCta from '@/components/ContactCta';
@@ -233,142 +234,11 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* About Section */}
-      <section
-        data-testid="about-section"
-        className="py-24 lg:py-32 bg-white"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-              <div className="aspect-[4/5] rounded-lg overflow-hidden img-zoom">
-                <img
-                  src="/images/wedding-planner-valenciennes.webp"
-                  alt="Virginie, wedding planner et designer à Valenciennes"
-                  width="1200"
-                  height="1799"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gold/10 rounded-lg -z-10"></div>
-              <div className="absolute -top-6 -left-6 w-24 h-24 border-2 border-gold/30 rounded-lg -z-10"></div>
-            </div>
-
-            <div>
-              <span className="font-poppins text-gold text-sm uppercase tracking-[0.2em] mb-4 block">
-                À propos
-              </span>
-              <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-coffee mb-8">
-                Une wedding planner à Valenciennes pour sécuriser chaque détail
-              </h2>
-              <div className="space-y-6 font-poppins text-coffee/80 leading-relaxed">
-                <p>
-                  Je suis <strong className="text-coffee">Virginie</strong>,
-                  fondatrice de Léomentia Event, wedding planner à Valenciennes
-                  et dans toute la région Hauts-de-France. Ancienne opticienne,
-                  j'ai gardé la rigueur et la précision de mon ancien métier
-                  pour les mettre au service de votre mariage.
-                </p>
-                <p>
-                  Entre 2019 et 2021, j'ai accompagné une Wedding Planner &
-                  Designer sur de nombreux mariages. Cette expérience m'a appris
-                  à anticiper les imprévus, coordonner les prestataires et
-                  orchestrer chaque détail avec précision.
-                </p>
-                <p data-testid="about-training">
-                  J'ai ensuite suivi pendant 8 mois Next Step, le programme
-                  d'accompagnement de Manon, ancienne wedding planner et
-                  fondatrice{' '}
-                  <a
-                    href="https://www.instagram.com/les_inseparables_businesscoach/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="about-training-link"
-                    className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold transition-colors"
-                  >
-                    « Les Inséparables »
-                  </a>
-                  . Cette formation m'a permis de structurer mon entreprise, ma
-                  méthode de travail et le suivi de chaque couple, pour vous
-                  offrir un accompagnement clair, rigoureux et pleinement
-                  professionnel.
-                </p>
-                <p>
-                  Mon rôle est simple : structurer votre projet, sécuriser votre
-                  organisation et transformer votre vision en une expérience
-                  inoubliable.
-                </p>
-                <p className="text-gold italic">
-                  Ici, le "presque" n'existe pas.
-                </p>
-              </div>
-              <Link to="/contact" className="inline-block mt-8">
-                <Button
-                  data-testid="cta-contact-about"
-                  className="bg-gold hover:bg-gold-dark text-white font-poppins text-sm uppercase tracking-wider px-8 py-3"
-                >
-                  Me contacter
-                  <ArrowRight className="w-4 h-4 ml-2" strokeWidth={1.5} />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* About Section (contenu partagé avec la page /a-propos) */}
+      <AboutStory showMoreLink />
 
       {/* Values Section */}
-      <section data-testid="values-section" className="py-24 lg:py-32 bg-coffee">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="font-poppins text-peach text-sm uppercase tracking-[0.2em] mb-4 block">
-              Mes valeurs
-            </span>
-            <h2 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
-              Ce qui guide chaque projet
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Shield,
-                title: 'Fiabilité',
-                description:
-                  'Ce qui est prévu est fait, dans les temps et avec soin.',
-              },
-              {
-                icon: Headphones,
-                title: 'Écoute',
-                description:
-                  'Je prends le temps de comprendre votre vision pour créer un mariage qui vous ressemble.',
-              },
-              {
-                icon: Heart,
-                title: 'Dévouement',
-                description:
-                  "Je coordonne l'invisible et sublime le visible pour créer une expérience mémorable.",
-              },
-            ].map((value, index) => (
-              <div
-                key={index}
-                className="value-card bg-coffee-light/30 border border-peach/10 rounded-lg p-8 text-center hover:border-peach/30 transition-all duration-300"
-              >
-                <div className="w-16 h-16 rounded-full bg-peach/10 flex items-center justify-center mx-auto mb-6">
-                  <value.icon
-                    className="w-8 h-8 text-peach"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <h3 className="font-cormorant text-2xl text-peach mb-4">
-                  {value.title}
-                </h3>
-                <p className="font-poppins text-cream/80">{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutValues />
 
       {/* Services Section */}
       <section

@@ -56,6 +56,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { path: '/', label: 'Accueil' },
+                { path: '/a-propos', label: 'À propos' },
                 { path: '/services', label: 'Services' },
                 { path: '/galerie', label: 'Galerie' },
                 { path: '/temoignages', label: 'Témoignages' },
