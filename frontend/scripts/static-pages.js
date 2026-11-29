@@ -327,7 +327,7 @@ async function run() {
       'ErrorDocument 404 /app.html',
       '<IfModule mod_headers.c>',
       '  <FilesMatch "\\.html$">',
-      '    Header set Link "</llms.txt>; rel=\\"describedby\\"; type=\\"text/plain\\""',
+      '    Header set Link "</llms.txt>; rel=describedby; type=text/plain"',
       '  </FilesMatch>',
       '</IfModule>',
       '<IfModule mod_rewrite.c>',
