@@ -1,3 +1,4 @@
+import PrivateEventsNote from '@/components/PrivateEventsNote';
 import FormulasCarousel from '@/components/FormulasCarousel';
 import ContactCta from '@/components/ContactCta';
 import { FaqList, homeFaqJsonLd } from '@/components/HomeFaq';
@@ -263,6 +264,9 @@ const ServicesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Événements privés : encart discret */}
+      <PrivateEventsNote />
 
       {/* Paiement + FAQ */}
       <section data-testid="services-faq-section" className="py-16 lg:py-24 bg-white">

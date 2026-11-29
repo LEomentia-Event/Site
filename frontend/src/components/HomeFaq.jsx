@@ -28,6 +28,11 @@ export const HOME_FAQ = [
       "C'est un appel gratuit et sans engagement de 20 minutes, par téléphone ou en visio, à réserver en ligne. Vous me présentez votre projet, votre budget et vos envies, puis je vous conseille la formule la plus adaptée.",
   },
   {
+    question: "Organisez-vous d'autres événements que les mariages ?",
+    answer:
+      "Oui. Le mariage reste mon cœur de métier, mais j'accompagne aussi des événements privés : anniversaires, baptêmes, baby showers, départs en retraite, fiançailles… avec la même méthode et le même soin du détail. Chaque projet fait l'objet d'un devis personnalisé.",
+  },
+  {
     question: "Pouvez-vous m'aider si j'ai déjà réservé certains prestataires ?",
     answer:
       "Oui, c'est le rôle de l'organisation partielle : je reprends l'existant, coordonne vos prestataires et crée la scénographie. En organisation complète, mon prix ne dépend pas du nombre de prestataires. Et la coordination jour J vous laisse être les invités d'honneur de votre mariage.",

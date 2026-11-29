@@ -135,13 +135,26 @@ const SERVICES = [
     price: '1200',
   },
   { name: 'Accompagnement sur mesure', description: "Un accompagnement construit selon vos besoins précis, sur devis." },
+  {
+    name: "Organisation d'événements privés",
+    serviceType: "Organisation d'événements privés",
+    description:
+      "Anniversaires, baptêmes, baby showers, départs en retraite, fiançailles… : organisation et décoration de vos événements privés, avec la même méthode que pour un mariage. Sur devis.",
+  },
 ];
+
+// Encart discret « événements privés » (page Services) — le mariage reste l'activité principale.
+export const PRIVATE_EVENTS = {
+  title: 'Et pour vos autres moments de\u00a0vie\u00a0?',
+  text: "Le mariage reste mon cœur de métier, mais j'organise aussi vos événements privés, avec la même méthode et le même soin du détail.",
+  kinds: ['Anniversaires', 'Baptêmes', 'Baby showers', 'Départs en retraite', 'Fiançailles', 'Fêtes de famille'],
+};
 
 export const servicesJsonLd = SERVICES.map((s) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: s.name,
-  serviceType: 'Organisation de mariage',
+  serviceType: s.serviceType || 'Organisation de mariage',
   description: s.description,
   provider: { '@id': BUSINESS_ID },
   areaServed: 'Hauts-de-France',
