@@ -12,6 +12,7 @@ const reviews = require('./src/routes/reviews.routes');
 const { router: cron } = require('./src/routes/cron.routes');
 const admin = require('./src/routes/admin.routes');
 const publicRoutes = require('./src/routes/public.routes');
+const guide = require('./src/routes/guide.routes');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(express.json({ limit: '2mb' }));
 const api = express.Router();
 api.get('/', (req, res) => res.json({ message: 'Léomentia Event API' }));
 api.use(contact.router);
+api.use(guide.router);
 api.use(testimonials);
 api.use(blog.router);
 api.use(gallery);

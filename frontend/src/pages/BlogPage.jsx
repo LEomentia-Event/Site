@@ -1,3 +1,4 @@
+import GuideOffer from '@/components/GuideOffer';
 import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useState, useEffect } from 'react';
@@ -201,6 +202,8 @@ const BlogPage = () => {
           )}
         </>
       )}
+
+      <GuideOffer className="bg-white" />
 
       {/* CTA */}
       <ContactCta

@@ -126,3 +126,20 @@ CREATE TABLE IF NOT EXISTS ai_jobs (
   error       VARCHAR(500) NULL,
   created_at  DATETIME     NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Guide « Rétroplanning de mariage » offert contre l'email + séquence de 4 emails.
+CREATE TABLE IF NOT EXISTS guide_leads (
+  id            CHAR(36)     PRIMARY KEY,
+  first_name    VARCHAR(120) NOT NULL,
+  email         VARCHAR(190) NOT NULL UNIQUE,
+  source_page   VARCHAR(190),
+  token         CHAR(36)     NOT NULL,
+  step          INT          NOT NULL DEFAULT 0,
+  next_send_at  DATETIME     NULL,
+  attempts      INT          NOT NULL DEFAULT 0,
+  unsubscribed  TINYINT(1)   NOT NULL DEFAULT 0,
+  converted     TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at    DATETIME     NOT NULL,
+  updated_at    DATETIME     NOT NULL,
+  INDEX idx_guide_due (next_send_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4

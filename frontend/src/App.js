@@ -15,6 +15,7 @@ import ContactPage from "@/pages/ContactPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import LegalPage from "@/pages/LegalPage";
 import AdminPage from "@/pages/AdminPage";
+import GuidePage from "@/pages/GuidePage";
 import MobileContactBar from "@/components/MobileContactBar";
 
 const PublicOnly = ({ children }) => (useLocation().pathname.startsWith("/admin") ? null : children);
@@ -35,6 +36,7 @@ function App() {
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/retroplanning-mariage" element={<GuidePage />} />
               <Route path="/politique-de-confidentialite" element={<PrivacyPage />} />
               <Route path="/mentions-legales" element={<LegalPage />} />
               <Route path="/admin" element={<AdminPage />} />

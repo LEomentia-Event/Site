@@ -24,6 +24,8 @@ module.exports = {
   },
 
   siteUrl: required('SITE_URL', 'https://leomentia-event.fr').replace(/\/$/, ''),
+  // Adresse publique de l'API (lien de désinscription en un clic des emails).
+  apiPublicUrl: required('API_PUBLIC_URL', 'https://cosmic-midnightblue-ibis-15.hostingersite.com').replace(/\/$/, ''),
   corsOrigins: required('CORS_ORIGINS', '*').split(',').map((s) => s.trim()),
 
   jwtSecret: required('JWT_SECRET'),

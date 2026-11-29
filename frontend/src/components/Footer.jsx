@@ -61,6 +61,7 @@ const Footer = () => {
                 { path: '/temoignages', label: 'Témoignages' },
                 { path: '/blog', label: 'Blog' },
                 { path: '/contact', label: 'Contact' },
+                { path: '/retroplanning-mariage', label: 'Rétroplanning offert' },
               ].map((link) => (
                 <li key={link.path}>
                   <Link

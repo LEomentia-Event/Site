@@ -54,13 +54,24 @@ const PrivacyPage = () => {
               collectées dans le seul but de répondre à vos demandes de contact
               et de devis.
             </p>
+            <p>
+              Si vous demandez le rétroplanning de mariage offert, votre prénom
+              et votre adresse email servent à vous l'envoyer, puis à vous
+              adresser 3 emails de conseils sur 2 semaines (le dernier vous
+              propose un appel découverte). Cet envoi repose sur votre
+              consentement : chaque email contient un lien de désinscription en
+              un clic, et la série s'arrête d'elle-même si vous m'écrivez via le
+              formulaire de contact.
+            </p>
           </Section>
 
           <Section title="Données collectées">
             <p>
               Dans le cadre de votre demande, les données suivantes peuvent être
-              collectées : nom, adresse email, numéro de téléphone et le contenu
-              de votre message.
+              collectées : nom, adresse email, numéro de téléphone, date du
+              mariage, la façon dont vous avez connu Léomentia Event et le
+              contenu de votre message. Pour le rétroplanning : prénom et adresse
+              email.
             </p>
           </Section>
 
@@ -74,7 +85,9 @@ const PrivacyPage = () => {
           <Section title="Destinataires des données">
             <p>
               Vos données sont exclusivement destinées à Léomentia Event
-              (LEOMENTIA) et ne sont ni cédées ni vendues à des tiers.
+              (LEOMENTIA) et ne sont ni cédées ni vendues à des tiers. Les
+              emails sont envoyés via le prestataire Brevo (Sendinblue SAS,
+              France), qui agit uniquement pour le compte de Léomentia Event.
             </p>
           </Section>
 

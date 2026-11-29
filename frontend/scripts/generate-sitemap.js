@@ -69,6 +69,7 @@ const STATIC_ROUTES = [
   { loc: '/temoignages', changefreq: 'monthly', priority: '0.7', src: ['src/pages/TestimonialsPage.jsx', 'src/components/GoogleReviews.jsx'] },
   { loc: '/blog', changefreq: 'weekly', priority: '0.7', src: ['src/pages/BlogPage.jsx'] },
   { loc: '/contact', changefreq: 'monthly', priority: '0.9', src: ['src/pages/ContactPage.jsx'] },
+  { loc: '/retroplanning-mariage', changefreq: 'monthly', priority: '0.8', src: ['src/pages/GuidePage.jsx', 'src/components/GuideOffer.jsx'] },
   { loc: '/politique-de-confidentialite', changefreq: 'yearly', priority: '0.3', src: ['src/pages/PrivacyPage.jsx'] },
   { loc: '/mentions-legales', changefreq: 'yearly', priority: '0.3', src: ['src/pages/LegalPage.jsx'] },
 ];
@@ -202,7 +203,8 @@ async function main() {
       '',
       `- [Accueil](${SITE_URL}/) : présentation, FAQ et zone d'intervention.`,
       `- [Services et tarifs](${SITE_URL}/services) : détail des 4 formules, prix de départ et échéances de paiement.`,
-      `- [Contact](${SITE_URL}/contact) : formulaire, téléphone, adresse et réservation de l'appel découverte.`,
+      `- [Contact](${SITE_URL}/contact) : formulaire, téléphone, zone d'intervention et réservation de l'appel découverte.`,
+      `- [Rétroplanning de mariage offert](${SITE_URL}/retroplanning-mariage) : checklist PDF des étapes d'organisation, de 2 ans avant au jour J, envoyée par email.`,
       `- [Témoignages](${SITE_URL}/temoignages) : avis Google des mariés.`,
       `- [Galerie](${SITE_URL}/galerie) : photos et vidéos de mariages organisés.`,
       '',

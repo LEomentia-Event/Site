@@ -82,6 +82,8 @@ router.post('/contact', asyncHandler(async (req, res) => {
     if (err && err.code === 'ER_BAD_FIELD_ERROR') await insertWithoutSource();
     else throw err;
   }
+  // Une demande de contact arrête la séquence d'emails du rétroplanning.
+  query('UPDATE guide_leads SET converted = 1, next_send_at = NULL WHERE email = ?', [String(email).trim().toLowerCase()]).catch(() => {});
 
   const adminSent = await sendBrevoEmail({
     toEmail: config.recipientEmail,

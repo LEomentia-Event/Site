@@ -28,7 +28,7 @@ function sleep(ms) {
  * 401/5xx transitoires), comme le send_brevo_email() d'origine.
  * Retourne true en cas de succès.
  */
-async function sendBrevoEmail({ toEmail, toName, subject, htmlContent, replyTo }) {
+async function sendBrevoEmail({ toEmail, toName, subject, htmlContent, replyTo, headers }) {
   if (!(config.brevo.apiKey && config.brevo.senderEmail)) {
     console.warn('BREVO_API_KEY/BREVO_SENDER_EMAIL non configurés ; email ignoré');
     return false;
@@ -41,6 +41,7 @@ async function sendBrevoEmail({ toEmail, toName, subject, htmlContent, replyTo }
     textContent: htmlToText(htmlContent),
   };
   if (replyTo) payload.replyTo = replyTo;
+  if (headers) payload.headers = headers;
 
   let lastStatus = null;
   let lastText = '';

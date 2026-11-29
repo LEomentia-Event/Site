@@ -7,6 +7,7 @@ const { sendBrevoEmail } = require('../services/brevo');
 const config = require('../config');
 const { nowIso, mysqlToIso } = require('../utils/dates');
 const { asyncHandler } = require('../utils/asyncHandler');
+const { sendDueGuideEmails } = require('./guide.routes');
 
 const router = express.Router();
 
@@ -82,7 +83,11 @@ router.post('/cron/questionnaire-reminders', asyncHandler(async (req, res) => {
     return res.json({ status: 'duplicate' });
   }
   // Répond 2xx immédiatement, traite en tâche de fond (même logique que l'original FastAPI).
-  sendDueReminders().catch((e) => console.error('sendDueReminders a échoué', e));
+  sendDueReminders()
+    .catch((e) => console.error('sendDueReminders a échoué', e))
+    // Même tâche horaire : emails de la séquence « rétroplanning ».
+    .then(() => sendDueGuideEmails())
+    .catch((e) => console.error('sendDueGuideEmails a échoué', e));
   res.json({ status: 'accepted' });
 }));
 

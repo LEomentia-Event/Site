@@ -1,3 +1,4 @@
+import GuideOffer from '@/components/GuideOffer';
 import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
 import { useEffect, useState, useRef } from 'react';
@@ -559,6 +560,8 @@ const HomePage = () => {
           </div>
         </section>
       )}
+
+      <GuideOffer />
 
       <HomeFaq />
 

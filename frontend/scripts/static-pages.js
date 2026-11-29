@@ -31,6 +31,7 @@ const PAGES = [
   { route: '/temoignages', file: 'TestimonialsPage.jsx' },
   { route: '/blog', file: 'BlogPage.jsx' },
   { route: '/contact', file: 'ContactPage.jsx' },
+  { route: '/retroplanning-mariage', file: 'GuidePage.jsx' },
   { route: '/politique-de-confidentialite', file: 'PrivacyPage.jsx' },
   { route: '/mentions-legales', file: 'LegalPage.jsx' },
 ];
