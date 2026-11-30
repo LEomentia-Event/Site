@@ -17,6 +17,7 @@ import {
   Shield,
   Headphones,
   Sparkles,
+  HandHeart,
 } from 'lucide-react';
 import GoogleReviews from '@/components/GoogleReviews';
 import HomeFaq, { homeFaqJsonLd } from '@/components/HomeFaq';
@@ -203,6 +204,10 @@ const HomePage = () => {
               {
                 icon: Calendar,
                 text: "Vous avez peur que le jour J devienne une course logistique",
+              },
+              {
+                icon: HandHeart,
+                text: "Vous voulez que vos témoins et votre famille profitent de la fête, au lieu de gérer le jour J",
               },
               {
                 icon: Heart,
