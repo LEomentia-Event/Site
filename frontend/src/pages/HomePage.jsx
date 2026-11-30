@@ -491,7 +491,7 @@ const HomePage = () => {
       {/* CTA Section */}
       <ContactCta
         testId="cta-contact-home"
-        title="Et si on parlait de votre mariage à Valenciennes ?"
+        title="Et si on parlait de votre mariage ?"
         text="Racontez-moi votre projet, ou réservez un appel découverte offert de 20 minutes, sans engagement, pour faire le point sur votre organisation."
       />
     </div>
