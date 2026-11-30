@@ -253,11 +253,34 @@ async function publishNewPosts() {
   }
 }
 
+// Changements de photo de couverture, appliqués seulement si l'article a
+// encore l'ancienne photo (une photo choisie depuis l'administration est conservée).
+const COVER_UPDATES = [
+  {
+    slug: 'fiancailles-par-ou-commencer-mariage',
+    from: 'https://leomentia-event.fr/images/organisation-mariage-hauts-de-france.webp',
+    to: 'https://drive.google.com/thumbnail?id=1gk4bB4R7TRtbvpZ4lJ7VCuma5xraINNy&sz=w2000',
+  },
+  {
+    slug: 'coordination-jour-j-proche-ou-professionnelle',
+    from: 'https://leomentia-event.fr/images/service-coordination.webp',
+    to: 'https://drive.google.com/thumbnail?id=1GuE11jadBJDLG43qfNB-77bEyt8_MHxh&sz=w2000',
+  },
+];
+
+async function applyCoverUpdates() {
+  for (const c of COVER_UPDATES) {
+    const [r] = await pool.query('UPDATE blog_posts SET image_url = ? WHERE slug = ? AND image_url = ?', [c.to, c.slug, c.from]);
+    if (r.affectedRows) console.log(`Couverture mise à jour : ${c.slug}`);
+  }
+}
+
 async function migrate() {
   await createTables();
   await importSnapshot();
   await applyContentPatches();
   await publishNewPosts();
+  await applyCoverUpdates();
 }
 
 if (require.main === module) {
