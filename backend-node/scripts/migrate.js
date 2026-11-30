@@ -211,10 +211,53 @@ async function applyContentPatches() {
   if (applied.length) await setSetting('content_patches', [...done, ...applied]);
 }
 
+// Nouveaux articles publiés par le code : backend-node/content/posts/<slug>.json
+// (titre, extrait, méta, FAQ…) + <slug>.html (contenu). Un article n'est créé
+// que si son slug n'existe pas encore : les retouches faites ensuite depuis
+// l'administration ne sont jamais écrasées.
+const POSTS_DIR = path.join(__dirname, '..', 'content', 'posts');
+
+async function publishNewPosts() {
+  if (!fs.existsSync(POSTS_DIR)) return;
+  const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.json')).sort();
+  for (const file of files) {
+    const meta = JSON.parse(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
+    const slug = meta.slug || path.basename(file, '.json');
+    const [existing] = await pool.query('SELECT id FROM blog_posts WHERE slug = ? LIMIT 1', [slug]);
+    if (existing.length) continue;
+    const htmlFile = path.join(POSTS_DIR, `${slug}.html`);
+    const content = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, 'utf8').trim() : meta.content || '';
+    const published = toMysqlDate(meta.published_at || new Date().toISOString());
+    await pool.query(
+      `INSERT INTO blog_posts
+        (id, title, slug, excerpt, content, image_url, category, author, is_published, post_type,
+         prestations, gallery_images, meta_description, focus_keyword, faq, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 'article', '[]', '[]', ?, ?, ?, ?, ?)`,
+      [
+        crypto.randomUUID(),
+        meta.title,
+        slug,
+        meta.excerpt || '',
+        content,
+        meta.image_url || null,
+        meta.category || 'Conseils',
+        meta.author || 'Virginie',
+        meta.meta_description || null,
+        meta.focus_keyword || null,
+        JSON.stringify(meta.faq || []),
+        published,
+        published,
+      ]
+    );
+    console.log(`Nouvel article publié : ${slug}`);
+  }
+}
+
 async function migrate() {
   await createTables();
   await importSnapshot();
   await applyContentPatches();
+  await publishNewPosts();
 }
 
 if (require.main === module) {

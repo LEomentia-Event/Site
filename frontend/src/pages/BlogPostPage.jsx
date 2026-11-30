@@ -1,3 +1,4 @@
+import RelatedPosts from '@/components/RelatedPosts';
 import GuideOffer from '@/components/GuideOffer';
 import ContactCta from '@/components/ContactCta';
 import { Seo } from '@/components/Seo';
@@ -322,6 +323,7 @@ const BlogPostPage = () => {
         </section>
       )}
 
+      <RelatedPosts slug={post.slug} category={post.category} />
       <GuideOffer />
       <CtaSection />
     </div>

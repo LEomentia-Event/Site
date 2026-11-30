@@ -58,6 +58,24 @@ const CreditName = ({ credit, className, testId = 'gallery-photo-credit-link' })
     credit.name
   );
 
+// Texte alternatif descriptif : le nom de fichier (IMG_1234…) ne dit rien au
+// lecteur d'écran ni à Google. On le garde seulement s'il contient de vrais mots.
+const isCameraName = (n) =>
+  !n ||
+  /^(whatsapp image|img-\d|capture d|screenshot|copie de)/i.test(n) ||
+  /^(img|dsc|dscf|dji|pxl|photo|image|whatsapp|screenshot|_mg)?[\s_-]*[\d\s_.()-]+(\.\w+)?$/i.test(n.replace(/\.(jpe?g|png|webp|heic|gif)$/i, ''));
+const photoAlt = (item, album, index) => {
+  const universe = (album?.name || '').trim();
+  const base = universe
+    ? `${universe} : mariage organisé et décoré par Léomentia Event, wedding planner à Valenciennes`
+    : 'Mariage organisé et décoré par Léomentia Event, wedding planner à Valenciennes';
+  if (!isCameraName(item?.name)) {
+    const label = item.name.replace(/\.(jpe?g|png|webp|heic|gif)$/i, '').replace(/[_-]+/g, ' ').trim();
+    return `${label} — ${base}`;
+  }
+  return typeof index === 'number' ? `${base} (photo ${index + 1})` : base;
+};
+
 const GalleryPage = () => {
   const [albums, setAlbums] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -220,7 +238,7 @@ const GalleryPage = () => {
                   {coverOf(album) && (
                     <img
                       src={coverOf(album)}
-                      alt={album.name}
+                      alt={`Univers « ${album.name.trim()} » : mariage signé Léomentia Event`}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -321,7 +339,7 @@ const GalleryPage = () => {
                   >
                     <img
                       src={item.thumb}
-                      alt={item.name || activeAlbum?.name}
+                      alt={photoAlt(item, activeAlbum, index)}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
@@ -423,7 +441,7 @@ const GalleryPage = () => {
                 <img
                   key={selectedImage.id}
                   src={selectedImage.full}
-                  alt={selectedImage.name || activeAlbum?.name}
+                  alt={photoAlt(selectedImage, activeAlbum)}
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[80vh] object-contain rounded-lg animate-fade-in"
                 />

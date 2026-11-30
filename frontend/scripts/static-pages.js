@@ -217,7 +217,13 @@ async function run() {
       `<h1>${esc(p.title)}</h1><p>${esc(business.description)}</p>${servicesHtml}${reviewsHtml}` +
       faqHtml(homeFaq) +
       (articleLinks ? `<section><h2>Derniers articles du journal</h2><ul>${articleLinks}</ul></section>` : ''),
-    '/services': (p) => `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${servicesHtml}${faqHtml(homeFaq)}`,
+    '/services': (p) =>
+      `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${servicesHtml}${faqHtml(homeFaq)}` +
+      '<section><h2>Pour vous aider à choisir</h2><ul>' +
+      '<li><a href="/blog/cout-wedding-planner">Combien coûte un wedding planner ? Tarifs et formules comparés</a></li>' +
+      '<li><a href="/blog/coordination-jour-j-proche-ou-professionnelle">Coordination du jour J : un proche ou une professionnelle ?</a></li>' +
+      '<li><a href="/blog/fiancailles-par-ou-commencer-mariage">Fiancés : par où commencer l\'organisation de votre mariage ?</a></li>' +
+      '<li><a href="/retroplanning-mariage">Le rétroplanning de mariage offert (PDF)</a></li></ul></section>',
     '/galerie': (p) =>
       `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>` +
       (drive && drive.albums && drive.albums.length
@@ -267,6 +273,15 @@ async function run() {
     }
   }
 
+  // « À lire aussi » : 3 articles, ceux de la même catégorie d'abord (même règle que RelatedPosts.jsx).
+  const relatedFor = (post) =>
+    published
+      .filter((p) => p.slug !== post.slug)
+      .map((p, i) => ({ p, score: (p.category && p.category === post.category ? 0 : 1) * 1000 + i }))
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 3)
+      .map(({ p }) => p);
+
   for (const post of published) {
     try {
       const url = `${SITE}/blog/${post.slug}`;
@@ -313,13 +328,23 @@ async function run() {
           : []),
       ];
       const date = String(post.created_at || '').slice(0, 10);
+      const updated = String(post.updated_at || '').slice(0, 10);
+      const related = relatedFor(post);
       const body =
         `<article><h1>${esc(post.title)}</h1>` +
-        `<p>Par Virginie, wedding planner — Léomentia Event${date ? ` · ${esc(date)}` : ''}</p>` +
+        `<p>Par Virginie, wedding planner — Léomentia Event${date ? ` · ${esc(date)}` : ''}${
+          updated && updated !== date ? ` · mis à jour le ${esc(updated)}` : ''
+        }</p>` +
         (post.excerpt ? `<p><strong>${esc(post.excerpt)}</strong></p>` : '') +
         (post.content || '') + // HTML de l'article tel qu'enregistré en base
         faqHtml(faq) +
-        `</article><p><a href="/blog">Tous les articles</a> · <a href="/contact">Discutons de votre mariage</a></p>`;
+        `</article>` +
+        (related.length
+          ? `<section><h2>À lire aussi</h2><ul>${related
+              .map((r) => `<li><a href="/blog/${esc(r.slug)}">${esc(r.title)}</a></li>`)
+              .join('')}</ul></section>`
+          : '') +
+        `<p><a href="/blog">Tous les articles</a> · <a href="/services">Mes formules</a> · <a href="/retroplanning-mariage">Rétroplanning offert</a> · <a href="/contact">Discutons de votre mariage</a></p>`;
       write(
         `/blog/${post.slug}`,
         buildHtml(template, {

@@ -281,6 +281,32 @@ const ServicesPage = () => {
             Questions fréquentes
           </h2>
           <FaqList testId="services-faq" />
+
+          <div data-testid="services-guides" className="mt-14 rounded-lg border border-coffee/10 p-8">
+            <h2 className="font-cormorant text-2xl sm:text-3xl text-coffee mb-4">Pour vous aider à choisir</h2>
+            <ul className="space-y-3 font-poppins text-coffee/80">
+              <li>
+                <Link to="/blog/cout-wedding-planner" className="underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                  Combien coûte un wedding planner ? Tarifs et formules comparés
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/coordination-jour-j-proche-ou-professionnelle" className="underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                  Coordination du jour J : un proche ou une professionnelle ?
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/fiancailles-par-ou-commencer-mariage" className="underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                  Fiancés : par où commencer l&apos;organisation de votre mariage ?
+                </Link>
+              </li>
+              <li>
+                <Link to="/retroplanning-mariage" className="underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                  Le rétroplanning de mariage offert (PDF)
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
