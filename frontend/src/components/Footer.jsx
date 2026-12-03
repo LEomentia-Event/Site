@@ -144,6 +144,14 @@ const Footer = () => {
               >
                 Mentions légales
               </Link>
+              <button
+                type="button"
+                data-testid="footer-link-cookies"
+                onClick={() => window.dispatchEvent(new Event('open-cookie-consent'))}
+                className="font-poppins text-sm text-cream/60 hover:text-peach transition-colors"
+              >
+                Gérer mes cookies
+              </button>
             </div>
             <p className="font-poppins text-sm text-cream/60 flex items-center">
               Fait avec{' '}

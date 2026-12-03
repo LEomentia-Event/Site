@@ -19,6 +19,7 @@ import GuidePage from "@/pages/GuidePage";
 import AboutPage from "@/pages/AboutPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import MobileContactBar from "@/components/MobileContactBar";
+import CookieConsent from "@/components/CookieConsent";
 
 const PublicOnly = ({ children }) => (useLocation().pathname.startsWith("/admin") ? null : children);
 
@@ -49,6 +50,7 @@ function App() {
           <PublicOnly>
             <Footer />
             <MobileContactBar />
+            <CookieConsent />
           </PublicOnly>
           <Toaster position="bottom-right" />
         </BrowserRouter>

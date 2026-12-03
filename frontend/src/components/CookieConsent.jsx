@@ -1,21 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { applyAnalyticsConsent } from '@/lib/analytics';
 
 const CONSENT_KEY = 'leomentia-cookie-consent';
-
-const applyAnalyticsConsent = (accepted) => {
-  try {
-    if (window.posthog) {
-      if (accepted && window.posthog.opt_in_capturing) {
-        window.posthog.opt_in_capturing();
-      } else if (!accepted && window.posthog.opt_out_capturing) {
-        window.posthog.opt_out_capturing();
-      }
-    }
-  } catch (e) {
-    /* no-op */
-  }
-};
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
@@ -23,11 +10,9 @@ const CookieConsent = () => {
   useEffect(() => {
     const choice = localStorage.getItem(CONSENT_KEY);
     if (!choice) {
-      // No choice yet: block non-essential cookies and show the banner
-      applyAnalyticsConsent(false);
       setVisible(true);
-    } else {
-      applyAnalyticsConsent(choice === 'accepted');
+    } else if (choice === 'accepted') {
+      applyAnalyticsConsent(true);
     }
 
     const reopen = () => setVisible(true);
@@ -36,9 +21,17 @@ const CookieConsent = () => {
   }, []);
 
   const handleChoice = (accepted) => {
+    const previous = localStorage.getItem(CONSENT_KEY);
     localStorage.setItem(CONSENT_KEY, accepted ? 'accepted' : 'refused');
-    applyAnalyticsConsent(accepted);
     setVisible(false);
+
+    if (accepted) {
+      applyAnalyticsConsent(true);
+    } else if (previous === 'accepted') {
+      // Google Analytics was already running this session: reload so it
+      // stops sending anything further.
+      window.location.reload();
+    }
   };
 
   if (!visible) return null;
@@ -50,9 +43,9 @@ const CookieConsent = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
         <p className="font-poppins text-sm text-cream/85 leading-relaxed flex-1">
-          Ce site utilise des cookies pour assurer son bon fonctionnement et,
-          avec votre accord, mesurer son audience. Aucun cookie non essentiel
-          n'est déposé sans votre consentement.{' '}
+          Ce site utilise Google Analytics pour mesurer son audience. Ce
+          cookie n'est déposé qu'avec votre accord, et vous pouvez changer
+          d'avis à tout moment depuis le pied de page.{' '}
           <Link
             to="/politique-de-confidentialite"
             data-testid="cookie-learn-more"

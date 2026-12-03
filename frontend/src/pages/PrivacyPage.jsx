@@ -112,8 +112,21 @@ const PrivacyPage = () => {
 
           <Section title="Cookies">
             <p>
-              Le site ne dépose aucun cookie de mesure d'audience ni de cookie
-              publicitaire.
+              Le site utilise Google Analytics 4 pour mesurer son audience
+              (pages visitées, provenance du trafic). Ce cookie n'est déposé
+              qu'après votre accord, donné via la bannière affichée lors de
+              votre première visite : tant que vous n'avez pas accepté, aucun
+              cookie de mesure d'audience n'est posé. Vous pouvez revenir sur
+              votre choix à tout moment via le lien « Gérer mes cookies » en
+              bas de chaque page.
+            </p>
+            <p>
+              L'adresse IP est anonymisée et aucune donnée n'est partagée avec
+              les autres services Google à des fins publicitaires
+              (personnalisation des annonces désactivée). Les données
+              collectées sont traitées par Google Ireland Limited, susceptibles
+              d'être transférées aux États-Unis dans le cadre des clauses
+              contractuelles types de Google.
             </p>
             <p>
               Certains contenus proposés par des services tiers (prise de
