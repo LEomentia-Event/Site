@@ -20,7 +20,7 @@ export const HOME_FAQ = [
   {
     question: 'Intervenez-vous en dehors de Valenciennes ?',
     answer:
-      "Oui, partout dans les Hauts-de-France : Nord, Pas-de-Calais et Aisne (Lille, Douai, Cambrai, Maubeuge, Dunkerque…). Le déplacement est offert dans un rayon de 50 km autour de Valenciennes ; au-delà, les frais sont établis sur devis.",
+      "Oui, partout dans les Hauts-de-France : Nord, Pas-de-Calais, Aisne, Somme et Oise (Lille, Douai, Cambrai, Arras, Amiens, Saint-Quentin…). Le déplacement est offert dans un rayon de 50 km autour de Valenciennes ; au-delà, les frais sont établis sur devis.",
   },
   {
     question: 'Comment se passe l’appel découverte ?',
@@ -82,8 +82,8 @@ export const HomeFaq = () => (
           <div>
             <h3 className="font-cormorant text-2xl text-coffee mb-2">Zone d'intervention</h3>
             <p className="font-poppins text-coffee/75 leading-relaxed">
-              J'interviens à Valenciennes, dans le Nord (Lille, Douai, Cambrai, Maubeuge, Dunkerque…), le
-              Pas-de-Calais et l'Aisne.
+              J'interviens à Valenciennes et dans tous les Hauts-de-France : Nord (Lille, Douai, Cambrai,
+              Maubeuge, Dunkerque…), Pas-de-Calais, Aisne, Somme et Oise.
             </p>
           </div>
         </div>

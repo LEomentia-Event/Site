@@ -36,12 +36,14 @@ export const businessJsonLd = {
     addressCountry: 'FR',
   },
   areaServed: [
-    ...['Valenciennes', 'Bellaing', 'Denain', 'Saint-Amand-les-Eaux', 'Lille', 'Douai', 'Cambrai', 'Maubeuge', 'Dunkerque'].map(
+    ...['Valenciennes', 'Bellaing', 'Denain', 'Saint-Amand-les-Eaux', 'Lille', 'Douai', 'Cambrai', 'Maubeuge', 'Dunkerque', 'Arras', 'Amiens', 'Saint-Quentin'].map(
       (name) => ({ '@type': 'City', name })
     ),
     { '@type': 'AdministrativeArea', name: 'Nord' },
     { '@type': 'AdministrativeArea', name: 'Pas-de-Calais' },
     { '@type': 'AdministrativeArea', name: 'Aisne' },
+    { '@type': 'AdministrativeArea', name: 'Somme' },
+    { '@type': 'AdministrativeArea', name: 'Oise' },
     { '@type': 'AdministrativeArea', name: 'Hauts-de-France' },
   ],
   openingHoursSpecification: [
