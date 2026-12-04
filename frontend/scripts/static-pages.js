@@ -33,7 +33,7 @@ const INLINE_SCRIPT =
 
 // CSP : false = mode « rapport seulement » (les violations s'affichent dans la
 // console du navigateur sans rien bloquer) ; true = politique appliquée.
-const CSP_ENFORCE = false;
+const CSP_ENFORCE = true;
 
 function cspHeader() {
   const apiOrigin = API ? new URL(API).origin : '';
