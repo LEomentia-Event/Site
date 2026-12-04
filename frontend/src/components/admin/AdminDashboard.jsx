@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { LogOut, Sparkles, Pencil, Trash2, ExternalLink, MapPin, BellRing, Images } from 'lucide-react';
+import { LogOut, Pencil, Trash2, ExternalLink, MapPin, BellRing, Images } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { adminApi, errorText, HOTSPOTS } from '@/lib/adminApi';
-import GenerateDialog from '@/components/admin/GenerateDialog';
 import PostEditor from '@/components/admin/PostEditor';
 import QuestionnaireDialog from '@/components/admin/QuestionnaireDialog';
 import AlbumCoversDialog from '@/components/admin/AlbumCoversDialog';
@@ -42,7 +41,6 @@ const PostRow = ({ post, onEdit, onDelete }) => (
 export default function AdminDashboard({ onLogout }) {
   const [posts, setPosts] = useState([]);
   const [editing, setEditing] = useState(null);
-  const [showGen, setShowGen] = useState(false);
   const [showQ, setShowQ] = useState(false);
   const [showCovers, setShowCovers] = useState(false);
 
@@ -80,9 +78,6 @@ export default function AdminDashboard({ onLogout }) {
           <h1 className="font-cormorant text-4xl text-coffee">Journal — articles</h1>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button data-testid="admin-new-ai-btn" onClick={() => setShowGen(true)} className="bg-gold hover:bg-gold/90 text-white">
-            <Sparkles className="w-4 h-4 mr-2" />Nouvel article IA
-          </Button>
           <Button data-testid="admin-covers-btn" variant="outline" onClick={() => setShowCovers(true)}><Images className="w-4 h-4 mr-2" />Albums galerie</Button>
           <Button data-testid="admin-questionnaire-btn" variant="outline" onClick={() => setShowQ(true)}><BellRing className="w-4 h-4 mr-2" />Relance questionnaire</Button>
           <Button data-testid="admin-logout-btn" variant="outline" onClick={onLogout}><LogOut className="w-4 h-4 mr-2" />Déconnexion</Button>
@@ -94,7 +89,6 @@ export default function AdminDashboard({ onLogout }) {
       </div>
       <AlbumCoversDialog open={showCovers} onOpenChange={setShowCovers} />
       <QuestionnaireDialog open={showQ} onOpenChange={setShowQ} />
-      <GenerateDialog open={showGen} onOpenChange={setShowGen} onDone={(id) => { setShowGen(false); setEditing(id); }} />
     </div>
   );
 }

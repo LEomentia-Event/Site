@@ -55,6 +55,8 @@ function clientEmailHtml({ firstName }) {
 router.post('/contact', asyncHandler(async (req, res) => {
   const { name, email, phone, wedding_date, wedding_location, guest_count, message } = req.body || {};
   const source = String((req.body || {}).source || '').slice(0, 120) || null;
+  // Champ piège invisible : rempli seulement par les robots. On répond « OK » sans rien envoyer.
+  if ((req.body || {}).website) return res.json({ ok: true });
   if (!name || !email || !message) {
     return res.status(422).json({ detail: 'name, email et message sont requis' });
   }

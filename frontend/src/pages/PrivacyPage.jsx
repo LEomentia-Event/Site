@@ -135,6 +135,19 @@ const PrivacyPage = () => {
               lorsque vous les affichez ou interagissez avec eux, conformément à
               la politique de confidentialité de chacun de ces services.
             </p>
+            <p>
+              Lorsque vous réservez un appel découverte, la prise de
+              rendez-vous est gérée par Calendly (Calendly, LLC, États-Unis) :
+              les informations que vous saisissez (nom, email, créneau choisi)
+              sont transmises à Calendly, qui les héberge aux États-Unis. Ce
+              transfert est encadré par le Data Privacy Framework UE–États-Unis,
+              auquel Calendly est certifié.
+            </p>
+            <p>
+              Les polices de caractères du site sont hébergées sur le site
+              lui-même : leur affichage n&apos;envoie aucune donnée à un service
+              tiers.
+            </p>
           </Section>
         </div>
       </section>

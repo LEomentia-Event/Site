@@ -8,6 +8,31 @@ const { asyncHandler } = require('../utils/asyncHandler');
 
 const router = express.Router();
 
+// Fichiers que le relais a le droit de servir (audit de sécurité du 04/12/2026) :
+// la vidéo d'en-tête de l'accueil + les vidéos des albums publiés. Tout autre
+// identifiant Drive est refusé (404), pour que le serveur ne puisse pas servir
+// de relais vers d'autres fichiers du Drive.
+const HERO_VIDEO_IDS = (process.env.DRIVE_STREAM_IDS || '1AbLHKcd79Fmez_dbjb_oziIUmO09-ac0')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+const DRIVE_ID_RE = /^[A-Za-z0-9_-]{10,100}$/;
+
+async function isStreamAllowed(fileId) {
+  if (!DRIVE_ID_RE.test(fileId)) return false;
+  if (HERO_VIDEO_IDS.includes(fileId)) return true;
+  try {
+    const [albums, videos] = await Promise.all([drive.getAlbums(false), drive.getVideos(false)]);
+    const ids = new Set([
+      ...(videos.videos || []).map((v) => v.id),
+      ...(albums.albums || []).flatMap((a) => (a.videos || []).map((v) => v.id)),
+    ]);
+    return ids.has(fileId);
+  } catch {
+    return false;
+  }
+}
+
 router.get('/drive/albums', async (req, res, next) => {
   try {
     const data = await drive.getAlbums(req.query.refresh === '1');
@@ -50,6 +75,9 @@ router.get('/drive/stream/:fileId', async (req, res, next) => {
   try {
     if (!config.drive.apiKey) {
       return res.status(404).json({ detail: 'Drive not configured' });
+    }
+    if (!(await isStreamAllowed(req.params.fileId))) {
+      return res.status(404).json({ detail: 'Introuvable' });
     }
     const filePath = await drive.ensureMediaCached(req.params.fileId);
     const stat = fs.statSync(filePath);

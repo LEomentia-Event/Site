@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const crypto = require('crypto');
 const { pathToFileURL } = require('url');
 
 const ROOT = path.join(__dirname, '..');
@@ -23,6 +24,38 @@ const BUILD = path.join(ROOT, 'build');
 const SRC = path.join(ROOT, 'src');
 const SITE = 'https://leomentia-event.fr';
 const API = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
+
+// Script en ligne qui retire la version statique des pages (seul script en ligne
+// du site) : son empreinte sha256 est autorisée dans la CSP.
+const INLINE_SCRIPT =
+  "(function(){var s=document.getElementById('seo-static');if(s)s.remove();" +
+  "document.querySelectorAll('[data-prerender]').forEach(function(e){e.remove()})})()";
+
+// CSP : false = mode « rapport seulement » (les violations s'affichent dans la
+// console du navigateur sans rien bloquer) ; true = politique appliquée.
+const CSP_ENFORCE = false;
+
+function cspHeader() {
+  const apiOrigin = API ? new URL(API).origin : '';
+  const hash = crypto.createHash('sha256').update(INLINE_SCRIPT).digest('base64');
+  const ga = 'https://www.googletagmanager.com';
+  const directives = [
+    "default-src 'self'",
+    `script-src 'self' 'sha256-${hash}' ${ga}`,
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
+    `img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com ${ga} https://*.google-analytics.com https://*.cdninstagram.com https://*.instagram.com`,
+    `connect-src 'self' ${apiOrigin} https://*.google-analytics.com https://*.analytics.google.com ${ga}`,
+    `media-src 'self' blob: ${apiOrigin} https://drive.google.com`,
+    'frame-src https://calendly.com https://drive.google.com https://www.instagram.com',
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    'upgrade-insecure-requests',
+  ];
+  return directives.join('; ').replace(/\s+/g, ' ');
+}
 
 const PAGES = [
   { route: '/', file: 'HomePage.jsx' },
@@ -129,8 +162,7 @@ function buildHtml(template, { title, description, url, image, type = 'website',
     `<div id="seo-static">${body}</div>\n` +
     // Retiré immédiatement pour les visiteurs (le script s'exécute avant l'affichage) ;
     // React affiche ensuite la vraie page et remet ses propres balises <head>.
-    `<script>(function(){var s=document.getElementById('seo-static');if(s)s.remove();` +
-    `document.querySelectorAll('[data-prerender]').forEach(function(e){e.remove()})})()</script>`;
+    `<script>${INLINE_SCRIPT}</script>`;
   return html.replace('<div id="root"></div>', `<div id="root"></div>\n${staticBlock}`);
 }
 
@@ -373,6 +405,13 @@ async function run() {
       // Adresse inconnue : vrai code 404, avec l'application qui affiche la page « introuvable ».
       'ErrorDocument 404 /app.html',
       '<IfModule mod_headers.c>',
+      // En-têtes de sécurité (audit du 04/12/2026).
+      '  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"',
+      '  Header always set X-Content-Type-Options "nosniff"',
+      '  Header always set X-Frame-Options "DENY"',
+      '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+      '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"',
+      `  Header always set ${CSP_ENFORCE ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only'} "${cspHeader()}"`,
       '  <FilesMatch "\\.html$">',
       '    Header set Link "</llms.txt>; rel=describedby; type=text/plain"',
       '  </FilesMatch>',

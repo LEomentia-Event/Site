@@ -12,7 +12,7 @@ import axios from 'axios';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-const EMPTY_FORM = { name: '', email: '', phone: '', wedding_date: '', source: '', message: '' };
+const EMPTY_FORM = { name: '', email: '', phone: '', wedding_date: '', source: '', message: '', website: '' };
 const DATE_UNKNOWN = 'Pas encore fixée';
 const SOURCES = [
   'Recherche Google',
@@ -196,6 +196,11 @@ const ContactPage = () => {
                 </Card>
               ) : (
                 <form onSubmit={handleSubmit} data-testid="contact-form" className="space-y-6">
+                  {/* Champ piège pour les robots, invisible pour les visiteurs */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label htmlFor="contact-website">Ne pas remplir</label>
+                    <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                  </div>
                   <p data-testid="required-fields-note" className="font-poppins text-sm text-coffee/70">
                     Les champs marqués d'un <span className="text-gold">*</span> sont obligatoires.
                   </p>

@@ -11,39 +11,54 @@ const { HOTSPOTS, callAnthropic } = require('../services/ai');
 const config = require('../config');
 const { serializePost } = require('./blog.routes');
 const { asyncHandler } = require('../utils/asyncHandler');
+const { loginLimiter } = require('../middleware/rateLimits');
+
+// Au-delà de ce nombre d'échecs sur un même compte (toutes IP confondues),
+// le compte est verrouillé 15 minutes : protège contre un essai réparti sur
+// de nombreuses adresses IP.
+const ACCOUNT_MAX_FAILURES = 20;
 
 const router = express.Router();
 
 // ============== AUTH ==============
 
-router.post('/admin/login', asyncHandler(async (req, res) => {
+router.post('/admin/login', loginLimiter, asyncHandler(async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const password = String(req.body?.password || '');
-  const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').toString().split(',')[0].trim();
+  // req.ip : adresse fournie par le proxy Hostinger (non falsifiable, voir server.js).
+  const ip = req.ip || req.socket?.remoteAddress || '';
   const identifier = `${ip}:${email}`;
+  const accountId = `compte:${email}`;
   const now = Date.now();
 
-  const attempts = await query('SELECT * FROM login_attempts WHERE identifier = ? LIMIT 1', [identifier]);
-  if (attempts.length && attempts[0].count >= 5) {
-    const lockedUntil = new Date(attempts[0].last.replace(' ', 'T') + 'Z').getTime() + 15 * 60 * 1000;
-    if (now < lockedUntil) {
-      return res.status(429).json({ detail: 'Trop de tentatives. Réessayez dans 15 minutes.' });
-    }
-    await query('DELETE FROM login_attempts WHERE identifier = ?', [identifier]);
+  const isLocked = async (id, max) => {
+    const rows = await query('SELECT * FROM login_attempts WHERE identifier = ? LIMIT 1', [id]);
+    if (!rows.length || rows[0].count < max) return false;
+    const lockedUntil = new Date(String(rows[0].last).replace(' ', 'T') + 'Z').getTime() + 15 * 60 * 1000;
+    if (now < lockedUntil) return true;
+    await query('DELETE FROM login_attempts WHERE identifier = ?', [id]);
+    return false;
+  };
+  if ((await isLocked(identifier, 5)) || (await isLocked(accountId, ACCOUNT_MAX_FAILURES))) {
+    console.warn(`[sécurité] connexion admin refusée (verrou) pour ${ip}`);
+    return res.status(429).json({ detail: 'Trop de tentatives. Réessayez dans 15 minutes.' });
   }
 
   const users = await query('SELECT * FROM users WHERE email = ? AND role = ? LIMIT 1', [email, 'admin']);
   const user = users[0];
   const valid = user && (await bcrypt.compare(password, user.password_hash));
   if (!valid) {
-    await query(
-      `INSERT INTO login_attempts (identifier, count, last) VALUES (?, 1, ?)
-       ON DUPLICATE KEY UPDATE count = count + 1, last = VALUES(last)`,
-      [identifier, isoToMysql(nowIso())]
-    );
+    for (const id of [identifier, accountId]) {
+      await query(
+        `INSERT INTO login_attempts (identifier, count, last) VALUES (?, 1, ?)
+         ON DUPLICATE KEY UPDATE count = count + 1, last = VALUES(last)`,
+        [id, isoToMysql(nowIso())]
+      );
+    }
+    console.warn(`[sécurité] échec de connexion admin depuis ${ip}`);
     return res.status(401).json({ detail: 'Email ou mot de passe incorrect' });
   }
-  await query('DELETE FROM login_attempts WHERE identifier = ?', [identifier]);
+  await query('DELETE FROM login_attempts WHERE identifier IN (?, ?)', [identifier, accountId]);
   res.json({ token: createToken(email), user: { email, name: user.name || 'Admin' } });
 }));
 
@@ -112,7 +127,15 @@ async function setHotspot(postId, hotspot) {
   await query('UPDATE blog_posts SET showcase_hotspot = ? WHERE id = ?', [hotspot || null, postId]);
 }
 
+// Génération d'articles par IA : abandonnée (pas de clé payante). La route est
+// désactivée pour ne plus faire de requêtes sortantes vers des adresses
+// fournies par l'utilisateur (audit de sécurité du 04/12/2026, risque SSRF).
+const AI_GENERATION_ENABLED = false;
+
 router.post('/admin/generate', requireAdmin, asyncHandler(async (req, res) => {
+  if (!AI_GENERATION_ENABLED) {
+    return res.status(410).json({ detail: 'La génération automatique d’articles est désactivée.' });
+  }
   const { instagram_url = '', topic = '', hotspot = null } = req.body || {};
   if (!(instagram_url || topic || hotspot)) {
     return res.status(400).json({ detail: 'Indiquez un lien Instagram ou un thème.' });
