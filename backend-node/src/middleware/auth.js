@@ -18,6 +18,10 @@ async function requireAdmin(req, res, next) {
     }
     return res.status(401).json({ detail: 'Jeton invalide' });
   }
+  // Seul un jeton de session complet (mot de passe + code email validés) donne accès.
+  if (payload.type !== 'access') {
+    return res.status(401).json({ detail: 'Jeton invalide' });
+  }
   const rows = await query(
     'SELECT email, name, role FROM users WHERE email = ? AND role = ? LIMIT 1',
     [payload.sub, 'admin']

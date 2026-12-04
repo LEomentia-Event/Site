@@ -12,6 +12,46 @@ const config = require('../config');
 const { serializePost } = require('./blog.routes');
 const { asyncHandler } = require('../utils/asyncHandler');
 const { loginLimiter } = require('../middleware/rateLimits');
+const crypto = require('crypto');
+const { sendBrevoEmail } = require('../services/brevo');
+
+// ============== DOUBLE AUTHENTIFICATION (code par email) ==============
+// Après un mot de passe correct, un code à 6 chiffres est envoyé à l'adresse du
+// compte admin ; la session n'est ouverte qu'avec ce code. Seule une empreinte
+// (HMAC) du code est enregistrée. Code valable 10 minutes, 5 essais maximum.
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+const otpHash = (id, code) => crypto.createHmac('sha256', config.jwtSecret).update(`${id}:${code}`).digest('hex');
+const maskEmail = (e) => e.replace(/^(.)[^@]*(@.*)$/, (m, a, b) => `${a}•••${b}`);
+
+async function issueOtp(email, name) {
+  const id = uuidv4();
+  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  const now = new Date();
+  await query('DELETE FROM admin_otp WHERE email = ? OR expires_at < ?', [email, isoToMysql(now.toISOString())]);
+  await query(
+    'INSERT INTO admin_otp (id, email, code_hash, expires_at, created_at) VALUES (?, ?, ?, ?, ?)',
+    [id, email, otpHash(id, code), isoToMysql(new Date(now.getTime() + OTP_TTL_MS).toISOString()), isoToMysql(now.toISOString())]
+  );
+  const sent = await sendBrevoEmail({
+    toEmail: email,
+    toName: name || 'Léomentia Event',
+    subject: `Votre code de connexion : ${code}`,
+    htmlContent: `
+      <div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #222222;">
+        <p>Bonjour,</p>
+        <p>Voici votre code pour vous connecter à l'espace admin de leomentia-event.fr :</p>
+        <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; margin: 20px 0;">${code}</p>
+        <p>Il est valable 10 minutes.</p>
+        <p style="font-size: 13px; color: #666666;">Si vous n'êtes pas à l'origine de cette connexion, quelqu'un connaît votre mot de passe : changez-le rapidement.</p>
+      </div>`,
+  });
+  if (!sent) {
+    await query('DELETE FROM admin_otp WHERE id = ?', [id]);
+    return null;
+  }
+  return id;
+}
 
 // Au-delà de ce nombre d'échecs sur un même compte (toutes IP confondues),
 // le compte est verrouillé 15 minutes : protège contre un essai réparti sur
@@ -59,7 +99,34 @@ router.post('/admin/login', loginLimiter, asyncHandler(async (req, res) => {
     return res.status(401).json({ detail: 'Email ou mot de passe incorrect' });
   }
   await query('DELETE FROM login_attempts WHERE identifier IN (?, ?)', [identifier, accountId]);
-  res.json({ token: createToken(email), user: { email, name: user.name || 'Admin' } });
+  // Mot de passe correct : on envoie le code par email (pas encore de session).
+  const challenge = await issueOtp(email, user.name);
+  if (!challenge) {
+    return res.status(503).json({ detail: "Impossible d'envoyer le code de connexion par email. Réessayez dans un instant." });
+  }
+  res.json({ otp_required: true, challenge, sent_to: maskEmail(email) });
+}));
+
+router.post('/admin/login/verify', loginLimiter, asyncHandler(async (req, res) => {
+  const challenge = String(req.body?.challenge || '');
+  const code = String(req.body?.code || '').replace(/\s+/g, '');
+  const rows = await query('SELECT * FROM admin_otp WHERE id = ? LIMIT 1', [challenge]);
+  const otp = rows[0];
+  const expired = !otp || otp.used || new Date(String(otp.expires_at).replace(' ', 'T') + 'Z').getTime() < Date.now();
+  if (expired || otp.attempts >= OTP_MAX_ATTEMPTS) {
+    return res.status(401).json({ detail: 'Code expiré. Reconnectez-vous pour en recevoir un nouveau.' });
+  }
+  const expected = Buffer.from(otp.code_hash, 'hex');
+  const given = Buffer.from(otpHash(otp.id, code), 'hex');
+  if (!/^\d{6}$/.test(code) || !crypto.timingSafeEqual(expected, given)) {
+    await query('UPDATE admin_otp SET attempts = attempts + 1 WHERE id = ?', [otp.id]);
+    console.warn(`[sécurité] code de connexion admin erroné depuis ${req.ip}`);
+    return res.status(401).json({ detail: 'Code incorrect.' });
+  }
+  await query('UPDATE admin_otp SET used = 1 WHERE id = ?', [otp.id]);
+  const users = await query('SELECT * FROM users WHERE email = ? AND role = ? LIMIT 1', [otp.email, 'admin']);
+  if (!users.length) return res.status(401).json({ detail: 'Utilisateur introuvable' });
+  res.json({ token: createToken(otp.email), user: { email: otp.email, name: users[0].name || 'Admin' } });
 }));
 
 router.get('/admin/me', requireAdmin, asyncHandler(async (req, res) => {

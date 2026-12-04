@@ -143,3 +143,17 @@ CREATE TABLE IF NOT EXISTS guide_leads (
   updated_at    DATETIME     NOT NULL,
   INDEX idx_guide_due (next_send_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+;
+
+-- Double authentification de l'espace admin : code à 6 chiffres envoyé par email
+-- après le mot de passe (seule l'empreinte du code est stockée).
+CREATE TABLE IF NOT EXISTS admin_otp (
+  id          CHAR(36)     PRIMARY KEY,
+  email       VARCHAR(190) NOT NULL,
+  code_hash   CHAR(64)     NOT NULL,
+  attempts    INT          NOT NULL DEFAULT 0,
+  used        TINYINT(1)   NOT NULL DEFAULT 0,
+  expires_at  DATETIME     NOT NULL,
+  created_at  DATETIME     NOT NULL,
+  INDEX idx_admin_otp_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
