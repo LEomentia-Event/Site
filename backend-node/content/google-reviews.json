@@ -1,0 +1,86 @@
+{
+  "_info": "Avis de la fiche Google de Léomentia Event, recopiés à la main (le site n'appelle plus l'API Google). Pour ajouter un avis : l'insérer en tête de la liste et augmenter total_ratings. Les avis sans texte comptent dans total_ratings mais ne sont pas listés.",
+  "rating": 5.0,
+  "total_ratings": 14,
+  "google_maps_uri": "https://maps.google.com/?cid=891663846483735615",
+  "reviews": [
+    {
+      "author_name": "Laetitia Daranjos",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Une très belle rencontre avec Léomentia Event ! ✨ Une wedding planner passionnée, créative et pleine de belles idées, qui accompagne les mariés avec goût et sens du détail pour créer des événements uniques à leur image. 💍🌸\n\nUn univers élégant, de magnifiques réalisations et un vrai savoir-faire !\n\nRavie d'avoir partagé ce bel événement à vos côtés. Au plaisir de se retrouver et de collaborer à nouveau ensemble sur de beaux projets ! 🥰"
+    },
+    {
+      "author_name": "Anaïs Djelassi",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "J'ai rencontré Virginie en tant que témoin de la mariée, pendant les préparatifs puis le jour du mariage, et quelle belle découverte !\nVirginie est une personne adorable, à l'écoute, rassurante et très professionnelle. Elle a tout géré avec le sourire, sans jamais transmettre de stress, même face aux imprévus. On a tout de suite été à l'aise avec elle, comme avec une amie.\nElle est attentive aux mariés, mais aussi à leurs proches, et veille vraiment à chaque détail. Les mariés ont eu beaucoup de chance de l'avoir à leurs côtés !\nCe fut un vrai plaisir de travailler avec elle. Je la recommande les yeux fermés à tous ceux qui cherchent une wedding planner au top. Merci pour tout, Virginie ! ❤️"
+    },
+    {
+      "author_name": "Clement Bayard",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Virginie est une Wedding Planner, qui a le souci du détail et qui est au Petit soins avec ses clients. Toujours le sourire !"
+    },
+    {
+      "author_name": "Helene Polaert",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Virginie a le sens du détail et ça se sent dans son organisation et la planification. Elle fait tout ça avec le cœur et ca fait du bien de se laisser porter avec elle. Son goût pour lé décoration fait qu'on en a plein les yeux, sa minutie fait que chaque détail à son importance, sa gentillesse fait qu'on a envie de recommencer encore et encore ! :) Je recommande sans hésiter et les yeux fermés !"
+    },
+    {
+      "author_name": "Tiphanie Flament",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Nous avons contacté Virginie pour notre mariage surprise cet automne, que nous avons organisé en moins de 4 mois.\n\nCe n'était pourtant pas au programme d'avoir notre Wedding Planner…\nMais je ne peux que souligner que c'était le meilleur choix que l'on ai pu faire à cette occasion!\n\nOn pense toujours pouvoir tout gérer et qu'avoir un(e) Wedding Planner ce n'est pas « utile ». Moi qui adore organiser les petits événements de famille et la deco, je peux vous dire en toute transparence que nous n'aurions JAMAIS eu le mariage qu'on rêvait sans elle.\n\nVirginie est une personne entièrement dévouée et disponible.\nElle cherche toujours le meilleur rapport qualité/prix en gardant la tête sur les épaules : elle n'hésitera pas à vous dire clairement que ce que vous espérez avoir est plus cher que ce que vous imaginez, ou à l'inverse vous dénicher les meilleurs bons plans.\n\nDu détail le plus infime au plus important, Virginie est la reine de l'organisation!\nElle a tout simplement donné vie à notre mariage de rêve !"
+    },
+    {
+      "author_name": "Maryse Oso",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Virginie a organisé de A à Z mes 60 ans ainsi que ceux de mon mari. Alors comment dire? EX-TRA-OR-DI-NAIRE et je pèse mes mots! Un lieu magique, un traiteur incroyable, un DJ au top, un décor magnifique ! On ne pouvait rêver mieux. Tous nos invités ont été ravis, se sont régalés et se sont bien amusés. Personne n'a été déçu sur quoi que ce soit. Une totale réussite du début à la fin. Virginie est une wedding planner incroyable, très investie, généreuse et qui sait parfaitement s'adapter à chaque événement pour le plaisir de ses clients. Elle fera tout ce qu'il faut pour vous satisfaire au mieux. Et surtout elle trouve exactement ce que vous souhaitez sans le lui avoir dit. Elle arrive à cerner vos envies et vos goûts. Je pourrais encore en dire davantage mais le mieux est de la rencontrer. Confiez lui votre événement et vous ne serez pas déçus, je vous en donne ma parole. Merci pour tout Virginie, tu es incroyable ! A une prochaine occasion car je ne manquerais pas de revenir vers toi."
+    },
+    {
+      "author_name": "Berengere Donnaint",
+      "rating": 5,
+      "relative_time": "Novembre 2026",
+      "text": "Excellente wedding planner, du calme, d'une douceur, elle sait et voit tous les détails ! Je recommande +++ !!!"
+    },
+    {
+      "author_name": "Alexia Masquelier",
+      "rating": 5,
+      "relative_time": "Octobre 2026",
+      "text": "J'ai eu l'occasion de participer à une baby shower organisé par Léomentia Event, tout etait parfaitement organisé dans les moindre détails. Je regrette de ne pas avoir connu avant lorsque j'étais enceinte."
+    },
+    {
+      "author_name": "Anthony Osowski",
+      "rating": 5,
+      "relative_time": "Octobre 2026",
+      "text": "Un grand merci à leomentia pour l'organisation et la décoration de notre anniversaire en famille ! La déco était magnifique, soignée et exactement dans l'esprit souhaité. Côté organisation, tout a roulé parfaitement, ce qui nous a permis de profiter pleinement de nos proches sans le moindre stress. Tous les invités, des plus jeunes aux plus grands, ont adoré !"
+    },
+    {
+      "author_name": "Marie B",
+      "rating": 5,
+      "relative_time": "Octobre 2026",
+      "text": "✨ Nous avons eu la chance d'assister au mariage orchestré par leomentia évent, et que dire… un mariage absolument magnifique, organisé d'une main de maître ! 😍💍\n\nTout était parfait, du début à la fin : une organisation au top, une décoration sublime, une ambiance incroyable et surtout, une professionnelle qui sait gérer chaque détail avec sérieux, passion et élégance. 🥰\n\nOn ressent tout de suite son investissement, son sens de l'organisation, sa créativité et sa capacité à anticiper les moindres détails pour que les mariés puissent profiter pleinement de leur journée sans avoir à se soucier de quoi que ce soit. Tout était fluide, bien pensé et parfaitement orchestré !\n\nUn mariage, c'est un jour unique dans une vie, et elle a su le rendre encore plus magique grâce à son professionnalisme, sa disponibilité et son implication. ❤️\n\nJe recommande à 1000 % ses services à tous les futurs mariés qui rêvent d'un mariage inoubliable et qui veulent confier leur grand jour à une personne de confiance, passionnée et vraiment à la hauteur de leurs attentes. ✨\n\nEncore bravo pour ce magnifique travail ! 🥂💐"
+    },
+    {
+      "author_name": "Catherine Rocoul",
+      "rating": 5,
+      "relative_time": "Septembre 2026",
+      "text": "Une organisatrice au top ! Virginie s'est occupée de A à Z de mon 60ème anniversaire organisé en petit comité à mon domicile. Décoration magnifique, traiteur délicieux, organisation fluide et l'animation Photobooth qui a rencontré un succès fou auprès des invités.\nLe tout a été géré d'une main de maître, sans aucun stress pour moi, et en respectant scrupuleusement mon budget. Un grand merci à Virginie pour son professionnalisme et sa bienveillance. Vous pouvez lui faire confiance les yeux fermés !"
+    },
+    {
+      "author_name": "Aurelie Bocquelet",
+      "rating": 5,
+      "relative_time": "Septembre 2026",
+      "text": "Une expérience inoubliable ! Des conseils, des bons plans, une méthode au top ! Une tranquilité absolument formidable pour une journée magnifique 😍"
+    },
+    {
+      "author_name": "Alexis Bocquelet",
+      "rating": 5,
+      "relative_time": "Mai 2026",
+      "text": "Un immense merci à Léomentia pour l'organisation de mes 30 ans ! Tout était parfaitement coordonné, ce qui m'a permis de profiter à 100 % de mes invités sans avoir à me soucier de la logistique. Une soirée au top, je recommande les yeux fermés !"
+    }
+  ]
+}

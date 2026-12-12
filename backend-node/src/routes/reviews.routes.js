@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const { query } = require('../db');
 const { requireAdmin } = require('../middleware/auth');
@@ -18,9 +20,26 @@ async function getManualReviews() {
   };
 }
 
+// Avis recopiés à la main depuis la fiche Google (backend-node/content/google-reviews.json).
+// Quand ce fichier existe, le site n'appelle plus l'API Google Places (aucun coût).
+const STATIC_REVIEWS_FILE = path.join(__dirname, '..', '..', 'content', 'google-reviews.json');
+
+function getStaticReviews() {
+  try {
+    const { _info, ...data } = JSON.parse(fs.readFileSync(STATIC_REVIEWS_FILE, 'utf8'));
+    if (!Array.isArray(data.reviews) || !data.reviews.length) return null;
+    return { configured: true, source: 'static', ...data };
+  } catch (e) {
+    return null;
+  }
+}
+
 router.get('/google-reviews', async (req, res, next) => {
   try {
-    const data = await getGoogleReviews({ refresh: req.query.refresh === '1', getManualReviews });
+    const staticReviews = getStaticReviews();
+    if (staticReviews) return res.json(staticReviews);
+    // Repli (fichier absent) : API Google, sans rafraîchissement forcé public.
+    const data = await getGoogleReviews({ refresh: false, getManualReviews });
     res.json(data);
   } catch (e) {
     next(e);

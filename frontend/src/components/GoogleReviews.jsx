@@ -84,7 +84,10 @@ const GoogleReviews = () => {
         {hasReviews ? (
           <>
             <div className="reviews-mask overflow-hidden">
-              <div className="reviews-marquee">
+              <div
+                className="reviews-marquee"
+                style={{ animationDuration: `${Math.max(45, data.reviews.length * 9)}s` }}
+              >
                 {[...data.reviews, ...data.reviews].map((r, idx) => (
                 <a
                   key={idx}
@@ -119,7 +122,7 @@ const GoogleReviews = () => {
                     <GoogleLogo className="w-5 h-5 flex-shrink-0 opacity-80" />
                   </div>
                   <Stars rating={r.rating} />
-                  <p className="font-poppins text-sm text-coffee/80 leading-relaxed mt-3 line-clamp-6">
+                  <p className="font-poppins text-sm text-coffee/80 leading-relaxed mt-3 line-clamp-6 whitespace-pre-line">
                     {r.text}
                   </p>
                 </a>
@@ -145,7 +148,7 @@ const GoogleReviews = () => {
           <div className="max-w-2xl mx-auto text-center" data-testid="google-reviews-fallback">
             <p className="font-poppins text-coffee/70 leading-relaxed mb-8">
               Mes mariés m’accordent une note de <strong>5/5</strong> sur Google.
-              Retrouvez leurs avis vérifiés directement sur ma fiche.
+              Retrouvez leurs avis directement sur ma fiche.
             </p>
             <a
               href={GOOGLE_PLACE_URL}
