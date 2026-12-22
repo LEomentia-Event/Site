@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.get('/blog-showcase', asyncHandler(async (req, res) => {
   const rows = await query(
-    'SELECT slug, showcase_hotspot FROM blog_posts WHERE is_published = 1 AND showcase_hotspot IS NOT NULL LIMIT 20'
+    'SELECT slug, showcase_hotspot FROM blog_posts WHERE is_published = 1 AND created_at <= UTC_TIMESTAMP() AND showcase_hotspot IS NOT NULL LIMIT 20'
   );
   const out = {};
   for (const p of rows) {
@@ -22,7 +22,7 @@ function xmlEscape(s) {
 
 router.get('/sitemap-blog.xml', asyncHandler(async (req, res) => {
   const rows = await query(
-    'SELECT slug, image_url, gallery_images, created_at, updated_at FROM blog_posts WHERE is_published = 1 LIMIT 500'
+    'SELECT slug, image_url, gallery_images, created_at, updated_at FROM blog_posts WHERE is_published = 1 AND created_at <= UTC_TIMESTAMP() LIMIT 500'
   );
   const items = rows.map((p) => {
     const lastmod = String(p.updated_at || p.created_at || '').slice(0, 10);

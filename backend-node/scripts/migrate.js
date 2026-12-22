@@ -229,7 +229,8 @@ async function publishNewPosts() {
     const content = fs.existsSync(htmlFile) ? fs.readFileSync(htmlFile, 'utf8').trim() : meta.content || '';
     const published = toMysqlDate(meta.published_at || new Date().toISOString());
     await pool.query(
-      `INSERT INTO blog_posts
+      // IGNORE : deux serveurs peuvent se déployer en même temps sur la même base.
+      `INSERT IGNORE INTO blog_posts
         (id, title, slug, excerpt, content, image_url, category, author, is_published, post_type,
          prestations, gallery_images, meta_description, focus_keyword, faq, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 'article', '[]', '[]', ?, ?, ?, ?, ?)`,
@@ -249,7 +250,7 @@ async function publishNewPosts() {
         published,
       ]
     );
-    console.log(`Nouvel article publié : ${slug}`);
+    console.log(`Nouvel article enregistré : ${slug} (visible à partir du ${published} UTC)`);
   }
 }
 

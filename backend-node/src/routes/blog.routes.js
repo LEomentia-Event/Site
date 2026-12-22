@@ -22,12 +22,12 @@ function serializePost(p) {
 }
 
 router.get('/blog', asyncHandler(async (req, res) => {
-  const rows = await query('SELECT * FROM blog_posts WHERE is_published = 1 ORDER BY created_at DESC LIMIT 100');
+  const rows = await query('SELECT * FROM blog_posts WHERE is_published = 1 AND created_at <= UTC_TIMESTAMP() ORDER BY created_at DESC LIMIT 100');
   res.json(rows.map(serializePost));
 }));
 
 router.get('/blog/:slug', asyncHandler(async (req, res) => {
-  const rows = await query('SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1 LIMIT 1', [req.params.slug]);
+  const rows = await query('SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1 AND created_at <= UTC_TIMESTAMP() LIMIT 1', [req.params.slug]);
   if (!rows.length) return res.status(404).json({ detail: 'Article non trouvé' });
   const post = serializePost(rows[0]);
 
